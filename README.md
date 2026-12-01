@@ -18,11 +18,15 @@
 - `build/graph.py`: 토큰 → 컴포넌트 → 두 레포의 원래 위치 데이터를 만듭니다
 - `build/build.sh`: 두 레포를 최신으로 받아 데이터와 `index.html`을 다시 만듭니다
 
+카탈로그는 https://sd.umjo.me 에 있습니다.
+
 ## 다시 빌드하기
 
 ```bash
 zsh build/build.sh
 ```
+
+카탈로그를 sd.umjo.me 에 올리려면 커밋한 뒤 `zsh build/deploy.sh` 를 실행합니다(Cloudflare Workers, Worker 이름 sourdonut). 공유 이미지는 `catalog/public/og.png` 입니다.
 
 토큰이나 컴포넌트를 바꾸면 `system/`을 고치고 다시 빌드합니다. 새 컴포넌트는 `components.css`에 `/* @component 이름 */` 주석으로 경계를 두고, `origins.json`과 `catalog/src/components.jsx`에 같은 이름으로 추가합니다.
 
