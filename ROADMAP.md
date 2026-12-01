@@ -77,6 +77,14 @@ CSS 를 `web/sourdonut/` 에 v0.1.0 으로 받아 두고(`scripts/sync_sourdonut
 - **컨트롤 높이:** szo Button 은 34·38·40px, 시스템은 32·36·40px. 컴포넌트를 옮기면 모든 화면의 버튼이 2px 낮아진다. 시스템을 따를지, 시스템에 38px 를 둘지.
 - `--cap`(키 바탕 #1c1c1c)은 시스템 `--surface-key`(#2a2a2a)와 달라 게임 쪽에 남김.
 
+### 2026-12-01 umjo.me 블로그 전체 (umjo.me main)
+
+React + Vite + Tailwind 사이트를 SourDonut 모양으로 전부 바꿨습니다. `github:thumbjiho/sourdonut#v0.1.0` 을 설치하고, Tailwind 의 색·글꼴 이름이 SourDonut 토큰을 가리키게 했습니다(ROADMAP 4단계 "Tailwind 테마를 토큰에서"의 첫 실험). 세리프·DM Sans·Gowun Batang 을 빼고 SourDonut 글꼴 하나로, 어두운 테마를 기본으로 했습니다. 테마 버튼은 `IconButton`, 뒤로·푸터 링크는 ghost `Button` 클래스. 패키지의 React 래퍼(.jsx)가 Vite 5 에서 그대로 빌드되는 것도 확인했습니다. 정할 것:
+
+- **글 본문 타이포그래피가 시스템에 없다.** 제목 단계, 인용, 코드, 목록, 표, 캡션을 사이트(`src/index.css` 의 `.blog-content`)에 토큰으로 썼다. 블로그가 둘 이상 생기면 Prose 컴포넌트 후보로.
+- **페이지 제목 단계**(`.site-title` = text-8 중간 굵기)와 **대문자 이름표**(`.site-label`)도 사이트 쪽에 있다. 카탈로그 `c-head h1` 과 같은 값이라 시스템으로 올릴 만하다.
+- **글 목록 줄**(날짜 · 제목, 올려놓으면 옅은 면)은 Menu 줄과 비슷하지만 링크 목록이다. 후보.
+
 ## 유지보수 규칙
 
 - **토큰 추가**: 기존 단계로 표현할 수 없을 때만 추가하고, 추가할 때 `origins.json`에 근거를 남깁니다.
