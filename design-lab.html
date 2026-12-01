@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SourDonut · 디자인 랩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,100&family=Bebas+Neue&family=Fredoka:wght@400;600&family=Outfit:wght@300;700&display=swap">
+<style>
+:root{--ink:#0F1115;--ink2:#24292F;--body:#57606A;--muted:#8A929B;--blue:#0B99FF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo",sans-serif;background:#E4E7EB;color:var(--ink);word-break:keep-all;letter-spacing:-0.02em;-webkit-font-smoothing:antialiased}
+.lab-head{position:sticky;top:0;z-index:20;background:rgba(228,231,235,.94);backdrop-filter:blur(8px);border-bottom:1px solid #D3D7DC;padding:12px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lab-head h1{font-size:15px;line-height:20px;font-weight:800;color:var(--ink)}
+.lab-head nav{display:flex;gap:6px;flex-wrap:wrap}
+.lab-head nav a{font-size:12.5px;line-height:18px;font-weight:600;color:var(--ink2);text-decoration:none;padding:5px 11px;border-radius:99px;background:#fff;border:1px solid #D3D7DC}
+.lab-head nav a:hover{border-color:var(--ink)}
+.page{padding:8px 28px 60px}
+.sec{padding-top:28px;scroll-margin-top:60px}
+.sh{font-size:20px;line-height:28px;font-weight:800;color:var(--ink);margin:0 0 14px 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,min(424px,100%));gap:20px 40px}
+.tl{display:flex;gap:10px;align-items:baseline;margin:0 0 8px 4px}
+.tl b{font-size:13px;line-height:18px;font-weight:800;color:var(--ink);white-space:nowrap}
+.tl span{font-size:12px;line-height:18px;color:var(--body)}
+.tile-wrap:first-child .tl b{color:var(--blue)}
+.tile{background:#fff;padding:32px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px}
+.tile-wrap:first-child .tile{outline:2px solid rgba(11,153,255,.35);outline-offset:-2px}
+.cap{font-size:11px;line-height:16px;color:var(--muted);letter-spacing:0;margin-bottom:8px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big>div{display:grid;place-items:center;height:140px;border-radius:12px}
+.big svg{width:96px;height:96px}
+.on-light{background:#f3f3f1;color:#141414}
+.on-dark{background:#0a0a0a;color:#ebebeb}
+.bar{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:12px}
+.bar>svg{width:20px;height:20px;flex:none}
+.bar>strong{font-size:14px;line-height:1.15;font-weight:700;letter-spacing:-0.02em}
+.bar>span:not(.wm){font-size:14px;line-height:1.15;font-weight:300;letter-spacing:-0.02em;opacity:.6}
+.bars{display:flex;flex-direction:column;gap:8px}
+.icons{display:flex;align-items:flex-end;gap:16px}
+.icons svg{display:block}
+.lock{display:flex;align-items:center;height:88px;padding:0 20px;border-radius:12px;white-space:nowrap;overflow:hidden}
+.lock svg{flex:none}
+.wm{display:inline-flex;align-items:baseline;gap:.8em;line-height:1.15}
+.wm .n{display:inline-flex;align-items:baseline}
+.wm .d{opacity:.6}
+.grid.wide{grid-template-columns:repeat(auto-fill,min(664px,100%))}
+.knobs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin:0 0 18px 4px}
+.knob{display:flex;flex-direction:column;gap:4px;width:150px}
+.knob-group{flex-basis:100%;font-size:12px;line-height:18px;font-weight:800;color:var(--ink);margin-bottom:-8px}
+.knob-group:empty{margin:0}
+.knob label{display:flex;justify-content:space-between;font-size:12px;line-height:18px;color:var(--body)}
+.knob label b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.knob input{width:100%;margin:0;accent-color:var(--ink)}
+.pill{font-size:12px;line-height:18px;font-weight:600;color:var(--ink2);padding:5px 11px;border-radius:99px;background:#fff;border:1px solid #D3D7DC;cursor:pointer;font-family:inherit}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;height:150px;border-radius:12px;overflow:hidden}
+.stage.small{height:48px;justify-content:flex-start;padding:0 20px}
+.lk{display:inline-flex;align-items:center;position:relative}
+.lk .txt{display:inline-flex;align-items:baseline}
+.lk .wmk{flex:none;width:4.89em;height:.75em;overflow:visible;fill:currentColor}
+.lk .sub{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300;letter-spacing:-0.02em;line-height:1.15;opacity:.6;white-space:nowrap}
+.lk .g{align-self:stretch;position:relative}
+.guides .lk .g{background:rgba(11,153,255,.22)}
+.guides .lk .g::after{content:attr(data-px);position:absolute;left:50%;top:100%;transform:translate(-50%,6px);font:600 11px/14px 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:0;color:#0B99FF;white-space:nowrap}
+.guides .stage.small .lk .g::after{display:none}
+.lk .mk{flex:none;display:block}
+.lk .mk svg{display:block}
+.lk .sub{display:inline-block}
+.guides .lk .mk{outline:1px solid rgba(11,153,255,.6)}
+.guides .lk .wmk{outline:1px solid rgba(11,153,255,.6)}
+.read{font-size:12px;line-height:18px;color:var(--body);letter-spacing:0}
+.read b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.page{padding:8px 12px 40px}.tile{padding:20px}}
+@media (max-height:640px){.lab-head{position:static}}
+</style></head>
+<body>
+<header class="lab-head">
+  <h1>SourDonut · 디자인 랩</h1>
+  <nav><a href="#final">최종 로고</a><a href="#word">워드마크</a><a href="#mark">로고 마크</a></nav>
+</header>
+<div class="page">
+  <section class="sec" id="final">
+    <h2 class="sh">최종 로고 — 마크와 이름의 비중, 비율, 간격</h2>
+    <div class="knobs" id="final-knobs"></div>
+    <div class="grid wide" id="final-grid"></div>
+  </section>
+  <section class="sec" id="word">
+    <h2 class="sh">워드마크 — 마크와 함께 쓰는 글자</h2>
+    <div class="grid" id="word-grid"></div>
+  </section>
+  <section class="sec" id="mark">
+    <h2 class="sh">로고 마크 — 신 과일의 단면과 도넛을 합치는 방식</h2>
+    <div class="grid" id="mark-grid"></div>
+  </section>
+</div>
+<script>
+// 마크는 24 격자. 채운 원을 마스크로 파내는 방식이라 어떤 바탕에서도 뚫린 곳이 비친다.
+let uid = 0;
+const spokes = (n, r) => Array.from({ length: n / 2 }, (_, i) => {
+  const a = (Math.PI * 2 * i) / n + (n === 6 ? Math.PI / 2 : 0);
+  const x = Math.cos(a) * r, y = Math.sin(a) * r;
+  return `<path d="M${(12 + x).toFixed(2)} ${(12 + y).toFixed(2)}L${(12 - x).toFixed(2)} ${(12 - y).toFixed(2)}"/>`;
+}).join("");
+const masked = (cuts, shape = '<circle cx="12" cy="12" r="10"/>') => {
+  const id = "m" + ++uid;
+  return `<mask id="${id}"><rect width="24" height="24" fill="#fff"/>${cuts}</mask><g mask="url(#${id})">${shape}</g>`;
+};
+const cut = (inner, w) => `<g fill="none" stroke="#000" stroke-width="${w}">${inner}</g>`;
+const hole = (r) => `<circle cx="12" cy="12" r="${r}" fill="#000"/>`;
+
+const MARKS = {
+  // 현재: 껍질 고리 + 여덟 조각 + 가운데 구멍
+  current: () => masked(cut('<circle cx="12" cy="12" r="8"/>' + spokes(8, 8.2), 1.3) + hole(2.8)),
+  // 껍질 없이 도넛 고리를 여섯 조각으로만 나눈다
+  L1: () => masked(cut(spokes(6, 10.5), 1.6) + hole(4)),
+  // 현재 모양에서 한 입 베어 문다
+  L2: () => masked(cut('<circle cx="12" cy="12" r="8"/>' + spokes(8, 8.2), 1.3) + hole(2.8) + '<circle cx="20.4" cy="4.4" r="4.6" fill="#000"/>'),
+  // 왼쪽 절반은 도넛, 오른쪽 절반은 과일 단면
+  L3: () => {
+    const clip = "c" + ++uid;
+    return `<clipPath id="${clip}"><rect x="12" y="0" width="12" height="24"/></clipPath>` +
+      masked(`<g clip-path="url(#${clip})">${cut('<circle cx="12" cy="12" r="8"/>' + spokes(8, 8.2), 1.3)}</g>` + hole(2.8));
+  },
+  // 굵은 도넛 고리, 구멍 자리에 작은 단면
+  L4: () => masked(hole(5.4)) + masked(cut(spokes(6, 5), 1.1), '<circle cx="12" cy="12" r="3.9"/>'),
+  // 채우지 않고 시스템 아이콘과 같은 굵기의 선으로만
+  L5: () => `<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.1"/><circle cx="12" cy="12" r="2.3"/>${
+    Array.from({ length: 8 }, (_, i) => {
+      const a = (Math.PI * 2 * i) / 8 + Math.PI / 8;
+      const p = (r) => `${(12 + Math.cos(a) * r).toFixed(2)} ${(12 + Math.sin(a) * r).toFixed(2)}`;
+      return `<path d="M${p(4.6)}L${p(6.6)}"/>`;
+    }).join("")}</g>`,
+};
+
+// 반반을 떼어 놓는다. gap: 가운데 틈, apart: 양쪽으로 벌린 거리, slip: 위아래로 어긋난 거리
+const halves = ({ gap = 0, apart = 0, slip = 0 }) => {
+  const l = "c" + ++uid, r = "c" + ++uid;
+  const fit = 10 / (10 + apart + Math.abs(slip) * 0.35);
+  const donut = masked(hole(3.2));
+  const slice = masked(cut('<circle cx="12" cy="12" r="8"/>' + spokes(8, 8.2), 1.3) + '<path d="M12 12 19.78 4.22" fill="none" stroke="#000" stroke-width="1.3"/><path d="M12 12V1A11 11 0 0 1 19.78 4.22Z" fill="#000"/>' + hole(2.8));
+  return `<clipPath id="${l}"><rect x="0" y="0" width="${12 - gap / 2}" height="24"/></clipPath><clipPath id="${r}"><rect x="${12 + gap / 2}" y="0" width="12" height="24"/></clipPath>` +
+    `<g transform="translate(12 12) scale(${fit.toFixed(3)}) translate(-12 -12)">` +
+    `<g transform="translate(${-apart} ${-slip})"><g clip-path="url(#${l})">${donut}</g></g>` +
+    `<g transform="translate(${apart} ${slip})"><g clip-path="url(#${r})">${slice}</g></g></g>`;
+};
+MARKS.L6 = () => halves({ gap: 1.4 });
+MARKS.L7 = () => halves({ gap: 1.4, apart: 1 });
+MARKS.L8 = () => halves({ gap: 1.4, slip: 1.6 });
+MARKS.L9 = () => halves({ gap: 1.4, apart: 0.6, slip: -1.6 });
+
+const svg = (key, size, color) => `<svg viewBox="0 0 24 24" fill="currentColor" ${size ? `width="${size}" height="${size}"` : ""} ${color ? `style="color:${color}"` : ""} aria-hidden="true">${MARKS[key]()}</svg>`;
+// 탭 아이콘: 어두운 둥근 정사각형 바탕에 마크
+const favicon = (key, size, color = "#ebebeb") => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a0a0a"/><g transform="translate(12 12) scale(1.6667)" fill="${color}" color="${color}">${MARKS[key]()}</g></svg>`;
+
+const tile = ({ key, code, name, desc, color }) => `
+  <div class="tile-wrap">
+    <div class="tl"><b>${code}${name ? " · " + name : ""}</b><span>${desc}</span></div>
+    <div class="tile">
+      <div><p class="cap">마크 96px</p>
+        <div class="big"><div class="on-light">${svg(key, 0, color?.light)}</div><div class="on-dark">${svg(key, 0, color?.dark)}</div></div></div>
+      <div><p class="cap">머리줄 20px</p>
+        <div class="bars">
+          <div class="bar on-light">${svg(key, 0, color?.light)}<strong>SourDonut</strong><span>Design System</span></div>
+          <div class="bar on-dark">${svg(key, 0, color?.dark)}<strong>SourDonut</strong><span>Design System</span></div>
+        </div></div>
+      <div><p class="cap">탭 아이콘 64 · 32 · 16px</p>
+        <div class="icons">${favicon(key, 64, color?.dark)}${favicon(key, 32, color?.dark)}${favicon(key, 16, color?.dark)}</div></div>
+    </div>
+  </div>`;
+
+// 최종 로고: 확정한 마크(L6)와 이름 외곽선(W10)을 놓는 비율과 간격을 조절해 본다.
+// 값은 모두 기준 글자 크기(em, 머리줄에서는 14px)에 대한 비율. CURRENT 는 카탈로그 머리줄에 적용된 값(2026-12-01 에 이 랩에서 정함).
+const WORDMARK_D = "M25.6 -4.9Q28.8 -4.9 30.5 -6.4Q32.2 -7.9 32.2 -10.2Q32.2 -11.9 31.2 -13.1Q30.2 -14.3 28.5 -15.2Q26.8 -16 24.4 -16.6Q17.8 -18 13.4 -20.3Q8.9 -22.5 6.7 -25.6Q4.4 -28.8 4.4 -33.1Q4.4 -39.8 9.2 -44.1Q13.9 -48.4 23.5 -48.4Q26.6 -48.4 28.8 -47.8Q31 -47.2 32.5 -46.7Q34 -46.1 34.9 -46.1Q35.8 -46.1 36.4 -46.7Q37 -47.3 37.6 -47.9Q38.2 -48.5 39.2 -48.5Q40.5 -48.5 41.5 -47.6Q42.5 -46.8 43.1 -44.9L45.4 -38.3Q46.4 -35.7 45.9 -34Q45.4 -32.3 43.8 -31.8Q42.4 -31.4 40.7 -31.9Q39 -32.5 37.9 -34Q36.3 -36.7 34.2 -38.6Q32.1 -40.4 29.6 -41.4Q27.1 -42.4 24.1 -42.4Q20.3 -42.4 18.5 -40.7Q16.7 -39 16.7 -36.4Q16.7 -34.6 17.9 -33.3Q19 -31.9 21.1 -31.1Q23.2 -30.2 26.1 -29.6Q32.1 -28.5 36.2 -26.5Q40.3 -24.4 42.4 -21.2Q44.5 -17.9 44.5 -13.5Q44.5 -9.2 42.2 -5.9Q39.9 -2.7 35.8 -0.8Q31.7 1.1 26.2 1.1Q22.4 1.1 20.1 0.5Q17.8 -0.1 16.6 -0.7Q15.3 -1.3 14.8 -1.3Q13.9 -1.3 13.3 -0.7Q12.6 -0.1 11.9 0.5Q11.3 1.1 10.4 1.1Q9.3 1.1 8.5 0.4Q7.6 -0.4 7.2 -2.1L5.6 -9.6Q5.1 -11.7 5.4 -13.4Q5.7 -15.1 7.3 -15.5Q8.6 -15.9 10 -15.1Q11.3 -14.3 12.5 -12.5Q14.7 -8.8 18 -6.8Q21.3 -4.9 25.6 -4.9ZM77.1 -48.4Q84.8 -48.4 90.6 -45.2Q96.5 -42 99.7 -36.4Q103 -30.8 103 -23.5Q103 -16.4 99.6 -10.8Q96.3 -5.2 90.3 -2Q84.4 1.2 76.6 1.2Q68.9 1.2 63.1 -1.9Q57.3 -5.1 54 -10.8Q50.8 -16.4 50.8 -23.9Q50.8 -30.8 54.1 -36.3Q57.4 -41.9 63.4 -45.1Q69.3 -48.4 77.1 -48.4ZM81 -6.4Q84.1 -7 86 -9.6Q87.9 -12.2 88.5 -16.4Q89 -20.5 87.8 -25.7Q86.6 -31.3 84.3 -34.9Q82 -38.5 79.1 -40Q76.2 -41.5 73 -40.8Q69.9 -40.2 67.9 -37.7Q65.9 -35.1 65.3 -31Q64.8 -26.9 66 -21.5Q67.2 -15.9 69.5 -12.3Q71.9 -8.7 74.8 -7.3Q77.8 -5.8 81 -6.4ZM144.6 -6.8V-9.9L144.1 -10.3V-33.6Q144.1 -35.5 143.5 -36.2Q143 -36.9 142 -37.2L139.8 -37.5Q138.8 -37.9 138.2 -38.5Q137.6 -39.2 137.6 -40.2Q137.6 -41.4 138.4 -42.2Q139.1 -43 140.7 -43.6L149.1 -46.6Q151 -47.3 152.3 -47.7Q153.6 -48.1 154.9 -48.1Q156.4 -48.1 157.2 -47.2Q158.1 -46.2 158.1 -44.6V-10.9Q158.1 -8.9 158.6 -8Q159.1 -7.2 160.1 -6.7L161.5 -6.2Q162.6 -5.7 163.1 -4.9Q163.7 -4.2 163.7 -3Q163.7 -1.6 162.8 -0.8Q161.9 0 160.2 0H151.3Q148.4 0 146.5 -1.8Q144.6 -3.6 144.6 -6.8ZM112.7 -13.7V-33.6Q112.7 -35.5 112.1 -36.2Q111.6 -36.9 110.6 -37.2L108.4 -37.5Q107.4 -37.9 106.8 -38.5Q106.2 -39.2 106.2 -40.2Q106.2 -41.4 107 -42.2Q107.7 -43 109.3 -43.6L117.8 -46.6Q119.6 -47.3 120.9 -47.7Q122.2 -48.1 123.5 -48.1Q125 -48.1 125.8 -47.2Q126.7 -46.2 126.7 -44.6V-17.1Q126.7 -13 128.6 -10.8Q130.5 -8.6 133.7 -8.6Q135.9 -8.6 138.3 -9.7Q140.7 -10.8 143.4 -13.2L145.5 -15.1L148.4 -11.7L145.9 -9.3Q140 -3.8 135.3 -1.2Q130.6 1.3 126.5 1.3Q120.4 1.3 116.5 -2.8Q112.7 -6.9 112.7 -13.7ZM186 -26.3Q186 -33.6 188.1 -38.5Q190.1 -43.4 193.6 -45.9Q197.1 -48.4 201.3 -48.4Q205.8 -48.4 208.4 -45.6Q211 -42.8 211 -37.6Q211 -33.2 209.2 -31Q207.4 -28.9 204.4 -28.9Q201.4 -28.9 199.8 -30.4Q198.2 -31.9 198.2 -34.4V-36.2Q198.2 -37.8 197.4 -38.5Q196.6 -39.2 195.3 -39.2Q193.5 -39.2 191.9 -37.9Q190.2 -36.5 189.2 -33.7Q188.2 -30.9 188.2 -26.9ZM187.4 -44.3 188.2 -33.6V-10.9Q188.2 -9 188.9 -8Q189.6 -6.9 191 -6.7L194.9 -6.2Q196.4 -6 197 -5.2Q197.7 -4.3 197.7 -3Q197.7 -1.6 196.8 -0.8Q195.9 0 194.2 0H172.3Q170.7 0 169.7 -0.8Q168.8 -1.6 168.8 -3Q168.8 -4.2 169.4 -4.9Q170 -5.6 171 -6.2L172.5 -6.7Q173.4 -7.1 173.9 -8Q174.5 -8.9 174.5 -10.9V-33.6Q174.5 -35.5 173.9 -36.2Q173.4 -36.9 172.4 -37.2L170.2 -37.5Q169.2 -37.9 168.6 -38.5Q168 -39.2 168 -40.2Q168 -41.4 168.8 -42.2Q169.5 -43 171.1 -43.6L179.6 -46.6Q181.2 -47.3 182.4 -47.7Q183.6 -48.1 184.5 -48.1Q185.7 -48.1 186.5 -47.3Q187.2 -46.4 187.4 -44.3ZM250.3 -9.5 249.7 -10V-59.8Q249.7 -61.7 249.2 -62.4Q248.6 -63.1 247.7 -63.4L245.4 -63.7Q244.4 -64.1 243.9 -64.7Q243.3 -65.4 243.3 -66.4Q243.3 -67.6 244 -68.4Q244.7 -69.2 246.3 -69.8L254.8 -72.8Q256.6 -73.5 257.9 -73.9Q259.3 -74.3 260.5 -74.3Q262 -74.3 262.9 -73.4Q263.7 -72.4 263.7 -70.8V-10.9Q263.7 -8.9 264.3 -8Q264.8 -7.2 265.7 -6.7L267.1 -6.2Q268.2 -5.7 268.8 -4.9Q269.4 -4.2 269.4 -3Q269.4 -1.6 268.4 -0.8Q267.5 0 265.9 0H257Q254.1 0 252.2 -1.7Q250.3 -3.5 250.3 -6.3ZM213.8 -22.3Q213.8 -30.2 217 -36.1Q220.2 -41.9 225.6 -45.1Q231.1 -48.3 237.8 -48.3Q243.8 -48.3 248.5 -45.4Q253.2 -42.5 256.1 -37.2L252.4 -32.1Q250.2 -36.6 247 -38.7Q243.9 -40.8 240.3 -40.8Q236.9 -40.8 234.2 -38.8Q231.6 -36.8 230 -33Q228.4 -29.2 228.4 -23.8Q228.4 -18.5 230 -14.8Q231.6 -11.1 234.3 -9.2Q237.1 -7.3 240.5 -7.3Q244.3 -7.3 247.4 -9.5Q250.4 -11.6 252.7 -15.8L255.1 -12.2Q251.2 -5.9 246 -2.3Q240.8 1.3 234.5 1.3Q228.5 1.3 223.8 -1.8Q219.2 -4.8 216.5 -10.1Q213.8 -15.4 213.8 -22.3ZM300.1 -48.4Q307.8 -48.4 313.6 -45.2Q319.5 -42 322.7 -36.4Q326 -30.8 326 -23.5Q326 -16.4 322.6 -10.8Q319.3 -5.2 313.3 -2Q307.4 1.2 299.6 1.2Q291.9 1.2 286.1 -1.9Q280.3 -5.1 277 -10.8Q273.8 -16.4 273.8 -23.9Q273.8 -30.8 277.1 -36.3Q280.4 -41.9 286.4 -45.1Q292.3 -48.4 300.1 -48.4ZM304 -6.4Q307.1 -7 309 -9.6Q310.9 -12.2 311.5 -16.4Q312 -20.5 310.8 -25.7Q309.6 -31.3 307.3 -34.9Q305 -38.5 302.1 -40Q299.2 -41.5 296 -40.8Q292.9 -40.2 290.9 -37.7Q288.9 -35.1 288.3 -31Q287.8 -26.9 289 -21.5Q290.2 -15.9 292.5 -12.3Q294.9 -8.7 297.8 -7.3Q300.8 -5.8 304 -6.4ZM351 -44.6V-10.9Q351 -8.7 351.4 -7.8Q351.9 -6.9 352.9 -6.4L354.4 -5.9Q356.3 -4.9 356.3 -3Q356.3 0 353.1 0H334.8Q333.2 0 332.2 -0.8Q331.3 -1.6 331.3 -3Q331.3 -4.2 331.9 -4.9Q332.5 -5.7 333.5 -6.2L335 -6.7Q335.9 -7.2 336.4 -8Q337 -8.9 337 -10.9V-33.6Q337 -35.5 336.4 -36.2Q335.9 -36.9 334.9 -37.2L332.7 -37.5Q331.7 -37.9 331.1 -38.5Q330.5 -39.2 330.5 -40.2Q330.5 -41.4 331.3 -42.2Q332 -43 333.6 -43.6L342 -46.6Q343.9 -47.3 345.2 -47.7Q346.5 -48.1 347.8 -48.1Q349.3 -48.1 350.1 -47.2Q351 -46.2 351 -44.6ZM349.4 -32.3 346.5 -35.6 348.9 -37.9Q354.7 -43.4 359.4 -45.9Q364 -48.4 368.3 -48.4Q374.3 -48.4 377.8 -44.5Q381.2 -40.6 381.9 -33.9L384.5 -10.9Q384.7 -8.9 385.1 -8Q385.6 -7.2 386.5 -6.7L387.9 -6.2Q389 -5.6 389.6 -4.9Q390.1 -4.2 390.1 -3Q390.1 -1.6 389.2 -0.8Q388.3 0 386.7 0H368.2Q365 0 365 -3Q365 -4.9 366.9 -5.9L368.4 -6.4Q369.4 -6.9 370 -7.8Q370.5 -8.7 370.3 -10.9L368.1 -30.4Q367.6 -34.5 365.9 -36.5Q364.3 -38.5 361 -38.5Q358.9 -38.5 356.5 -37.5Q354.1 -36.5 351.4 -34ZM429.2 -6.8V-9.9L428.7 -10.3V-33.6Q428.7 -35.5 428.1 -36.2Q427.6 -36.9 426.6 -37.2L424.4 -37.5Q423.4 -37.9 422.8 -38.5Q422.2 -39.2 422.2 -40.2Q422.2 -41.4 423 -42.2Q423.7 -43 425.3 -43.6L433.7 -46.6Q435.6 -47.3 436.9 -47.7Q438.2 -48.1 439.5 -48.1Q441 -48.1 441.8 -47.2Q442.7 -46.2 442.7 -44.6V-10.9Q442.7 -8.9 443.2 -8Q443.7 -7.2 444.7 -6.7L446.1 -6.2Q447.2 -5.7 447.7 -4.9Q448.3 -4.2 448.3 -3Q448.3 -1.6 447.4 -0.8Q446.5 0 444.8 0H435.9Q433 0 431.1 -1.8Q429.2 -3.6 429.2 -6.8ZM397.3 -13.7V-33.6Q397.3 -35.5 396.7 -36.2Q396.2 -36.9 395.2 -37.2L393 -37.5Q392 -37.9 391.4 -38.5Q390.8 -39.2 390.8 -40.2Q390.8 -41.4 391.6 -42.2Q392.3 -43 393.9 -43.6L402.4 -46.6Q404.2 -47.3 405.5 -47.7Q406.8 -48.1 408.1 -48.1Q409.6 -48.1 410.4 -47.2Q411.3 -46.2 411.3 -44.6V-17.1Q411.3 -13 413.2 -10.8Q415.1 -8.6 418.3 -8.6Q420.5 -8.6 422.9 -9.7Q425.3 -10.8 428 -13.2L430.1 -15.1L433 -11.7L430.5 -9.3Q424.6 -3.8 419.9 -1.2Q415.2 1.3 411.1 1.3Q405 1.3 401.1 -2.8Q397.3 -6.9 397.3 -13.7ZM455.2 -40.8 453.4 -41.1Q452.4 -41.6 451.8 -42.4Q451.2 -43.1 451.2 -44.3Q451.2 -45.5 452.2 -46.4Q453.1 -47.2 454.6 -47.2H456.8Q458 -47.2 459 -47.9Q459.9 -48.6 460.8 -50.2L463.9 -56.2Q464.8 -57.6 466.1 -58.6Q467.4 -59.5 468.6 -59.5Q470.1 -59.5 471.1 -58.6Q472.1 -57.6 472.1 -55.9V-15.3Q472.1 -12.2 473.4 -10.6Q474.8 -8.9 477.2 -8.9Q478.6 -8.9 479.7 -9.4Q480.8 -9.9 481.6 -10.6Q482.4 -11.3 483.1 -11.7Q483.8 -12.2 484.5 -12.2Q485.3 -12.1 485.8 -11.4Q486.4 -10.7 486.2 -9.5Q486.2 -6.8 484.2 -4.3Q482.3 -1.9 479.1 -0.4Q475.9 1 472.1 1Q465.4 1 461.7 -2.3Q458 -5.6 458 -12.3V-36.7Q458 -38.6 457.3 -39.5Q456.6 -40.3 455.2 -40.8ZM466.4 -40.2V-47.2H483.1Q484.7 -47.2 485.5 -46.6Q486.4 -45.9 486.4 -44.5Q486.4 -42.7 484.7 -41.4Q483.1 -40.2 479.3 -40.2Z";
+const CURRENT = { mark: 1.429, gap1: 0.15, gap2: 0.47, markY: 0.095, rotate: 0, name: 1.37, nameY: 0, sub: 1.3, subY: 0, subWeight: 300, subTrack: -0.02, subOpacity: 0.6 };
+const KNOBS = [
+  { group: "마크" },
+  { key: "mark", label: "크기", min: 0.8, max: 2.4, step: 0.01, unit: "em" },
+  { key: "markY", label: "위아래", min: -0.4, max: 0.4, step: 0.005, unit: "em" },
+  { key: "rotate", label: "회전", min: -180, max: 180, step: 1, unit: "°" },
+  { group: "이름" },
+  { key: "name", label: "크기", min: 0.5, max: 1.8, step: 0.01, unit: "em" },
+  { key: "gap1", label: "마크와의 사이", min: -0.1, max: 0.8, step: 0.005, unit: "em" },
+  { key: "nameY", label: "위아래", min: -0.3, max: 0.3, step: 0.005, unit: "em" },
+  { group: "Design System" },
+  { key: "gap2", label: "이름과의 사이", min: 0.1, max: 2, step: 0.01, unit: "em" },
+  { key: "sub", label: "크기", min: 0.5, max: 1.3, step: 0.01, unit: "em" },
+  { key: "subY", label: "위아래", min: -0.4, max: 0.4, step: 0.005, unit: "em" },
+  { key: "subWeight", label: "굵기", min: 100, max: 700, step: 100, unit: "" },
+  { key: "subTrack", label: "자간", min: -0.06, max: 0.2, step: 0.005, unit: "em" },
+  { key: "subOpacity", label: "농도", min: 0.2, max: 1, step: 0.05, unit: "" },
+];
+const show = (k, v) => (k.unit === "em" ? v.toFixed(3).replace(/0$/, "") + "em" : k.unit === "°" ? v + "°" : String(v));
+let tuned = { ...CURRENT }, guides = true;
+const px = (v) => (Math.round(v * 14 * 10) / 10).toString();
+// 위아래 값은 양수가 아래. 마크는 글자 묶음의 가운데에, 이름과 Design System 은 기준선에 맞춘 뒤 그만큼 옮긴다
+const finalLockup = (v, size) => {
+  const mark = Math.round(v.mark * size * 10) / 10;
+  return `<span class="lk" style="font-size:${size}px">` +
+    `<span class="mk" style="width:${mark}px;height:${mark}px;transform:translateY(${v.markY}em) rotate(${v.rotate}deg)">${svg("L6", mark)}</span>` +
+    `<i class="g" style="width:${Math.max(v.gap1, 0)}em;margin-left:${Math.min(v.gap1, 0)}em" data-px="${px(v.gap1)}"></i>` +
+    `<span class="txt"><svg class="wmk" style="width:${4.89 * v.name}em;height:${0.75 * v.name}em;transform:translateY(${v.nameY}em)" viewBox="0 -75 489 75" aria-label="sourdonut"><path d="${WORDMARK_D}"/></svg>` +
+    `<i class="g" style="width:${v.gap2}em" data-px="${px(v.gap2)}"></i>` +
+    `<span class="sub" style="font-size:${v.sub}em;font-weight:${v.subWeight};letter-spacing:${v.subTrack}em;opacity:${v.subOpacity};transform:translateY(${v.subY / v.sub}em)">Design System</span></span></span>`;
+};
+const readout = (v) => `<p class="read">14px 기준 — 마크 <b>${px(v.mark)}px</b>, 위아래 <b>${px(v.markY)}px</b>, 회전 <b>${v.rotate}°</b> · 이름: 크기 <b>${px(v.name)}px</b>, 사이 <b>${px(v.gap1)}px</b>, 위아래 <b>${px(v.nameY)}px</b> · Design System: 사이 <b>${px(v.gap2)}px</b>, 크기 <b>${px(v.sub)}px</b>, 위아래 <b>${px(v.subY)}px</b>, 굵기 <b>${v.subWeight}</b>, 자간 <b>${v.subTrack}em</b>, 농도 <b>${v.subOpacity}</b></p>`;
+const finalTile = (code, name, desc, v) => `
+  <div class="tile-wrap">
+    <div class="tl"><b>${code}${name ? " · " + name : ""}</b><span>${desc}</span></div>
+    <div class="tile${guides ? " guides" : ""}">
+      <div><p class="cap">크게 36px</p><div class="bars"><div class="stage on-light">${finalLockup(v, 36)}</div><div class="stage on-dark">${finalLockup(v, 36)}</div></div></div>
+      <div><p class="cap">머리줄 14px</p><div class="bars"><div class="stage small on-light">${finalLockup(v, 14)}</div><div class="stage small on-dark">${finalLockup(v, 14)}</div></div></div>
+      ${readout(v)}
+    </div>
+  </div>`;
+const drawFinal = () => {
+  document.getElementById("final-grid").innerHTML =
+    finalTile("현재", "", "카탈로그 머리줄에 적용된 값", CURRENT) + finalTile("F1", "조정", "위 슬라이더로 바꾼 값", tuned);
+};
+const drawKnobs = () => {
+  const sliders = KNOBS.filter((k) => k.key);
+  document.getElementById("final-knobs").innerHTML = KNOBS.map((k) => k.group
+    ? `<div class="knob-group">${k.group}</div>`
+    : `<div class="knob"><label for="k-${k.key}">${k.label}<b id="v-${k.key}">${show(k, tuned[k.key])}</b></label>
+      <input id="k-${k.key}" type="range" min="${k.min}" max="${k.max}" step="${k.step}" value="${tuned[k.key]}"></div>`).join("") +
+    `<div class="knob-group"></div><button class="pill" id="k-guides" aria-pressed="${guides}">치수 보기</button><button class="pill" id="k-reset">현재 값으로</button>`;
+  sliders.forEach((k) => document.getElementById("k-" + k.key).addEventListener("input", (e) => {
+    tuned[k.key] = Number(e.target.value);
+    document.getElementById("v-" + k.key).textContent = show(k, tuned[k.key]);
+    drawFinal();
+  }));
+  document.getElementById("k-guides").addEventListener("click", () => { guides = !guides; drawKnobs(); drawFinal(); });
+  document.getElementById("k-reset").addEventListener("click", () => { tuned = { ...CURRENT }; drawKnobs(); drawFinal(); });
+};
+
+// 워드마크: 같은 마크(L6) 옆에 놓이는 글자만 바꾼다
+const HELV = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+const WORDS = {
+  current: { mark: true, name: "SourDonut", sub: "Design System", n: `font-family:${HELV};font-weight:700;letter-spacing:-0.02em`, d: `font-family:${HELV};font-weight:300;letter-spacing:-0.02em` },
+  W1: { mark: true, name: "sourdonut", sub: "design system", n: `font-family:${HELV};font-weight:700;letter-spacing:-0.035em`, d: `font-family:${HELV};font-weight:300;letter-spacing:-0.02em` },
+  W2: { mark: true, name: "SourDonut", sub: "Design System", n: "font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:-0.01em", d: "font-family:Fredoka,sans-serif;font-weight:400;letter-spacing:-0.01em" },
+  W3: { mark: true, name: "SourDonut", sub: "Design System", n: "font-family:Outfit,sans-serif;font-weight:700;letter-spacing:-0.02em", d: "font-family:Outfit,sans-serif;font-weight:300;letter-spacing:-0.01em" },
+  W4: { mark: true, name: "SourDonut", sub: "Design System", n: "font-family:Fraunces,serif;font-weight:600;font-variation-settings:'SOFT' 100;letter-spacing:-0.02em", d: `font-family:${HELV};font-weight:300;letter-spacing:-0.02em` },
+  W9: { mark: true, name: "sourdonut", sub: "design system", n: "font-family:Fraunces,serif;font-weight:600;font-variation-settings:'SOFT' 100;letter-spacing:-0.02em", d: `font-family:${HELV};font-weight:300;letter-spacing:-0.02em` },
+  W10: { mark: true, name: "sourdonut", sub: "Design System", n: "font-family:Fraunces,serif;font-weight:600;font-variation-settings:'SOFT' 100;letter-spacing:-0.02em", d: `font-family:${HELV};font-weight:300;letter-spacing:-0.02em` },
+  W6: { mark: true, name: "SourDonut", sub: "Design System", n: "font-family:Arial,sans-serif;font-weight:700;letter-spacing:-0.02em", d: "font-family:Arial,sans-serif;font-weight:400;letter-spacing:-0.01em" },
+  W7: { mark: true, name: "SourDonut", sub: "Design System", n: "font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.22em;letter-spacing:0.02em", d: "font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.22em;letter-spacing:0.02em" },
+  W8: { mark: true, name: "SourDonut", sub: "Design System", n: "font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.22em;letter-spacing:0.02em", d: "font-family:Arial,sans-serif;font-weight:400;letter-spacing:-0.01em" },
+};
+const lockup = (key, size) => {
+  const w = WORDS[key];
+  const name = w.name.replace("MARK", svg("L6", 0));
+  return `${w.mark ? svg("L6", Math.round(size * 1.43)) : ""}<span class="wm" style="font-size:${size}px;margin-left:${w.mark ? Math.round(size * 0.26) : 0}px"><span class="n" style="${w.n}">${name}</span><span class="d" style="${w.d}">${w.sub}</span></span>`;
+};
+const wordTile = ({ key, code, name, desc }) => `
+  <div class="tile-wrap">
+    <div class="tl"><b>${code}${name ? " · " + name : ""}</b><span>${desc}</span></div>
+    <div class="tile">
+      <div><p class="cap">크게 22px</p>
+        <div class="bars"><div class="lock on-light">${lockup(key, 22)}</div><div class="lock on-dark">${lockup(key, 22)}</div></div></div>
+      <div><p class="cap">머리줄 14px</p>
+        <div class="bars"><div class="bar on-light">${lockup(key, 14)}</div><div class="bar on-dark">${lockup(key, 14)}</div></div></div>
+    </div>
+  </div>`;
+document.getElementById("word-grid").innerHTML = [
+  { key: "W10", code: "현재", desc: "이름은 Fraunces 소문자, Design System 은 Helvetica Neue 얇게 (W10)" },
+].map(wordTile).join("");
+
+document.getElementById("mark-grid").innerHTML = [
+  { key: "L6", code: "현재", desc: "왼쪽 반은 도넛, 오른쪽 반은 단면, 가운데 틈. 단면의 맨 위 조각은 껍질까지 비움 (L6)" },
+].map(tile).join("");
+drawKnobs();
+drawFinal();
+</script>
+</body></html>

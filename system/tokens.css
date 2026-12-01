@@ -1,0 +1,170 @@
+/* SourDonut: 토큰
+   blockgame(src/styles/*.css)과 ccw(web/index.html)에 흩어진 값을 하나로 모았다.
+   기본 값(primitive) → 의미 토큰(semantic) 순서. 컴포넌트는 의미 토큰만 쓴다. */
+
+:root {
+  /* ── 기본 색: 회색 ── */
+  --gray-0: #000000;
+  --gray-50: #0a0a0a;
+  --gray-100: #111111;
+  --gray-150: #141414;
+  --gray-200: #1a1a1a;
+  --gray-250: #222222;
+  --gray-300: #2a2a2a;
+  --gray-350: #333333;
+  --gray-400: #3a3a3a;
+  --gray-450: #4a4a4a;
+  --gray-500: #555555;
+  --gray-600: #6a6a6a;
+  --gray-700: #8a8a8a;
+  --gray-750: #9a9a9a;
+  --gray-800: #b5b5b5;
+  --gray-900: #ebebeb;
+  --gray-1000: #ffffff;
+
+  /* ── 기본 색: 종이(라이트 테마의 따뜻한 회색) ── */
+  --paper-50: #fbfbfa;
+  --paper-100: #f3f3f1;
+  --paper-200: #e6e6e3;
+  --paper-300: #d9d9d6;
+  --paper-400: #c2c2bf;
+
+  /* ── 기본 색: 유채색 ── */
+  --red-500: #e8505b;
+  --yellow-500: #f2cb4c;
+  --green-500: #5cc45c;
+  --blue-500: #41b6e6;
+  --purple-500: #b14fd0;
+
+  /* ── 기본 색: 투명 층 ── */
+  --white-a2: rgba(255, 255, 255, 0.02);
+  --white-a4: rgba(255, 255, 255, 0.04);
+  --white-a7: rgba(255, 255, 255, 0.07);
+  --white-a9: rgba(255, 255, 255, 0.09);
+  --black-a2: rgba(0, 0, 0, 0.02);
+  --black-a5: rgba(0, 0, 0, 0.05);
+  --black-a7: rgba(0, 0, 0, 0.07);
+  --black-a12: rgba(0, 0, 0, 0.12);
+  --black-a60: rgba(0, 0, 0, 0.6);
+  --black-a88: rgba(0, 0, 0, 0.88);
+  --paper-a90: rgba(251, 251, 250, 0.9);
+  --red-a10: rgba(232, 80, 91, 0.1);
+  --red-a18: rgba(232, 80, 91, 0.18);
+
+  /* ── 글자 ── */
+  --font: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 폰(390px)과 1440px 사이를 잇는 가변 크기 */
+  --text-1: clamp(10px, 9.6px + 0.095vw, 11.5px);
+  --text-2: clamp(11px, 10.6px + 0.095vw, 12.5px);
+  --text-3: clamp(12px, 11.6px + 0.095vw, 13.5px);
+  --text-4: clamp(13px, 12.6px + 0.095vw, 14.5px);
+  --text-5: clamp(17px, 15.5px + 0.38vw, 22px);
+  --text-6: clamp(20px, 18px + 0.5vw, 26px);
+  --text-7: clamp(24px, 20.3px + 0.95vw, 36px);
+  --text-8: clamp(28px, 22px + 1.1vw, 40px);
+  --leading-flat: 1;
+  --leading-tight: 1.15;
+  --leading-body: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --ls-caps: 0.06em;
+  --ls-tight: -0.02em;
+
+  /* ── 간격 ── */
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+
+  /* ── 컨트롤 높이 ── */
+  --h-xs: 28px;
+  --h-s: 32px;
+  --h-m: 36px;
+  --h-l: 40px;
+  --h-xl: 48px;
+
+  /* ── 모서리 ── */
+  --r-xs: 4px;
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 14px;
+  --r-pill: 999px;
+
+  /* ── 움직임 ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 0.15s;
+  --dur-2: 0.2s;
+  --dur-3: 0.3s;
+  --dur-4: 0.45s;
+
+  /* ── 의미 토큰: 어두운 테마(기본) ── */
+  --bg: var(--gray-50);
+  --bg-stage: var(--gray-0);
+  --surface: var(--gray-100);
+  --surface-hover: var(--gray-200);
+  --surface-raised: var(--gray-150);
+  --surface-key: var(--gray-300);
+  --fill: var(--white-a4);
+  --fill-faint: var(--white-a2);
+  --hover-layer: var(--white-a9);
+  --track: var(--gray-250);
+  --line: var(--gray-300);
+  --line-strong: var(--gray-350);
+  --line-faint: var(--white-a7);
+  --fg: var(--gray-900);
+  --fg-strong: var(--gray-1000);
+  --fg-dim: var(--gray-700);
+  --fg-faint: var(--gray-500);
+  --fg-muted: var(--gray-400);
+  --on-fg: var(--gray-0);
+  --accent: var(--fg);
+  --on-accent: var(--on-fg);
+  --danger: var(--red-500);
+  --on-danger: var(--gray-1000);
+  --danger-fill: var(--red-a10);
+  --danger-fill-hover: var(--red-a18);
+  --warn: var(--yellow-500);
+  --ok: var(--green-500);
+  --shadow-color: var(--black-a60);
+  --veil: var(--black-a88);
+
+  /* ── 그림자 ── */
+  --shadow-pop: 0 12px 32px var(--shadow-color);
+  --shadow-tip: 0 8px 20px var(--shadow-color);
+
+  color-scheme: dark;
+}
+
+/* ── 의미 토큰: 밝은 테마 ── */
+:root[data-theme="light"] {
+  --bg: var(--paper-100);
+  --bg-stage: var(--paper-50);
+  --surface: var(--gray-1000);
+  --surface-hover: var(--paper-200);
+  --surface-raised: var(--gray-1000);
+  --surface-key: var(--paper-200);
+  --fill: var(--black-a5);
+  --fill-faint: var(--black-a2);
+  --hover-layer: var(--black-a7);
+  --track: var(--paper-300);
+  --line: var(--paper-300);
+  --line-strong: var(--paper-400);
+  --line-faint: var(--black-a7);
+  --fg: var(--gray-150);
+  --fg-strong: var(--gray-0);
+  --fg-dim: var(--gray-600);
+  --fg-faint: var(--gray-750);
+  --fg-muted: var(--paper-400);
+  --on-fg: var(--gray-1000);
+  --shadow-color: var(--black-a12);
+  --veil: var(--paper-a90);
+
+  color-scheme: light;
+}

@@ -1,0 +1,1804 @@
+{
+ "commits": {
+  "blockgame": "6e1bdca 2026-11-23",
+  "ccw": "40e7236 2026-11-13"
+ },
+ "tokens": {
+  "gray-0": {
+   "value": "#000000",
+   "group": "primitive"
+  },
+  "gray-50": {
+   "value": "#0a0a0a",
+   "group": "primitive"
+  },
+  "gray-100": {
+   "value": "#111111",
+   "group": "primitive"
+  },
+  "gray-150": {
+   "value": "#141414",
+   "group": "primitive"
+  },
+  "gray-200": {
+   "value": "#1a1a1a",
+   "group": "primitive"
+  },
+  "gray-250": {
+   "value": "#222222",
+   "group": "primitive"
+  },
+  "gray-300": {
+   "value": "#2a2a2a",
+   "group": "primitive"
+  },
+  "gray-350": {
+   "value": "#333333",
+   "group": "primitive"
+  },
+  "gray-400": {
+   "value": "#3a3a3a",
+   "group": "primitive"
+  },
+  "gray-450": {
+   "value": "#4a4a4a",
+   "group": "primitive"
+  },
+  "gray-500": {
+   "value": "#555555",
+   "group": "primitive"
+  },
+  "gray-600": {
+   "value": "#6a6a6a",
+   "group": "primitive"
+  },
+  "gray-700": {
+   "value": "#8a8a8a",
+   "group": "primitive"
+  },
+  "gray-750": {
+   "value": "#9a9a9a",
+   "group": "primitive"
+  },
+  "gray-800": {
+   "value": "#b5b5b5",
+   "group": "primitive"
+  },
+  "gray-900": {
+   "value": "#ebebeb",
+   "group": "primitive"
+  },
+  "gray-1000": {
+   "value": "#ffffff",
+   "group": "primitive"
+  },
+  "paper-50": {
+   "value": "#fbfbfa",
+   "group": "primitive"
+  },
+  "paper-100": {
+   "value": "#f3f3f1",
+   "group": "primitive"
+  },
+  "paper-200": {
+   "value": "#e6e6e3",
+   "group": "primitive"
+  },
+  "paper-300": {
+   "value": "#d9d9d6",
+   "group": "primitive"
+  },
+  "paper-400": {
+   "value": "#c2c2bf",
+   "group": "primitive"
+  },
+  "red-500": {
+   "value": "#e8505b",
+   "group": "primitive"
+  },
+  "yellow-500": {
+   "value": "#f2cb4c",
+   "group": "primitive"
+  },
+  "green-500": {
+   "value": "#5cc45c",
+   "group": "primitive"
+  },
+  "blue-500": {
+   "value": "#41b6e6",
+   "group": "primitive"
+  },
+  "purple-500": {
+   "value": "#b14fd0",
+   "group": "primitive"
+  },
+  "white-a2": {
+   "value": "rgba(255, 255, 255, 0.02)",
+   "group": "primitive"
+  },
+  "white-a4": {
+   "value": "rgba(255, 255, 255, 0.04)",
+   "group": "primitive"
+  },
+  "white-a7": {
+   "value": "rgba(255, 255, 255, 0.07)",
+   "group": "primitive"
+  },
+  "white-a9": {
+   "value": "rgba(255, 255, 255, 0.09)",
+   "group": "primitive"
+  },
+  "black-a2": {
+   "value": "rgba(0, 0, 0, 0.02)",
+   "group": "primitive"
+  },
+  "black-a5": {
+   "value": "rgba(0, 0, 0, 0.05)",
+   "group": "primitive"
+  },
+  "black-a7": {
+   "value": "rgba(0, 0, 0, 0.07)",
+   "group": "primitive"
+  },
+  "black-a12": {
+   "value": "rgba(0, 0, 0, 0.12)",
+   "group": "primitive"
+  },
+  "black-a60": {
+   "value": "rgba(0, 0, 0, 0.6)",
+   "group": "primitive"
+  },
+  "black-a88": {
+   "value": "rgba(0, 0, 0, 0.88)",
+   "group": "primitive"
+  },
+  "paper-a90": {
+   "value": "rgba(251, 251, 250, 0.9)",
+   "group": "primitive"
+  },
+  "red-a10": {
+   "value": "rgba(232, 80, 91, 0.1)",
+   "group": "primitive"
+  },
+  "red-a18": {
+   "value": "rgba(232, 80, 91, 0.18)",
+   "group": "primitive"
+  },
+  "font": {
+   "value": "\"Helvetica Neue\", Helvetica, Arial, \"Apple SD Gothic Neo\", sans-serif",
+   "group": "type"
+  },
+  "font-code": {
+   "value": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "group": "type"
+  },
+  "text-1": {
+   "value": "clamp(10px, 9.6px + 0.095vw, 11.5px)",
+   "group": "type"
+  },
+  "text-2": {
+   "value": "clamp(11px, 10.6px + 0.095vw, 12.5px)",
+   "group": "type"
+  },
+  "text-3": {
+   "value": "clamp(12px, 11.6px + 0.095vw, 13.5px)",
+   "group": "type"
+  },
+  "text-4": {
+   "value": "clamp(13px, 12.6px + 0.095vw, 14.5px)",
+   "group": "type"
+  },
+  "text-5": {
+   "value": "clamp(17px, 15.5px + 0.38vw, 22px)",
+   "group": "type"
+  },
+  "text-6": {
+   "value": "clamp(20px, 18px + 0.5vw, 26px)",
+   "group": "type"
+  },
+  "text-7": {
+   "value": "clamp(24px, 20.3px + 0.95vw, 36px)",
+   "group": "type"
+  },
+  "text-8": {
+   "value": "clamp(28px, 22px + 1.1vw, 40px)",
+   "group": "type"
+  },
+  "leading-flat": {
+   "value": "1",
+   "group": "type"
+  },
+  "leading-tight": {
+   "value": "1.15",
+   "group": "type"
+  },
+  "leading-body": {
+   "value": "1.5",
+   "group": "type"
+  },
+  "weight-regular": {
+   "value": "400",
+   "group": "type"
+  },
+  "weight-medium": {
+   "value": "500",
+   "group": "type"
+  },
+  "weight-bold": {
+   "value": "700",
+   "group": "type"
+  },
+  "ls-caps": {
+   "value": "0.06em",
+   "group": "type"
+  },
+  "ls-tight": {
+   "value": "-0.02em",
+   "group": "type"
+  },
+  "sp-2": {
+   "value": "2px",
+   "group": "space"
+  },
+  "sp-4": {
+   "value": "4px",
+   "group": "space"
+  },
+  "sp-6": {
+   "value": "6px",
+   "group": "space"
+  },
+  "sp-8": {
+   "value": "8px",
+   "group": "space"
+  },
+  "sp-12": {
+   "value": "12px",
+   "group": "space"
+  },
+  "sp-16": {
+   "value": "16px",
+   "group": "space"
+  },
+  "sp-24": {
+   "value": "24px",
+   "group": "space"
+  },
+  "sp-32": {
+   "value": "32px",
+   "group": "space"
+  },
+  "sp-48": {
+   "value": "48px",
+   "group": "space"
+  },
+  "h-xs": {
+   "value": "28px",
+   "group": "size"
+  },
+  "h-s": {
+   "value": "32px",
+   "group": "size"
+  },
+  "h-m": {
+   "value": "36px",
+   "group": "size"
+  },
+  "h-l": {
+   "value": "40px",
+   "group": "size"
+  },
+  "h-xl": {
+   "value": "48px",
+   "group": "size"
+  },
+  "r-xs": {
+   "value": "4px",
+   "group": "radius"
+  },
+  "r-s": {
+   "value": "8px",
+   "group": "radius"
+  },
+  "r-m": {
+   "value": "12px",
+   "group": "radius"
+  },
+  "r-l": {
+   "value": "14px",
+   "group": "radius"
+  },
+  "r-pill": {
+   "value": "999px",
+   "group": "radius"
+  },
+  "ease-out": {
+   "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+   "group": "motion"
+  },
+  "dur-1": {
+   "value": "0.15s",
+   "group": "motion"
+  },
+  "dur-2": {
+   "value": "0.2s",
+   "group": "motion"
+  },
+  "dur-3": {
+   "value": "0.3s",
+   "group": "motion"
+  },
+  "dur-4": {
+   "value": "0.45s",
+   "group": "motion"
+  },
+  "bg": {
+   "value": "var(--gray-50)",
+   "light": "var(--paper-100)",
+   "group": "semantic"
+  },
+  "bg-stage": {
+   "value": "var(--gray-0)",
+   "light": "var(--paper-50)",
+   "group": "semantic"
+  },
+  "surface": {
+   "value": "var(--gray-100)",
+   "light": "var(--gray-1000)",
+   "group": "semantic"
+  },
+  "surface-hover": {
+   "value": "var(--gray-200)",
+   "light": "var(--paper-200)",
+   "group": "semantic"
+  },
+  "surface-raised": {
+   "value": "var(--gray-150)",
+   "light": "var(--gray-1000)",
+   "group": "semantic"
+  },
+  "surface-key": {
+   "value": "var(--gray-300)",
+   "light": "var(--paper-200)",
+   "group": "semantic"
+  },
+  "fill": {
+   "value": "var(--white-a4)",
+   "light": "var(--black-a5)",
+   "group": "semantic"
+  },
+  "fill-faint": {
+   "value": "var(--white-a2)",
+   "light": "var(--black-a2)",
+   "group": "semantic"
+  },
+  "hover-layer": {
+   "value": "var(--white-a9)",
+   "light": "var(--black-a7)",
+   "group": "semantic"
+  },
+  "track": {
+   "value": "var(--gray-250)",
+   "light": "var(--paper-300)",
+   "group": "semantic"
+  },
+  "line": {
+   "value": "var(--gray-300)",
+   "light": "var(--paper-300)",
+   "group": "semantic"
+  },
+  "line-strong": {
+   "value": "var(--gray-350)",
+   "light": "var(--paper-400)",
+   "group": "semantic"
+  },
+  "line-faint": {
+   "value": "var(--white-a7)",
+   "light": "var(--black-a7)",
+   "group": "semantic"
+  },
+  "fg": {
+   "value": "var(--gray-900)",
+   "light": "var(--gray-150)",
+   "group": "semantic"
+  },
+  "fg-strong": {
+   "value": "var(--gray-1000)",
+   "light": "var(--gray-0)",
+   "group": "semantic"
+  },
+  "fg-dim": {
+   "value": "var(--gray-700)",
+   "light": "var(--gray-600)",
+   "group": "semantic"
+  },
+  "fg-faint": {
+   "value": "var(--gray-500)",
+   "light": "var(--gray-750)",
+   "group": "semantic"
+  },
+  "fg-muted": {
+   "value": "var(--gray-400)",
+   "light": "var(--paper-400)",
+   "group": "semantic"
+  },
+  "on-fg": {
+   "value": "var(--gray-0)",
+   "light": "var(--gray-1000)",
+   "group": "semantic"
+  },
+  "accent": {
+   "value": "var(--fg)",
+   "group": "semantic"
+  },
+  "on-accent": {
+   "value": "var(--on-fg)",
+   "group": "semantic"
+  },
+  "danger": {
+   "value": "var(--red-500)",
+   "group": "semantic"
+  },
+  "on-danger": {
+   "value": "var(--gray-1000)",
+   "group": "semantic"
+  },
+  "danger-fill": {
+   "value": "var(--red-a10)",
+   "group": "semantic"
+  },
+  "danger-fill-hover": {
+   "value": "var(--red-a18)",
+   "group": "semantic"
+  },
+  "warn": {
+   "value": "var(--yellow-500)",
+   "group": "semantic"
+  },
+  "ok": {
+   "value": "var(--green-500)",
+   "group": "semantic"
+  },
+  "shadow-color": {
+   "value": "var(--black-a60)",
+   "light": "var(--black-a12)",
+   "group": "semantic"
+  },
+  "veil": {
+   "value": "var(--black-a88)",
+   "light": "var(--paper-a90)",
+   "group": "semantic"
+  },
+  "shadow-pop": {
+   "value": "0 12px 32px var(--shadow-color)",
+   "group": "shadow"
+  },
+  "shadow-tip": {
+   "value": "0 8px 20px var(--shadow-color)",
+   "group": "shadow"
+  }
+ },
+ "colors": {
+  "gray-0": [
+   {
+    "value": "#000000",
+    "blockgame": 6,
+    "ccw": 15
+   }
+  ],
+  "gray-50": [
+   {
+    "value": "#0a0a0a",
+    "blockgame": 5,
+    "ccw": 1
+   },
+   {
+    "value": "#0b0b0b",
+    "blockgame": 0,
+    "ccw": 2
+   }
+  ],
+  "gray-100": [
+   {
+    "value": "#111111",
+    "blockgame": 1,
+    "ccw": 11
+   },
+   {
+    "value": "#0e0e0e",
+    "blockgame": 0,
+    "ccw": 1
+   }
+  ],
+  "gray-150": [
+   {
+    "value": "#141414",
+    "blockgame": 3,
+    "ccw": 0
+   },
+   {
+    "value": "#161616",
+    "blockgame": 2,
+    "ccw": 0
+   }
+  ],
+  "gray-200": [
+   {
+    "value": "#1a1a1a",
+    "blockgame": 1,
+    "ccw": 3
+   },
+   {
+    "value": "#1c1c1c",
+    "blockgame": 1,
+    "ccw": 0
+   },
+   {
+    "value": "#1d1d1d",
+    "blockgame": 0,
+    "ccw": 1
+   },
+   {
+    "value": "#1e1e1e",
+    "blockgame": 0,
+    "ccw": 1
+   },
+   {
+    "value": "#1f1f1f",
+    "blockgame": 0,
+    "ccw": 1
+   }
+  ],
+  "gray-250": [
+   {
+    "value": "#222222",
+    "blockgame": 0,
+    "ccw": 4
+   },
+   {
+    "value": "#262626",
+    "blockgame": 1,
+    "ccw": 2
+   }
+  ],
+  "gray-300": [
+   {
+    "value": "#2a2a2a",
+    "blockgame": 2,
+    "ccw": 3
+   },
+   {
+    "value": "#2c2c2c",
+    "blockgame": 0,
+    "ccw": 1
+   }
+  ],
+  "gray-350": [
+   {
+    "value": "#333333",
+    "blockgame": 2,
+    "ccw": 6
+   }
+  ],
+  "gray-400": [
+   {
+    "value": "#3a3a3a",
+    "blockgame": 1,
+    "ccw": 3
+   }
+  ],
+  "gray-450": [
+   {
+    "value": "#4a4a4a",
+    "blockgame": 0,
+    "ccw": 2
+   }
+  ],
+  "gray-500": [
+   {
+    "value": "#555555",
+    "blockgame": 1,
+    "ccw": 3
+   }
+  ],
+  "gray-600": [
+   {
+    "value": "#6a6a6a",
+    "blockgame": 0,
+    "ccw": 1
+   },
+   {
+    "value": "#666666",
+    "blockgame": 0,
+    "ccw": 3
+   },
+   {
+    "value": "#6b6b6b",
+    "blockgame": 1,
+    "ccw": 0
+   }
+  ],
+  "gray-700": [
+   {
+    "value": "#8a8a8a",
+    "blockgame": 2,
+    "ccw": 2
+   }
+  ],
+  "gray-750": [
+   {
+    "value": "#9a9a9a",
+    "blockgame": 1,
+    "ccw": 0
+   }
+  ],
+  "gray-800": [
+   {
+    "value": "#b5b5b5",
+    "blockgame": 0,
+    "ccw": 1
+   }
+  ],
+  "gray-900": [
+   {
+    "value": "#ebebeb",
+    "blockgame": 3,
+    "ccw": 8
+   },
+   {
+    "value": "#eeeeee",
+    "blockgame": 2,
+    "ccw": 0
+   }
+  ],
+  "gray-1000": [
+   {
+    "value": "#ffffff",
+    "blockgame": 21,
+    "ccw": 0
+   }
+  ],
+  "paper-50": [
+   {
+    "value": "rgba(251,251,250,0.9)",
+    "blockgame": 1,
+    "ccw": 0
+   }
+  ],
+  "paper-100": [
+   {
+    "value": "#f3f3f1",
+    "blockgame": 2,
+    "ccw": 0
+   }
+  ],
+  "paper-200": [
+   {
+    "value": "#e6e6e3",
+    "blockgame": 1,
+    "ccw": 0
+   },
+   {
+    "value": "#e2e2df",
+    "blockgame": 2,
+    "ccw": 0
+   }
+  ],
+  "paper-300": [
+   {
+    "value": "#d9d9d6",
+    "blockgame": 1,
+    "ccw": 0
+   },
+   {
+    "value": "#d4d4d1",
+    "blockgame": 1,
+    "ccw": 0
+   }
+  ],
+  "paper-400": [
+   {
+    "value": "#c2c2bf",
+    "blockgame": 1,
+    "ccw": 0
+   }
+  ],
+  "red-500": [
+   {
+    "value": "#e8505b",
+    "blockgame": 12,
+    "ccw": 0
+   }
+  ],
+  "yellow-500": [
+   {
+    "value": "#f2cb4c",
+    "blockgame": 10,
+    "ccw": 0
+   }
+  ],
+  "green-500": [
+   {
+    "value": "#5cc45c",
+    "blockgame": 10,
+    "ccw": 0
+   }
+  ],
+  "blue-500": [
+   {
+    "value": "#41b6e6",
+    "blockgame": 9,
+    "ccw": 0
+   }
+  ],
+  "purple-500": [
+   {
+    "value": "#b14fd0",
+    "blockgame": 4,
+    "ccw": 0
+   }
+  ]
+ },
+ "scales": {
+  "h-xs": "28 · 30",
+  "h-s": "32 · 34",
+  "h-m": "36 · 38",
+  "h-l": "40 · 42",
+  "h-xl": "46 · 48",
+  "r-xs": "2 · 3 · 4 · 5",
+  "r-s": "8 · 9",
+  "r-m": "12",
+  "r-l": "14 · 18",
+  "r-pill": "999 · 50%",
+  "text-1": "blockgame --t1 · ccw --t1",
+  "text-2": "blockgame --t2 · ccw --t2",
+  "text-3": "blockgame --t3 · ccw --t3",
+  "text-4": "blockgame --t4 · ccw --t4",
+  "text-5": "blockgame --t5 · ccw --t5s",
+  "text-6": "blockgame --t6",
+  "text-7": "ccw --t5 · ccw --t6",
+  "text-8": "blockgame --t7",
+  "dur-1": "0.15 · 0.16 · 0.18",
+  "dur-2": "0.2 · 0.22 · 0.25",
+  "dur-3": "0.28 · 0.3 · 0.35",
+  "dur-4": "0.4 · 0.45 · 0.5"
+ },
+ "components": {
+  "icon": {
+   "tokens": {},
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".ds-icon",
+      "<Icon>"
+     ],
+     "total": 21,
+     "areas": {
+      "공용 UI": 8,
+      "Catalog": 4,
+      "Lab": 3,
+      "Sandbox": 3,
+      "App": 1,
+      "Battle": 1,
+      "Sprint": 1
+     }
+    },
+    "sourdonut": {
+     "names": [
+      "<Icon>"
+     ],
+     "total": 5,
+     "areas": {
+      "속성 탭": 1,
+      "개요": 1,
+      "이전 · 다음": 1,
+      "머리줄 · 사이드바": 1,
+      "토큰 그래프": 1
+     }
+    }
+   }
+  },
+  "button": {
+   "tokens": {
+    "sp-6": 1,
+    "h-m": 1,
+    "sp-24": 1,
+    "line": 1,
+    "r-pill": 1,
+    "fill": 1,
+    "fg": 5,
+    "text-3": 1,
+    "leading-flat": 1,
+    "dur-2": 4,
+    "ease-out": 4,
+    "surface-hover": 2,
+    "fg-dim": 2,
+    "on-fg": 1,
+    "fg-strong": 2,
+    "danger-fill": 2,
+    "danger": 4,
+    "danger-fill-hover": 1,
+    "on-danger": 1,
+    "accent": 2,
+    "on-accent": 1,
+    "h-s": 1,
+    "sp-16": 1,
+    "text-2": 1,
+    "h-l": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".btn",
+      "<Button>"
+     ],
+     "total": 65,
+     "areas": {
+      "Lab": 15,
+      "Sandbox": 8,
+      "공용 UI": 7,
+      "Catalog": 7,
+      "Sprint": 7,
+      "Experiments": 4,
+      "Finesse": 4,
+      "Opening": 4,
+      "Settings": 4,
+      "Battle": 3,
+      "ComingSoon": 1,
+      "LogoLab": 1
+     }
+    },
+    "ccw": {
+     "names": [
+      ".axbtn",
+      ".more"
+     ],
+     "total": 14,
+     "areas": {
+      "머리줄": 7,
+      "세 폭 보기": 7
+     }
+    },
+    "sourdonut": {
+     "names": [
+      "<Button>"
+     ],
+     "total": 2,
+     "areas": {
+      "속성 탭": 2
+     }
+    }
+   }
+  },
+  "iconButton": {
+   "tokens": {
+    "h-s": 2,
+    "r-pill": 1,
+    "fg-dim": 1,
+    "dur-2": 2,
+    "ease-out": 2,
+    "hover-layer": 1,
+    "fg": 3,
+    "h-m": 2,
+    "h-l": 2,
+    "surface": 1,
+    "surface-hover": 1,
+    "on-fg": 2,
+    "fg-strong": 1,
+    "danger": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".icon-btn",
+      ".am-btn",
+      "<IconButton>"
+     ],
+     "total": 24,
+     "areas": {
+      "Lab": 13,
+      "공용 UI": 7,
+      "Catalog": 3,
+      "Sandbox": 1
+     }
+    },
+    "ccw": {
+     "names": [
+      ".eye",
+      ".close",
+      "#zoom"
+     ],
+     "total": 28,
+     "areas": {
+      "머리줄": 22,
+      "격자": 6
+     }
+    },
+    "sourdonut": {
+     "names": [
+      "<IconButton>"
+     ],
+     "total": 4,
+     "areas": {
+      "속성 탭": 2,
+      "코드 블록": 1,
+      "머리줄 · 사이드바": 1
+     }
+    }
+   }
+  },
+  "segmented": {
+   "tokens": {
+    "sp-2": 1,
+    "sp-4": 5,
+    "r-pill": 3,
+    "surface": 1,
+    "sp-6": 2,
+    "h-xs": 1,
+    "sp-16": 1,
+    "fg-dim": 1,
+    "text-3": 1,
+    "leading-flat": 1,
+    "dur-3": 2,
+    "ease-out": 4,
+    "fg": 4,
+    "on-fg": 1,
+    "line-strong": 1,
+    "dur-4": 2,
+    "r-l": 1,
+    "sp-8": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".group",
+      "<Segmented>"
+     ],
+     "total": 20,
+     "areas": {
+      "Settings": 6,
+      "Catalog": 4,
+      "Opening": 4,
+      "공용 UI": 3,
+      "LogoLab": 2,
+      "Sandbox": 1
+     }
+    },
+    "ccw": {
+     "names": [
+      ".group",
+      ".pill",
+      ".axlist"
+     ],
+     "total": 33,
+     "areas": {
+      "머리줄": 33
+     }
+    },
+    "sourdonut": {
+     "names": [
+      "<Segmented>"
+     ],
+     "total": 1,
+     "areas": {
+      "토큰 그래프": 1
+     }
+    }
+   }
+  },
+  "chip": {
+   "tokens": {
+    "sp-6": 2,
+    "h-s": 1,
+    "sp-12": 1,
+    "r-pill": 1,
+    "fill": 1,
+    "fg-dim": 1,
+    "text-3": 1,
+    "leading-flat": 1,
+    "ls-caps": 1,
+    "dur-2": 2,
+    "ease-out": 2,
+    "surface-hover": 1,
+    "fg": 3,
+    "on-fg": 1,
+    "danger": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".chip-btn",
+      ".chip-grid",
+      "<Chip>",
+      "<ChipGrid>"
+     ],
+     "total": 20,
+     "areas": {
+      "Sandbox": 10,
+      "Catalog": 6,
+      "공용 UI": 4
+     }
+    },
+    "sourdonut": {
+     "names": [
+      ".sd-chip",
+      ".sd-chips",
+      "<Chip>"
+     ],
+     "total": 5,
+     "areas": {
+      "토큰 그래프": 3,
+      "컴포넌트 페이지": 2
+     }
+    }
+   }
+  },
+  "switch": {
+   "tokens": {
+    "sp-16": 2,
+    "sp-12": 3,
+    "r-l": 1,
+    "fill": 1,
+    "fg-dim": 2,
+    "dur-2": 4,
+    "ease-out": 5,
+    "surface-hover": 1,
+    "fg": 2,
+    "sp-2": 1,
+    "text-3": 1,
+    "leading-tight": 1,
+    "ls-caps": 1,
+    "text-1": 1,
+    "leading-body": 1,
+    "fg-faint": 1,
+    "r-pill": 1,
+    "track": 1,
+    "dur-3": 1,
+    "accent": 1,
+    "on-accent": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".switch-row",
+      ".switch",
+      "<Switch>"
+     ],
+     "total": 6,
+     "areas": {
+      "공용 UI": 2,
+      "Finesse": 2,
+      "Battle": 1,
+      "Catalog": 1
+     }
+    },
+    "sourdonut": {
+     "names": [
+      "<Switch>"
+     ],
+     "total": 1,
+     "areas": {
+      "속성 탭": 1
+     }
+    }
+   }
+  },
+  "checkbox": {
+   "tokens": {
+    "sp-8": 1,
+    "h-xs": 1,
+    "fg-dim": 1,
+    "text-2": 1,
+    "leading-tight": 1,
+    "ls-caps": 1,
+    "dur-1": 3,
+    "ease-out": 4,
+    "fg": 2,
+    "r-xs": 1,
+    "surface-key": 1,
+    "on-accent": 1,
+    "dur-2": 1,
+    "accent": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".check-row",
+      ".check-box",
+      "<Checkbox>"
+     ],
+     "total": 5,
+     "areas": {
+      "공용 UI": 2,
+      "Sandbox": 2,
+      "Catalog": 1
+     }
+    }
+   }
+  },
+  "slider": {
+   "tokens": {
+    "line": 2,
+    "fg": 3
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".slider",
+      ".slider-track",
+      ".lab-track"
+     ],
+     "total": 3,
+     "areas": {
+      "Settings": 2,
+      "Lab": 1
+     }
+    }
+   }
+  },
+  "menu": {
+   "tokens": {
+    "sp-8": 3,
+    "h-m": 1,
+    "sp-12": 2,
+    "sp-16": 1,
+    "r-pill": 1,
+    "surface": 2,
+    "fg": 5,
+    "text-3": 2,
+    "leading-flat": 1,
+    "dur-2": 3,
+    "ease-out": 6,
+    "surface-hover": 2,
+    "fg-dim": 3,
+    "fg-muted": 2,
+    "dur-3": 1,
+    "r-m": 2,
+    "sp-2": 1,
+    "sp-4": 3,
+    "surface-raised": 1,
+    "line": 1,
+    "shadow-pop": 1,
+    "h-s": 1,
+    "r-s": 1,
+    "leading-tight": 1,
+    "dur-1": 2,
+    "fill": 1,
+    "danger": 1,
+    "text-1": 1,
+    "fg-faint": 1,
+    "line-strong": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".dd",
+      ".dd-btn",
+      ".dd-menu",
+      ".am-menu",
+      "<Dropdown>",
+      "<ActionMenu>"
+     ],
+     "total": 17,
+     "areas": {
+      "공용 UI": 5,
+      "Battle": 3,
+      "Experiments": 3,
+      "Sandbox": 3,
+      "Catalog": 2,
+      "Lab": 1
+     }
+    },
+    "ccw": {
+     "names": [
+      ".axmenu",
+      "#results"
+     ],
+     "total": 19,
+     "areas": {
+      "머리줄": 19
+     }
+    },
+    "sourdonut": {
+     "names": [
+      "<Select>"
+     ],
+     "total": 1,
+     "areas": {
+      "속성 탭": 1
+     }
+    }
+   }
+  },
+  "search": {
+   "tokens": {
+    "h-m": 4,
+    "r-pill": 1,
+    "surface": 1,
+    "fg": 3,
+    "text-3": 1,
+    "leading-flat": 1,
+    "dur-4": 2,
+    "ease-out": 8,
+    "dur-2": 6,
+    "surface-hover": 2,
+    "fg-faint": 1,
+    "line-strong": 1,
+    "fg-dim": 2,
+    "sp-6": 2,
+    "line": 1
+   },
+   "origins": {
+    "ccw": {
+     "names": [
+      ".search",
+      "#q"
+     ],
+     "total": 39,
+     "areas": {
+      "머리줄": 39
+     }
+    },
+    "sourdonut": {
+     "names": [
+      "<Search>"
+     ],
+     "total": 1,
+     "areas": {
+      "머리줄 · 사이드바": 1
+     }
+    }
+   }
+  },
+  "kbd": {
+   "tokens": {
+    "sp-4": 2,
+    "sp-6": 2,
+    "r-xs": 1,
+    "surface-key": 1,
+    "fg-dim": 1,
+    "font": 1,
+    "text-1": 2,
+    "leading-flat": 1,
+    "sp-12": 1,
+    "leading-body": 1,
+    "fg-faint": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".kbd",
+      ".keys",
+      "<Kbd>",
+      "<KeyHints>"
+     ],
+     "total": 20,
+     "areas": {
+      "공용 UI": 5,
+      "Catalog": 4,
+      "Lab": 3,
+      "Finesse": 2,
+      "Sandbox": 2,
+      "App": 1,
+      "Battle": 1,
+      "Opening": 1,
+      "Sprint": 1
+     }
+    },
+    "ccw": {
+     "names": [
+      "#kbd kbd"
+     ],
+     "total": 1,
+     "areas": {
+      "단축키 팝오버": 1
+     }
+    }
+   }
+  },
+  "tooltip": {
+   "tokens": {
+    "sp-6": 2,
+    "sp-4": 1,
+    "sp-8": 2,
+    "r-s": 1,
+    "surface-raised": 1,
+    "line": 2,
+    "shadow-tip": 1,
+    "fg": 2,
+    "text-2": 1,
+    "leading-body": 1,
+    "weight-regular": 1,
+    "sp-12": 1,
+    "r-m": 1,
+    "fg-dim": 1,
+    "shadow-pop": 1,
+    "dur-1": 2,
+    "ease-out": 2
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".tip-body",
+      ".has-tip",
+      ".help-tip",
+      ".help-tip-body",
+      "<Tip>",
+      "<HelpTip>"
+     ],
+     "total": 13,
+     "areas": {
+      "공용 UI": 7,
+      "Catalog": 3,
+      "Sandbox": 3
+     }
+    },
+    "ccw": {
+     "names": [
+      "#kbd",
+      "#tip"
+     ],
+     "total": 26,
+     "areas": {
+      "격자": 20,
+      "단축키 팝오버": 6
+     }
+    },
+    "sourdonut": {
+     "names": [
+      ".sd-has-tip",
+      "<Tip>"
+     ],
+     "total": 2,
+     "areas": {
+      "속성 탭": 2
+     }
+    }
+   }
+  },
+  "stat": {
+   "tokens": {
+    "sp-2": 1,
+    "text-3": 1,
+    "leading-body": 1,
+    "fg-dim": 1,
+    "text-6": 1,
+    "leading-tight": 1,
+    "fg": 1,
+    "ls-tight": 1,
+    "text-5": 1,
+    "text-7": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".stat",
+      ".k",
+      ".v",
+      "<Stat>"
+     ],
+     "total": 130,
+     "areas": {
+      "Opening": 21,
+      "Sprint": 18,
+      "Settings": 17,
+      "Finesse": 15,
+      "Lab": 14,
+      "Catalog": 13,
+      "Battle": 10,
+      "Sandbox": 8,
+      "공용 UI": 5,
+      "Experiments": 5,
+      "LogoLab": 3,
+      "그 밖": 1
+     }
+    },
+    "ccw": {
+     "names": [
+      ".k",
+      ".v"
+     ],
+     "total": 25,
+     "areas": {
+      "격자 · 세 폭 보기": 25
+     }
+    }
+   }
+  },
+  "keyValue": {
+   "tokens": {
+    "sp-6": 1,
+    "sp-12": 1,
+    "text-3": 1,
+    "leading-body": 1,
+    "fg-faint": 1,
+    "fg": 3,
+    "fg-dim": 1,
+    "line-strong": 1,
+    "dur-2": 2,
+    "ease-out": 2
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".grid2",
+      ".cat-props"
+     ],
+     "total": 4,
+     "areas": {
+      "Finesse": 1,
+      "Opening": 1,
+      "Sprint": 1,
+      "Catalog": 1
+     }
+    },
+    "ccw": {
+     "names": [
+      ".kv",
+      ".info a"
+     ],
+     "total": 16,
+     "areas": {
+      "세 폭 보기": 16
+     }
+    }
+   }
+  },
+  "well": {
+   "tokens": {
+    "sp-8": 1,
+    "r-m": 1,
+    "fill": 1,
+    "sp-12": 1,
+    "text-2": 1,
+    "leading-body": 1,
+    "fg-faint": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".well",
+      "<Well>"
+     ],
+     "total": 4,
+     "areas": {
+      "Catalog": 2,
+      "공용 UI": 1,
+      "Sandbox": 1
+     }
+    }
+   }
+  },
+  "toast": {
+   "tokens": {
+    "sp-8": 1,
+    "h-l": 1,
+    "sp-16": 1,
+    "sp-12": 1,
+    "r-pill": 1,
+    "fg": 1,
+    "on-fg": 1,
+    "text-2": 1,
+    "leading-flat": 1,
+    "shadow-pop": 1,
+    "sp-48": 1,
+    "dur-2": 1,
+    "ease-out": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".toast",
+      ".toast-zone",
+      "<Toaster>"
+     ],
+     "total": 6,
+     "areas": {
+      "공용 UI": 4,
+      "App": 1,
+      "Catalog": 1
+     }
+    }
+   }
+  },
+  "dialog": {
+   "tokens": {
+    "sp-24": 3,
+    "veil": 1,
+    "dur-2": 1,
+    "ease-out": 1,
+    "r-l": 1,
+    "surface-raised": 1,
+    "line": 1,
+    "shadow-pop": 1,
+    "text-4": 1,
+    "leading-tight": 1,
+    "weight-medium": 1,
+    "fg": 1,
+    "sp-8": 2,
+    "text-3": 1,
+    "leading-body": 1,
+    "fg-dim": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".dialog",
+      ".dialog-back",
+      ".veil",
+      "<ConfirmDialog>"
+     ],
+     "total": 17,
+     "areas": {
+      "Settings": 4,
+      "공용 UI": 3,
+      "Sandbox": 3,
+      "Sprint": 2,
+      "Battle": 1,
+      "Finesse": 1,
+      "Opening": 1,
+      "Catalog": 1,
+      "Lab": 1
+     }
+    }
+   }
+  },
+  "progress": {
+   "tokens": {
+    "line": 1,
+    "fg": 1,
+    "dur-2": 1
+   },
+   "origins": {
+    "ccw": {
+     "names": [
+      "#boot"
+     ],
+     "total": 16,
+     "areas": {
+      "첫 로딩": 16
+     }
+    }
+   }
+  },
+  "stepper": {
+   "tokens": {
+    "sp-2": 2,
+    "r-pill": 2,
+    "fill": 1,
+    "h-xs": 3,
+    "fg-dim": 1,
+    "dur-2": 2,
+    "ease-out": 2,
+    "surface-hover": 1,
+    "fg": 3,
+    "fg-muted": 1,
+    "text-3": 1,
+    "leading-flat": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".stepper",
+      ".step-btn",
+      "<Stepper>"
+     ],
+     "total": 5,
+     "areas": {
+      "공용 UI": 3,
+      "Battle": 1,
+      "Catalog": 1
+     }
+    }
+   }
+  },
+  "advanced": {
+   "tokens": {
+    "sp-6": 2,
+    "h-xs": 1,
+    "sp-12": 1,
+    "r-pill": 1,
+    "fg-dim": 1,
+    "text-2": 1,
+    "leading-flat": 1,
+    "ls-caps": 2,
+    "dur-2": 2,
+    "ease-out": 9,
+    "surface-hover": 1,
+    "fg": 2,
+    "dur-3": 4,
+    "text-1": 1,
+    "leading-body": 1,
+    "fg-faint": 1,
+    "dur-4": 2,
+    "dur-1": 2
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".adv",
+      ".adv-toggle",
+      ".adv-body",
+      "<Advanced>"
+     ],
+     "total": 6,
+     "areas": {
+      "공용 UI": 3,
+      "Battle": 1,
+      "Finesse": 1,
+      "Opening": 1
+     }
+    }
+   }
+  },
+  "choiceList": {
+   "tokens": {
+    "sp-8": 2,
+    "h-xl": 2,
+    "sp-24": 1,
+    "r-pill": 1,
+    "fill": 1,
+    "fg-dim": 1,
+    "dur-2": 3,
+    "ease-out": 3,
+    "surface-hover": 2,
+    "fg": 3,
+    "accent": 1,
+    "text-5": 1,
+    "text-2": 1,
+    "ls-caps": 1,
+    "fg-faint": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".choice-list"
+     ],
+     "total": 2,
+     "areas": {
+      "Finesse": 1,
+      "Sprint": 1
+     }
+    }
+   }
+  },
+  "multiSelect": {
+   "tokens": {
+    "sp-2": 1,
+    "fg-faint": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".multi",
+      "<MultiSelect>"
+     ],
+     "total": 2,
+     "areas": {
+      "공용 UI": 1,
+      "Finesse": 1
+     }
+    }
+   }
+  },
+  "keyHints": {
+   "tokens": {
+    "ls-caps": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      "<ArrowIcon>"
+     ],
+     "total": 2,
+     "areas": {
+      "공용 UI": 2
+     }
+    }
+   }
+  },
+  "sliderField": {
+   "tokens": {
+    "sp-16": 1,
+    "fg-faint": 2,
+    "dur-1": 1,
+    "ease-out": 2,
+    "text-4": 1,
+    "leading-flat": 1,
+    "fg": 2,
+    "dur-2": 1,
+    "fg-dim": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".slider-def"
+     ],
+     "total": 1,
+     "areas": {
+      "Settings": 1
+     }
+    }
+   }
+  },
+  "keyStrokes": {
+   "tokens": {
+    "sp-4": 3,
+    "sp-6": 1,
+    "text-2": 1,
+    "leading-flat": 2,
+    "fg-dim": 1,
+    "ls-caps": 1,
+    "r-xs": 1,
+    "surface-hover": 1,
+    "fg-faint": 1,
+    "text-1": 1,
+    "dur-1": 2,
+    "ease-out": 2,
+    "accent": 1,
+    "on-accent": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".strokes",
+      ".strokes-row",
+      "<KeyStrokes>"
+     ],
+     "total": 7,
+     "areas": {
+      "공용 UI": 2,
+      "Battle": 1,
+      "Finesse": 1,
+      "Opening": 1,
+      "Sprint": 1,
+      "Sandbox": 1
+     }
+    }
+   }
+  },
+  "topBar": {
+   "tokens": {
+    "sp-12": 1,
+    "sp-16": 1,
+    "sp-2": 1,
+    "text-1": 1,
+    "weight-bold": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".topbar",
+      ".top-btn",
+      "<TopBar>"
+     ],
+     "total": 3,
+     "areas": {
+      "공용 UI": 2,
+      "App": 1
+     }
+    }
+   }
+  },
+  "notice": {
+   "tokens": {
+    "sp-8": 1,
+    "text-3": 1,
+    "leading-body": 1,
+    "warn": 1,
+    "danger": 1
+   },
+   "origins": {
+    "blockgame": {
+     "names": [
+      ".warn"
+     ],
+     "total": 1,
+     "areas": {
+      "Battle": 1
+     }
+    }
+   }
+  }
+ }
+}

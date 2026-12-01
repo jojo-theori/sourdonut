@@ -1,0 +1,146 @@
+{
+  "colors": {
+    "gray-0": ["#000000"],
+    "gray-50": ["#0a0a0a", "#0b0b0b"],
+    "gray-100": ["#111111", "#0e0e0e"],
+    "gray-150": ["#141414", "#161616"],
+    "gray-200": ["#1a1a1a", "#1c1c1c", "#1d1d1d", "#1e1e1e", "#1f1f1f"],
+    "gray-250": ["#222222", "#262626"],
+    "gray-300": ["#2a2a2a", "#2c2c2c"],
+    "gray-350": ["#333333"],
+    "gray-400": ["#3a3a3a"],
+    "gray-450": ["#4a4a4a"],
+    "gray-500": ["#555555"],
+    "gray-600": ["#6a6a6a", "#666666", "#6b6b6b"],
+    "gray-700": ["#8a8a8a"],
+    "gray-750": ["#9a9a9a"],
+    "gray-800": ["#b5b5b5"],
+    "gray-900": ["#ebebeb", "#eeeeee"],
+    "gray-1000": ["#ffffff"],
+    "paper-50": ["rgba(251,251,250,0.9)"],
+    "paper-100": ["#f3f3f1"],
+    "paper-200": ["#e6e6e3", "#e2e2df"],
+    "paper-300": ["#d9d9d6", "#d4d4d1"],
+    "paper-400": ["#c2c2bf"],
+    "red-500": ["#e8505b"],
+    "yellow-500": ["#f2cb4c"],
+    "green-500": ["#5cc45c"],
+    "blue-500": ["#41b6e6"],
+    "purple-500": ["#b14fd0"]
+  },
+  "scales": {
+    "h-xs": "28 · 30",
+    "h-s": "32 · 34",
+    "h-m": "36 · 38",
+    "h-l": "40 · 42",
+    "h-xl": "46 · 48",
+    "r-xs": "2 · 3 · 4 · 5",
+    "r-s": "8 · 9",
+    "r-m": "12",
+    "r-l": "14 · 18",
+    "r-pill": "999 · 50%",
+    "text-1": "blockgame --t1 · ccw --t1",
+    "text-2": "blockgame --t2 · ccw --t2",
+    "text-3": "blockgame --t3 · ccw --t3",
+    "text-4": "blockgame --t4 · ccw --t4",
+    "text-5": "blockgame --t5 · ccw --t5s",
+    "text-6": "blockgame --t6",
+    "text-7": "ccw --t5 · ccw --t6",
+    "text-8": "blockgame --t7",
+    "dur-1": "0.15 · 0.16 · 0.18",
+    "dur-2": "0.2 · 0.22 · 0.25",
+    "dur-3": "0.28 · 0.3 · 0.35",
+    "dur-4": "0.4 · 0.45 · 0.5"
+  },
+  "components": {
+    "button": {
+      "blockgame": { "classes": ["btn"], "jsx": ["Button"] },
+      "ccw": { "selectors": { ".axbtn": "머리줄", ".more": "세 폭 보기" } }
+    },
+    "iconButton": {
+      "blockgame": { "classes": ["icon-btn", "am-btn"], "jsx": ["IconButton"] },
+      "ccw": { "selectors": { ".eye": "머리줄", ".close": "머리줄", "#zoom": "격자" } }
+    },
+    "segmented": {
+      "blockgame": { "classes": ["group"], "jsx": ["Segmented"] },
+      "ccw": { "selectors": { ".group": "머리줄", ".pill": "머리줄", ".axlist": "머리줄" } }
+    },
+    "chip": {
+      "blockgame": { "classes": ["chip-btn", "chip-grid"], "jsx": ["Chip", "ChipGrid"] }
+    },
+    "switch": {
+      "blockgame": { "classes": ["switch-row", "switch"], "jsx": ["Switch"] }
+    },
+    "checkbox": {
+      "blockgame": { "classes": ["check-row", "check-box"], "jsx": ["Checkbox"] }
+    },
+    "slider": {
+      "blockgame": { "classes": ["slider", "slider-track", "lab-track"], "jsx": [] }
+    },
+    "menu": {
+      "blockgame": { "classes": ["dd", "dd-btn", "dd-menu", "am-menu"], "jsx": ["Dropdown", "ActionMenu"] },
+      "ccw": { "selectors": { ".axmenu": "머리줄", "#results": "머리줄" } }
+    },
+    "search": {
+      "ccw": { "selectors": { ".search": "머리줄", "#q": "머리줄" } }
+    },
+    "kbd": {
+      "blockgame": { "classes": ["kbd", "keys"], "jsx": ["Kbd", "KeyHints"] },
+      "ccw": { "selectors": { "#kbd kbd": "단축키 팝오버" } }
+    },
+    "tooltip": {
+      "blockgame": { "classes": ["tip-body", "has-tip", "help-tip", "help-tip-body"], "jsx": ["Tip", "HelpTip"] },
+      "ccw": { "selectors": { "#kbd": "단축키 팝오버", "#tip": "격자" } }
+    },
+    "stat": {
+      "blockgame": { "classes": ["stat", "k", "v"], "jsx": ["Stat"] },
+      "ccw": { "selectors": { ".k": "격자 · 세 폭 보기", ".v": "격자 · 세 폭 보기" } }
+    },
+    "keyValue": {
+      "blockgame": { "classes": ["grid2", "cat-props"], "jsx": [] },
+      "ccw": { "selectors": { ".kv": "세 폭 보기", ".info a": "세 폭 보기" } }
+    },
+    "well": {
+      "blockgame": { "classes": ["well"], "jsx": ["Well"] }
+    },
+    "toast": {
+      "blockgame": { "classes": ["toast", "toast-zone"], "jsx": ["Toaster"] }
+    },
+    "dialog": {
+      "blockgame": { "classes": ["dialog", "dialog-back", "veil"], "jsx": ["ConfirmDialog"] }
+    },
+    "progress": {
+      "ccw": { "selectors": { "#boot": "첫 로딩" } }
+    },
+    "icon": {
+      "blockgame": { "classes": ["ds-icon"], "jsx": ["Icon"] }
+    },
+    "stepper": {
+      "blockgame": { "classes": ["stepper", "step-btn"], "jsx": ["Stepper"] }
+    },
+    "advanced": {
+      "blockgame": { "classes": ["adv", "adv-toggle", "adv-body"], "jsx": ["Advanced"] }
+    },
+    "choiceList": {
+      "blockgame": { "classes": ["choice-list"], "jsx": [] }
+    },
+    "multiSelect": {
+      "blockgame": { "classes": ["multi"], "jsx": ["MultiSelect"] }
+    },
+    "keyHints": {
+      "blockgame": { "classes": [], "jsx": ["ArrowIcon"] }
+    },
+    "sliderField": {
+      "blockgame": { "classes": ["slider-def"], "jsx": [] }
+    },
+    "keyStrokes": {
+      "blockgame": { "classes": ["strokes", "strokes-row"], "jsx": ["KeyStrokes"] }
+    },
+    "topBar": {
+      "blockgame": { "classes": ["topbar", "top-btn"], "jsx": ["TopBar"] }
+    },
+    "notice": {
+      "blockgame": { "classes": ["warn"], "jsx": [] }
+    }
+  }
+}
