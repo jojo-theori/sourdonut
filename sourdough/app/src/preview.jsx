@@ -23,10 +23,11 @@ function Gallery({ keys, c }) {
         const spec = COMPONENTS[key];
         const on = hover === key;
         return (
-          <div key={key} onMouseEnter={() => setHover(key)} onMouseLeave={() => setHover(null)}
-            style={{ display: "flex", flexDirection: "column", minWidth: 0, border: `1px solid ${on ? c.line : c.lineFaint}`, borderRadius: c.rL, background: on ? c.fill : c.fillFaint, transition: "border-color .15s, background .15s" }}>
-            <div style={{ ...row, flex: 1, minHeight: 220, padding: "24px 16px", overflow: "hidden" }}>{spec.showcase ?? spec.render?.(defaultsOf(spec))}</div>
-            <a href={"#/components/" + key} onClick={(e) => { e.preventDefault(); post({ type: "go", href: "#/components/" + key }); }}
+          // 카드 어디를 눌러도 그 컴포넌트 페이지로 간다. 이름 줄의 링크는 키보드로 옮겨 다니는 자리
+          <div key={key} onMouseEnter={() => setHover(key)} onMouseLeave={() => setHover(null)} onClick={(e) => { e.preventDefault(); post({ type: "go", href: "#/components/" + key }); }}
+            style={{ display: "flex", flexDirection: "column", minWidth: 0, cursor: "pointer", border: `1px solid ${on ? c.line : c.lineFaint}`, borderRadius: c.rL, background: on ? c.fill : c.fillFaint, transition: "border-color .15s, background .15s" }}>
+            <div inert style={{ ...row, flex: 1, minHeight: 220, padding: "24px 16px", overflow: "hidden", pointerEvents: "none" }}>{spec.showcase ?? spec.render?.(defaultsOf(spec))}</div>
+            <a href={"#/components/" + key}
               style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px 16px", textDecoration: "none", fontFamily: c.font, fontSize: c.text4, lineHeight: c.leadingTight, fontWeight: c.medium, color: c.fg }}>
               <span>{spec.title}{spec.candidate && <span title="후보" style={{ display: "inline-block", width: 6, height: 6, marginLeft: 6, verticalAlign: "middle", borderRadius: 3, background: c.warn }} />}</span>
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style={{ fill: "none", stroke: on ? c.fg : c.fgFaint, strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", transform: "rotate(-90deg)" }}><path d="m6 9 6 6 6-6" /></svg>
@@ -144,6 +145,8 @@ function View({ request }) {
 
 function Root() {
   const [request, setRequest] = useState(null);
+  const kind = useRef(null);
+  kind.current = request?.kind;
   useEffect(() => {
     const onMessage = (e) => {
       const m = e.data;
@@ -153,8 +156,10 @@ function Root() {
     };
     window.addEventListener("message", onMessage);
     post({ type: "ready" });
-    // 속성 탭 캔버스의 확대·이동은 화면 쪽에서 한다. 미리보기 위에서 굴린 휠도 넘긴다
+    // 속성 탭 캔버스의 확대·이동은 화면 쪽에서 한다. 그때만 휠을 막고 넘긴다.
+    // 나머지(개요, 예시, 쇼케이스)는 막지 않는다. 이 문서는 내용 높이만큼이라 스크롤할 것이 없어 휠이 화면 문서로 이어진다
     const onWheel = (e) => {
+      if (kind.current !== "play") return;
       e.preventDefault();
       post({ type: "wheel", dx: e.deltaX, dy: e.deltaY, zoom: e.ctrlKey || e.metaKey, x: e.clientX, y: e.clientY });
     };
