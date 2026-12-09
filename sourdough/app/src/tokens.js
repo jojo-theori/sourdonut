@@ -20,3 +20,13 @@ export const closure = (names, theme) => {
   names.forEach(visit);
   return seen;
 };
+// 토큰 값이 "11 105 255" 처럼 색 채널만 적힌 시스템(Tailwind 의 rgb(var(--x) / <alpha>) 방식)도 칠할 수 있게 한다
+const CHANNELS = /^\d+(\.\d+)?\s+\d+(\.\d+)?\s+\d+(\.\d+)?(\s*\/\s*[\d.]+%?)?$/;
+const paint = (value) => (CHANNELS.test(value.trim()) ? `rgb(${value.trim()})` : value);
+// 값 안의 var() 를 모두 그 테마의 값으로 바꾼다
+export const deepResolve = (value, theme, seen = new Set()) =>
+  value.replace(/var\(--([\w-]+)\)/g, (whole, name) => (data.tokens[name] && !seen.has(name) ? deepResolve(declOf(name, theme), theme, new Set([...seen, name])) : whole));
+// 지금 화면 테마에서 그 토큰의 색(CSS 변수를 그대로 쓴다)
+export const swatchOf = (name) => (CHANNELS.test(resolve(name, "dark").trim()) ? `rgb(var(--${name}))` : `var(--${name})`);
+// 정한 테마에서 그 토큰의 색(두 테마를 나란히 보일 때)
+export const paintOf = (name, theme) => paint(deepResolve(declOf(name, theme), theme));

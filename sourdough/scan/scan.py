@@ -9,7 +9,7 @@
 - 컴포넌트 → 사용 현황: products 마다 scan 방식으로 원래 클래스·컴포넌트 이름이 나오는 횟수를 화면별로 센다
 - 기본 색 → 원래 값: origins.colors 의 값이 colorSources 제품들에 나오는 횟수
 """
-import collections, json, os, re, subprocess, sys
+import collections, importlib.util, json, os, re, subprocess, sys
 
 project = os.path.abspath(sys.argv[1])
 repos = dict(arg.split('=', 1) for arg in sys.argv[2:] if '=' in arg)
@@ -21,11 +21,28 @@ def read(path):
 
 
 def at(*parts):
+    """프로젝트 안의 경로. "@<제품 id>/..." 로 시작하면 --repo 로 받은 그 제품의 클론 안 경로"""
+    first = parts[0]
+    if first.startswith('@') and '/' in first:
+        rid, rest = first[1:].split('/', 1)
+        if rid in repos:
+            return os.path.join(repos[rid], rest, *parts[1:])
     return os.path.join(project, *parts)
 
 
 config = json.loads(read(at('sourdough.config.json')))
 system = config['system']
+
+# 프로젝트 플러그인: 정해진 방식으로 읽을 수 없는 시스템(Tailwind 테마, TSX 컴포넌트 등)을 위해 프로젝트가 함수를 준다
+#   tokens(ctx) -> {name: {value, light?}}       CSS 밖의 토큰을 더한다
+#   components(ctx) -> {key: {tokens: {name: n}, tier}}   컴포넌트 → 토큰, 층을 직접 정한다
+#   product_<scan.function>(ctx, product, root) -> {key: (names, Counter(area -> n))}   scan.type 이 "plugin" 인 제품
+plugin = None
+if config.get('plugin'):
+    spec = importlib.util.spec_from_file_location('sourdough_plugin', at(config['plugin']))
+    plugin = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(plugin)
+ctx = {'project': project, 'repos': repos, 'config': config, 'at': at, 'read': read}
 
 
 def commit(repo):
@@ -38,14 +55,32 @@ def commit(repo):
 # ── 토큰 ──
 DECL = re.compile(r'(--[\w-]+)\s*:\s*([^;]+);')
 tokens_css = re.sub(r'/\*.*?\*/', '', read(at(system['tokens'])), flags=re.S)
+
+
+def block(css, selector):
+    """선택자 뒤 { } 한 덩어리의 안쪽(중첩 괄호 포함)"""
+    start = css.index(selector)
+    i = css.index('{', start) + 1
+    depth = 1
+    for j in range(i, len(css)):
+        depth += {'{': 1, '}': -1}.get(css[j], 0)
+        if depth == 0:
+            return css[i:j]
+    return css[i:]
+
+
 light_selector = system.get('lightSelector')
-dark_block, light_block = (tokens_css.split(light_selector, 1) + [''])[:2] if light_selector else (tokens_css, '')
+if system.get('darkSelector'):
+    dark_block, light_block = block(tokens_css, system['darkSelector']), block(tokens_css, light_selector) if light_selector else ''
+else:
+    dark_block, light_block = (tokens_css.split(light_selector, 1) + [''])[:2] if light_selector else (tokens_css, '')
 tokens = {}
 for name, value in DECL.findall(dark_block):
     tokens[name[2:]] = {'value': value.strip()}
 for name, value in DECL.findall(light_block):
-    if name[2:] in tokens:
-        tokens[name[2:]]['light'] = value.strip()
+    tokens.setdefault(name[2:], {'value': value.strip()})['light'] = value.strip()
+if plugin and hasattr(plugin, 'tokens'):
+    tokens.update(plugin.tokens(ctx))
 groups = [(g['id'], re.compile(g.get('match') or '')) for g in config['tokenGroups']]
 for name, token in tokens.items():
     token['group'] = next(gid for gid, rx in groups if rx.search(name))
@@ -53,7 +88,7 @@ for name, token in tokens.items():
 # ── 컴포넌트 → 토큰, 층 ──
 component_tokens, component_tier = {}, {}
 for tier in system['tiers']:
-    path = at(tier['css'])
+    path = at(tier['css']) if tier.get('css') else ''
     if not os.path.exists(path):
         continue
     parts = re.split(r'/\*\s*@component\s+(\w+)\s*\*/', read(path))
@@ -63,13 +98,18 @@ for tier in system['tiers']:
         # 컴포넌트 안에서만 쓰는 변수(--pill-x 등)는 토큰이 아니므로 뺀다
         component_tokens[key] = dict(collections.Counter(n for n in re.findall(r'var\(--([\w-]+)', body) if n in tokens))
 
+if plugin and hasattr(plugin, 'components'):
+    for key, entry in plugin.components(ctx).items():
+        component_tokens[key] = {n: c for n, c in entry['tokens'].items() if n in tokens}
+        component_tier[key] = entry['tier']
+
 origins = json.loads(read(at(system['origins']))) if system.get('origins') else {'components': {}, 'colors': {}, 'scales': {}}
 
 
 # ── 제품 읽기: 방식마다 (제품, 컴포넌트 key) → {names, areas} 를 돌려준다 ──
 def product_root(product):
     """제품을 읽기 시작할 폴더. 레포가 있는 제품은 --repo 로 받은 클론 안의 scan.root, 없으면 프로젝트 안의 scan.root"""
-    base = repos.get(product['id']) if 'repo' in product else project
+    base = repos.get(product.get('repoId', product['id'])) if 'repo' in product else project
     return os.path.join(base, product['scan'].get('root', '.')) if base else None
 
 
@@ -182,7 +222,8 @@ def scan_uses(product, root):
     return {key: (sorted(names[key]), areas[key]) for key in areas}
 
 
-SCANNERS = {'jsx': scan_jsx, 'html': scan_html, 'uses': scan_uses}
+SCANNERS = {'jsx': scan_jsx, 'html': scan_html, 'uses': scan_uses,
+            'plugin': lambda product, root: getattr(plugin, 'product_' + product['scan']['function'])(ctx, product, root)}
 components = {key: {'tokens': used, 'tier': component_tier[key], 'origins': {}} for key, used in component_tokens.items()}
 commits = {}
 for product in config['products']:
@@ -191,7 +232,7 @@ for product in config['products']:
         print(f'  건너뜀: {product["id"]} (경로 없음, --repo {product["id"]}=<경로> 로 주세요)')
         continue
     if 'repo' in product:
-        commits[product['id']] = commit(root)
+        commits[product['id']] = commit(repos[product.get('repoId', product['id'])])
     for key, (names, areas) in SCANNERS[product['scan']['type']](product, root).items():
         if key in components and (sum(areas.values()) or product['scan']['type'] != 'uses'):
             components[key]['origins'][product['id']] = {'names': names, 'total': sum(areas.values()), 'areas': dict(areas.most_common())}

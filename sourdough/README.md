@@ -4,6 +4,11 @@
 
 이 폴더(엔진)에는 어떤 디자인 시스템에도 속하지 않는 것만 둡니다. 시스템마다 다른 것은 프로젝트 쪽의 `sourdough.config.json` 과 카탈로그 내용 파일에 둡니다.
 
+지금 이 엔진으로 관리하는 프로젝트는 둘입니다.
+
+- SourDonut: 이 저장소 뿌리. CSS 변수 토큰과 `@component` 주석을 정해진 방식으로 읽습니다
+- aprism: `../aprism 디자인시스템`. Tailwind 테마와 TSX 컴포넌트라 플러그인으로 읽습니다(`catalog/sourdough_plugin.py`, `catalog/vite.mjs`)
+
 ## 방법
 
 1. **토큰**: 값은 CSS 변수 하나의 파일에 둡니다. 어두운 테마가 기본이고 밝은 테마는 선택자 블록 하나로 덮습니다. 토큰은 이름 규칙으로 묶음(기본 색, 의미, 타이포그래피, 간격 등)에 들어갑니다.
@@ -28,21 +33,44 @@ zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
 | 키 | 뜻 |
 | --- | --- |
 | `name` | 디자인 시스템 이름 |
+| `plugin` | 프로젝트 플러그인(파이썬). 아래 참고 |
 | `system.tokens` | 토큰 CSS 파일 |
+| `system.darkSelector` | 어두운 테마 블록의 선택자. 없으면 밝은 테마 블록 앞의 모든 선언을 어두운 테마로 읽습니다 |
 | `system.lightSelector` | 밝은 테마 블록의 선택자. 없으면 한 테마만 읽습니다 |
 | `system.origins` | 원래 위치 파일 |
-| `system.tiers` | 층 목록 `{ id, label, css }`. 위에서부터 사이드바·개요 순서입니다 |
+| `system.tiers` | 층 목록 `{ id, label, css? }`. 위에서부터 사이드바·개요 순서입니다. `css` 가 없으면 플러그인이 층을 정합니다 |
 | `tokenGroups` | 토큰 묶음 `{ id, match }`. 정규식을 위에서부터 맞춰 처음 맞는 묶음에 넣습니다. 마지막은 빈 `match` 로 나머지를 받습니다 |
-| `products` | 시스템을 쓰거나 쓸 제품 `{ id, kind, path, repo?, scan }`. `repo` 가 있으면 클론 경로를 `--repo` 로 받습니다 |
+| `products` | 시스템을 쓰거나 쓸 제품 `{ id, kind, path, repo?, repoId?, scan }`. `repo` 가 있으면 클론 경로를 `--repo <repoId 또는 id>=<경로>` 로 받습니다 |
 | `colorSources` | 원래 색 값의 횟수를 셀 제품 id |
 | `data` | 스캔 결과를 쓸 경로 |
-| `catalog` | 카탈로그: `entry`(내용 파일), `public`(그대로 복사할 폴더), `out`(만든 HTML 을 둘 곳), `favicon`, `lang`, `title`, `description`, `og` |
+| `catalog` | 카탈로그: `entry`(내용 파일), `vite`(빌드에 더할 설정), `public`(그대로 복사할 폴더), `out`(만든 HTML 을 둘 곳), `favicon`, `lang`, `title`, `description`, `og` |
+
+경로는 프로젝트 폴더 기준입니다. `@<id>/...` 로 시작하면 `--repo` 로 받은 그 클론 안의 경로입니다(예: `@aprism/frontend/packages/design-system/src/styles/global.css`).
+
+토큰 값이 `11 105 255` 처럼 색 채널만 적혀 있어도(Tailwind 의 `rgb(var(--x) / <alpha>)` 방식) 엔진이 알아보고 `rgb()` 로 칠합니다.
 
 ### 제품 스캔 방식(`scan.type`)
 
 - `jsx`: React 코드. `root` 아래 파일에서 `className` 의 클래스와 `<Tag>` 를 셉니다. 화면은 `areas` 의 경로 규칙 `{ match, area, capitalize? }` 로 정합니다. origins 의 `classes`·`jsx` 와 잇습니다
 - `html`: 단일 HTML 파일(`file`). `<style>` 과 스크립트의 선택자를 셉니다. origins 의 `selectors`(선택자 → 화면)와 잇습니다
 - `uses`: 시스템을 이미 쓰는 코드. `files` 에서 `jsx`·`classes` 표에 있는 이름을 세고, 화면은 그 줄을 감싼 함수 이름(`functionAreas`)으로 정합니다
+- `plugin`: 플러그인의 `product_<function>(ctx, product, root)` 가 센다
+
+### 플러그인
+
+정해진 방식으로 읽을 수 없는 시스템은 프로젝트가 파이썬 파일 하나로 읽는 법을 줍니다. 있는 함수만 씁니다.
+
+| 함수 | 돌려줄 것 |
+| --- | --- |
+| `tokens(ctx)` | CSS 밖의 토큰 `{ name: { value, light? } }`. Tailwind 테마의 간격·모서리 등 |
+| `components(ctx)` | 컴포넌트 → 토큰과 층 `{ key: { tokens: { name: n }, tier } }` |
+| `product_<이름>(ctx, product, root)` | 제품 사용 현황 `{ key: (이름 목록, Counter(화면 → 횟수)) }` |
+
+`ctx` 에는 `project`, `repos`, `config`, `at`(경로 풀기), `read` 가 있습니다.
+
+### 빌드 확장: `catalog.vite`
+
+기본 내보내기 함수 `({ project, repos, at, here }) => Vite 설정 조각` 을 엔진 설정에 합칩니다. Tailwind 플러그인, 패키지 경로 별칭처럼 그 시스템을 그리는 데 필요한 것을 여기서 더합니다.
 
 ## 카탈로그 내용: `catalog.entry`
 
@@ -51,17 +79,20 @@ zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
 | 키 | 뜻 |
 | --- | --- |
 | `Brand` | 머리줄 왼쪽에 그릴 로고 컴포넌트 |
+| `Provider` | 화면 전체를 감쌀 컴포넌트(툴팁·토스트 Provider 등) |
+| `apiLabel` | 컴포넌트 페이지 API 표의 이름. 기본 "클래스" |
+| `importFrom` | React import 경로. 기본 `system/react.jsx`. 컴포넌트마다 `imports` 로 import 문 전체를 줄 수도 있습니다 |
 | `credit` | 사이드바 아래 한 줄 |
-| `components` | 컴포넌트 key → `{ title, react, desc, api, controls, render, code, examples, candidate }` |
+| `components` | 컴포넌트 key → `{ title, react, imports?, desc, api, controls, render?, code?, showcase?, examples, candidate? }`. 조절값 `type` 은 `select`·`bool`·`text`·`number` |
 | `groups` | 사이드바 묶음 `[이름, [key...]]` |
 | `controlDesc` | 속성 이름 → 설명 |
 | `tokenPages` | 토큰 페이지 `{ id, title, meta, Page, toc }` |
 | `tokenPageOf` | 토큰 묶음 → 그 토큰을 설명하는 페이지 id |
 | `graphModes` | 그래프의 토큰 종류 `{ value, label, group }` |
 
-내용 파일은 `@sourdough/kit` 에서 `data`, `Section`, `Table`, `Code`, `Ref`, `tokensOf`, `startsWith`, `usersOf`, `resolve`, `closure` 를 가져다 씁니다.
+내용 파일은 `@sourdough/kit` 에서 `data`, `Section`, `Table`, `Code`, `Ref`, `tokensOf`, `startsWith`, `usersOf`, `resolve`, `deepResolve`, `closure`, `swatchOf`, `paintOf` 를 가져다 씁니다.
 
 ## 아직 남은 것
 
-- 카탈로그 화면 자체는 SourDonut 으로 그립니다(`app/src/ui.js`). 보여 주는 시스템도 `:root` 에 토큰을 두므로, SourDonut 이 아닌 시스템(예: aprism)을 보이면 두 토큰이 겹칩니다. 미리보기를 iframe 으로 떼거나 화면 쪽 토큰에 범위를 두어야 합니다
+- 카탈로그 화면 자체는 SourDonut 으로 그립니다(`app/src/ui.js`). 보여 주는 시스템과 한 문서에 함께 있어서, 토큰 이름이나 전역 스타일이 겹치면 서로 영향을 줍니다. aprism 은 토큰이 `--color-*` 이고 전역 스타일이 `@layer` 안에 있어 겹치지 않았습니다. 겹치는 시스템이 생기면 미리보기를 iframe 으로 떼어야 합니다
 - 엔진은 아직 SourDonut 저장소 안에 있습니다. 따로 떼면 `ui.js` 의 상대 경로를 패키지 의존으로 바꿉니다

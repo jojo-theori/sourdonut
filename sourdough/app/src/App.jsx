@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import project from "@sd-catalog";
 import { Button, Icon, IconButton, Search, Select, Switch, Tip } from "./ui.js";
-import { Code, data, Section, Table } from "./kit.jsx";
+import { Code, data, Section, swatchOf, Table } from "./kit.jsx";
 import { TokenGraph } from "./graph.jsx";
 
 // 디자인 시스템마다 다른 것은 모두 프로젝트의 카탈로그 설정(@sd-catalog)과 스캔 결과(data)에서 온다
@@ -10,6 +10,9 @@ const CONTROL_DESC = project.controlDesc ?? {};
 const GROUPS = project.groups;
 const TOKEN_PAGES = project.tokenPages ?? [];
 const TOKEN_PAGE_OF = project.tokenPageOf ?? {};
+// 컴포넌트 페이지의 API 표 이름(SourDonut 은 클래스, React 컴포넌트 시스템은 속성)과 React import 경로
+const API_LABEL = project.apiLabel ?? "클래스";
+const importOf = (spec) => spec.imports ?? `import { ${spec.react} } from "${project.importFrom ?? "system/react.jsx"}"`;
 
 // ── 틀 ──
 const Toc = ({ items }) => (
@@ -33,7 +36,7 @@ const CANDIDATES = Object.keys(COMPONENTS).filter((key) => COMPONENTS[key].candi
 const Crumbs = ({ items }) => <span className="c-crumbs">{items.join(" / ")}</span>;
 
 // ── 컴포넌트 페이지 ──
-const typeOf = (control) => (control.type === "select" ? control.options.map((o) => `'${o}'`).join(" | ") : control.type === "bool" ? "boolean" : "string");
+const typeOf = (control) => (control.type === "select" ? control.options.map((o) => `'${o}'`).join(" | ") : control.type === "bool" ? "boolean" : control.type === "number" ? "number" : "string");
 
 // 모두 보기를 켤 수 있는 조절값의 값 목록
 const valuesOf = (control) => (control.type === "select" ? control.options : control.type === "bool" ? [false, true] : null);
@@ -235,6 +238,7 @@ function PlayControls({ spec, play }) {
               {control.type === "select" && <Select block disabled={all} text={all ? control.options.join(" · ") : undefined} value={value} onChange={(next) => play.set(control.name, next)} label={control.name} options={control.options.map((option) => ({ value: option, label: option }))} />}
               {control.type === "bool" && <Switch disabled={all} label={all ? "false · true" : String(value)} checked={value} onChange={(next) => play.set(control.name, next)} />}
               {control.type === "text" && <input className="c-input" aria-label={control.name} value={value} onChange={(e) => play.set(control.name, e.target.value)} />}
+              {control.type === "number" && <input className="c-input" type="number" aria-label={control.name} min={control.min} max={control.max} value={value} onChange={(e) => play.set(control.name, Number(e.target.value))} />}
             </div>
           </div>
         );
@@ -282,7 +286,9 @@ function ComponentPage({ id }) {
       <span>토큰 <b>{tokens.length}</b></span>
     </>
   );
-  const toc = [spec.candidate && ["candidate", "합칠지 정할 점"], ["usage", "사용법"], ["api", "클래스"], spec.examples.length > 0 && ["examples", "예시"], ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
+  const examples = spec.examples ?? [];
+  const api = spec.api ?? [];
+  const toc = [spec.candidate && ["candidate", "합칠지 정할 점"], spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
   return (
     <>
       <article className="c-page is-component">
@@ -293,7 +299,7 @@ function ComponentPage({ id }) {
         </header>
         <div className={"c-sticky" + (compact ? " is-compact" : "")}>
           <div className="c-tabs" role="tablist">
-            {[["overview", "개요"], ["props", "속성"]].map(([value, label]) => (
+            {[["overview", "개요"], spec.render && ["props", "속성"]].filter(Boolean).map(([value, label]) => (
               <button key={value} type="button" role="tab" aria-selected={tab === value} className={tab === value ? "is-on" : undefined} onClick={() => setTab(value)}>{label}</button>
             ))}
             <div className="c-sticky__sum" aria-hidden={!compact}>
@@ -306,7 +312,7 @@ function ComponentPage({ id }) {
           <PlayStage spec={spec} play={play} />
         ) : (
           <>
-            <div className="c-stage">{spec.showcase ?? spec.render(defaults)}</div>
+            <div className="c-stage">{spec.showcase ?? spec.render?.(defaults)}</div>
             {spec.candidate && (
               <Section id="candidate" title="합칠지 정할 점" note={`${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
                 <ul className="c-decide">
@@ -314,13 +320,16 @@ function ComponentPage({ id }) {
                 </ul>
               </Section>
             )}
-            <Section id="usage" title="사용법" note={spec.desc}>
-              <Code code={spec.code(defaults)} />
-              <span className="c-small">React: import {"{ "}{spec.react}{" }"} from "system/react.jsx"</span>
-            </Section>
-            <Section id="api" title="클래스">
-              <Table head={["클래스", "설명"]}>
-                {spec.api.map(([name, desc]) => (
+            {spec.code && (
+              <Section id="usage" title="사용법" note={spec.desc}>
+                <Code code={spec.code(defaults)} />
+                <span className="c-small">React: {importOf(spec)}</span>
+              </Section>
+            )}
+            {api.length > 0 && (
+            <Section id="api" title={API_LABEL}>
+              <Table head={[API_LABEL, "설명"]}>
+                {api.map(([name, desc]) => (
                   <tr key={name} data-token={name}>
                     <td>{name}</td>
                     <td>{desc}</td>
@@ -328,10 +337,11 @@ function ComponentPage({ id }) {
                 ))}
               </Table>
             </Section>
-            {spec.examples.length > 0 && (
+            )}
+            {examples.length > 0 && (
               <Section id="examples" title="예시">
                 <div className="c-examples">
-                  {spec.examples.map(([label, node]) => {
+                  {examples.map(([label, node]) => {
                     const [title, ...rest] = label.split(" — ");
                     return (
                       <div key={label} className="c-example">
@@ -347,7 +357,7 @@ function ComponentPage({ id }) {
               <div className="sd-chips c-tokens">
                 {tokens.map((name) => (
                   <a key={name} className="sd-chip" href={`#/tokens/${TOKEN_PAGE_OF[data.tokens[name].group]}/${name}`}>
-                    {data.tokens[name].group === "semantic" && <i className="sd-chip__dot" style={{ background: `var(--${name})` }} />}
+                    {data.tokens[name].group === "semantic" && <i className="sd-chip__dot" style={{ background: swatchOf(name) }} />}
                     {name}
                   </a>
                 ))}
@@ -403,7 +413,7 @@ function OverviewPage() {
               const defaults = Object.fromEntries(spec.controls.map((c) => [c.name, c.initial]));
               return (
                 <div key={key} className="c-gallery__card">
-                  <div className="c-gallery__stage">{spec.showcase ?? spec.render(defaults)}</div>
+                  <div className="c-gallery__stage">{spec.showcase ?? spec.render?.(defaults)}</div>
                   <a className="c-gallery__name" href={"#/components/" + key}>
                     <span>{spec.title}{spec.candidate && <Badge />}</span>
                     <Icon name="chevron" />

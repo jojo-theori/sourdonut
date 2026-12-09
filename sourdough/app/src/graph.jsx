@@ -3,7 +3,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import project from "@sd-catalog";
 import { Chip, Icon, Segmented } from "./ui.js";
 import { data } from "./kit.jsx";
-import { closure, declOf } from "./tokens.js";
+import { closure, declOf, swatchOf } from "./tokens.js";
 
 const COMPONENTS = project.components;
 
@@ -33,7 +33,7 @@ function build(mode, theme) {
   }
 
   const tokenNames = Object.keys(data.tokens).filter((name) => data.tokens[name].group === group && usedTokens.has(name));
-  for (const name of tokenNames) add("token", "t:" + name, name, { swatch: group === "semantic" ? `var(--${name})` : undefined, value: group === "semantic" ? undefined : declOf(name, theme).replace(/clamp\(([^,]+),.*,\s*([^)]+)\)/, "$1 – $2") });
+  for (const name of tokenNames) add("token", "t:" + name, name, { swatch: group === "semantic" ? swatchOf(name) : undefined, value: group === "semantic" ? undefined : declOf(name, theme).replace(/clamp\(([^,]+),.*,\s*([^)]+)\)/, "$1 – $2") });
 
   if (mode === "color") {
     const primitives = new Set();
@@ -45,7 +45,7 @@ function build(mode, theme) {
         }
       }
     }
-    for (const name of Object.keys(data.tokens)) if (primitives.has(name)) add("primitive", "p:" + name, name, { swatch: `var(--${name})` });
+    for (const name of Object.keys(data.tokens)) if (primitives.has(name)) add("primitive", "p:" + name, name, { swatch: swatchOf(name) });
   }
 
   const areas = new Map();

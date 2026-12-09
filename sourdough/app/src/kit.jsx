@@ -2,9 +2,9 @@
 import { useState } from "react";
 import data from "@sd-data";
 import { IconButton } from "./ui.js";
-import { closure, declOf, resolve } from "./tokens.js";
+import { closure, declOf, deepResolve, paintOf, resolve, swatchOf } from "./tokens.js";
 
-export { data, closure, declOf, resolve };
+export { data, closure, declOf, deepResolve, paintOf, resolve, swatchOf };
 
 // 컴포넌트 이름표(title)는 프로젝트 설정에 있다. 엔진이 시작할 때 알려 준다
 let titles = {};
@@ -55,7 +55,7 @@ export function Code({ code }) {
 
 export const Ref = ({ name, theme }) => (
   <span className="c-ref">
-    <i className="c-swatch" style={{ background: resolve(name, theme) }} />
+    <i className="c-swatch" style={{ background: paintOf(name, theme) }} />
     {declOf(name, theme).replace(/^var\(--([\w-]+)\)$/, "$1")}
   </span>
 );
