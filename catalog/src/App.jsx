@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Icon, IconButton, Search, Select, Switch, Tip } from "../../system/react.jsx";
+import { Button, Icon, IconButton, Select, Tip } from "../../system/react.jsx";
+import { Switch } from "../../local/blockgame/react.jsx";
+import { Search } from "../../local/ccw/react.jsx";
 import { COMPONENTS, CONTROL_DESC, GROUPS } from "./components.jsx";
 import { closure, declOf, resolve, TokenGraph } from "./graph.jsx";
 import data from "./graph-data.json";
@@ -253,8 +255,13 @@ const Toc = ({ items }) => (
   </nav>
 );
 
-// 후보 딱지: 시스템에 합칠지 정하기 전인 컴포넌트(umjo-ui 에서 옮겨 온 것, 새로 제안한 것)
-const Badge = () => <span className="c-badge" title="후보. 시스템에 합칠지 정하기 전입니다">후보</span>;
+// 후보 표시: 점 하나. 시스템에 합칠지 정하기 전인 컴포넌트(umjo-ui 에서 옮겨 온 것, 새로 제안한 것)
+const Badge = () => <span className="c-badge" role="img" aria-label="후보" title="후보. 합칠지 정하기 전입니다" />;
+// 층: 공통(system/)과 로컬(local/<이름>/). 파일 위치로 정해지고 graph-data.json 의 tier 에 담긴다
+const TIERS = [["core", "공통"], ["blockgame", "로컬 · blockgame"], ["ccw", "로컬 · ccw"], ["proposed", "제안"]];
+const tierOf = (key) => data.components[key]?.tier ?? "core";
+const TIER_LABEL = Object.fromEntries(TIERS);
+const groupsIn = (tier, keep = () => true) => GROUPS.map((group) => ({ ...group, keys: group.keys.filter((key) => tierOf(key) === tier && keep(key)) })).filter((group) => group.keys.length > 0);
 const CANDIDATES = Object.keys(COMPONENTS).filter((key) => COMPONENTS[key].candidate);
 
 const Crumbs = ({ items }) => <span className="c-crumbs">{items.join(" / ")}</span>;
@@ -517,7 +524,7 @@ function ComponentPage({ id }) {
     <>
       <article className="c-page is-component">
         <header className="c-head" ref={headRef}>
-          <Crumbs items={["컴포넌트", group.title]} />
+          <Crumbs items={[TIER_LABEL[tierOf(id)], group.title]} />
           <h1>{spec.title}{spec.candidate && <Badge />}</h1>
           <p className="c-meta">{meta}</p>
         </header>
@@ -626,23 +633,30 @@ function OverviewPage() {
     <article className="c-page is-wide">
       <header className="c-head">
         <h1>개요</h1>
-        {CANDIDATES.length > 0 && <p>후보 딱지가 붙은 {CANDIDATES.length}개는 시스템에 합칠지 정하기 전입니다. umjo-ui 에서 옮겨 온 것이 {CANDIDATES.filter((key) => COMPONENTS[key].candidate.from !== "제안").length}개, 새로 제안한 것이 {CANDIDATES.filter((key) => COMPONENTS[key].candidate.from === "제안").length}개입니다.</p>}
+        <p className="c-meta">
+          {TIERS.map(([tier, label]) => <span key={tier}>{label} <b>{Object.keys(COMPONENTS).filter((key) => tierOf(key) === tier).length}</b></span>)}
+        </p>
       </header>
-      <div className="c-gallery">
-        {GROUPS.flatMap((group) => group.keys).map((key) => {
-          const spec = COMPONENTS[key];
-          const defaults = Object.fromEntries(spec.controls.map((c) => [c.name, c.initial]));
-          return (
-            <div key={key} className="c-gallery__card">
-              <div className="c-gallery__stage">{spec.showcase ?? spec.render(defaults)}</div>
-              <a className="c-gallery__name" href={"#/components/" + key}>
-                <span>{spec.title}{spec.candidate && <Badge />}</span>
-                <Icon name="chevron" />
-              </a>
-            </div>
-          );
-        })}
-      </div>
+      {TIERS.map(([tier, label]) => (
+        <section key={tier} className="c-section">
+          <h2>{label}</h2>
+          <div className="c-gallery">
+            {groupsIn(tier).flatMap((group) => group.keys).map((key) => {
+              const spec = COMPONENTS[key];
+              const defaults = Object.fromEntries(spec.controls.map((c) => [c.name, c.initial]));
+              return (
+                <div key={key} className="c-gallery__card">
+                  <div className="c-gallery__stage">{spec.showcase ?? spec.render(defaults)}</div>
+                  <a className="c-gallery__name" href={"#/components/" + key}>
+                    <span>{spec.title}{spec.candidate && <Badge />}</span>
+                    <Icon name="chevron" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
     </article>
   );
 }
@@ -650,7 +664,7 @@ function OverviewPage() {
 // 사이드바 순서대로 늘어놓은 모든 페이지
 const PAGE_ORDER = [
   ...TOKEN_PAGES.map((page) => ({ to: "tokens/" + page.id, title: page.title, section: "토큰" })),
-  ...GROUPS.flatMap((group) => group.keys.map((key) => ({ to: "components/" + key, title: COMPONENTS[key].title, section: group.title }))),
+  ...TIERS.flatMap(([tier]) => groupsIn(tier).flatMap((group) => group.keys.map((key) => ({ to: "components/" + key, title: COMPONENTS[key].title, section: group.title })))),
 ];
 
 function Pager({ current }) {
@@ -728,9 +742,7 @@ export function App() {
   const keyword = query.trim().toLowerCase();
   const matches = (title) => title.toLowerCase().includes(keyword);
   const tokenLinks = PAGE_ORDER.filter((entry) => entry.section === "토큰" && matches(entry.title));
-  // 후보는 원래 자리에 그대로 두고, 맨 위에 한 번 더 모아 보여 준다
-  const candidateLinks = CANDIDATES.filter((key) => matches(COMPONENTS[key].title));
-  const groups = GROUPS.map((group) => ({ ...group, keys: group.keys.filter((key) => matches(COMPONENTS[key].title)) })).filter((group) => group.keys.length > 0);
+  const tierSections = TIERS.map(([tier, label]) => ({ tier, label, groups: groupsIn(tier, (key) => matches(COMPONENTS[key].title)) })).filter((section) => section.groups.length > 0);
 
   return (
     <div className="c-app sd-root">
@@ -770,13 +782,6 @@ export function App() {
         <aside className="c-side">
           <Search open value={query} onChange={setQuery} placeholder="컴포넌트 검색…" />
           <nav className="c-nav">
-            {candidateLinks.length > 0 && (
-              <NavSection title="후보" forceOpen={keyword !== ""}>
-                <div className="c-nav__list">
-                  {candidateLinks.map((key) => <NavLink key={key} to={"components/" + key} current={current}>{COMPONENTS[key].title}</NavLink>)}
-                </div>
-              </NavSection>
-            )}
             {tokenLinks.length > 0 && (
               <NavSection title="토큰" forceOpen={keyword !== ""}>
                 <div className="c-nav__list">
@@ -784,9 +789,9 @@ export function App() {
                 </div>
               </NavSection>
             )}
-            {groups.length > 0 && (
-              <NavSection title="컴포넌트" forceOpen={keyword !== ""}>
-                {groups.map((group) => (
+            {tierSections.map((section) => (
+              <NavSection key={section.tier} title={section.label} forceOpen={keyword !== ""}>
+                {section.groups.map((group) => (
                   <div key={group.title}>
                     <span className="c-nav__sub">{group.title}</span>
                     <div className="c-nav__list">
@@ -795,8 +800,8 @@ export function App() {
                   </div>
                 ))}
               </NavSection>
-            )}
-            {tokenLinks.length + groups.length === 0 && <span className="c-nav__sub">찾는 것이 없습니다</span>}
+            ))}
+            {tokenLinks.length + tierSections.length === 0 && <span className="c-nav__sub">찾는 것이 없습니다</span>}
           </nav>
           <p className="c-credit">Made with love by <a href="https://umjo.me" target="_blank" rel="noopener">umjo.me</a></p>
         </aside>

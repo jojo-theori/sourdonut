@@ -1,0 +1,23 @@
+/* SourDonut 로컬: ccw 에서만 쓰는 컴포넌트.
+   system/tokens.css 와 system/components.css 다음에 읽는다. 값은 시스템 토큰만 쓴다.
+   두 제품 이상에서 쓰이게 되면 system/components.css 로 옮긴다. */
+
+/* @component search */
+.sd-search { position: relative; display: inline-block; }
+.sd-search__input { width: var(--h-m); height: var(--h-m); padding: 0 0 0 var(--h-m); border: 0; border-radius: var(--r-pill); outline: none; background: var(--surface); color: var(--fg); font-size: var(--text-3); line-height: var(--leading-flat); cursor: pointer; transition: width var(--dur-4) var(--ease-out), background var(--dur-2) var(--ease-out), padding var(--dur-4) var(--ease-out); }
+.sd-search__input:hover { background: var(--surface-hover); }
+.sd-search__input::placeholder { color: transparent; transition: color var(--dur-2) var(--ease-out); }
+.sd-search__input::-webkit-search-cancel-button { display: none; }
+.sd-search__input:focus, .sd-search.has-value .sd-search__input, .sd-search.is-open .sd-search__input { width: var(--search-width, 280px); padding-right: var(--h-m); background: var(--surface-hover); cursor: text; }
+.sd-search__input:focus::placeholder, .sd-search.is-open .sd-search__input::placeholder { color: var(--fg-faint); }
+.sd-search__input:focus-visible { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sd-search > .sd-icon { position: absolute; left: 10px; top: 10px; color: var(--fg-dim); pointer-events: none; transition: color var(--dur-2) var(--ease-out); }
+.sd-search:hover > .sd-icon, .sd-search:focus-within > .sd-icon { color: var(--fg); }
+.sd-search__clear { position: absolute; right: var(--sp-6); top: var(--sp-6); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--fg-dim); cursor: pointer; opacity: 0; pointer-events: none; transition: color var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out); }
+.sd-search__clear:hover { background: var(--line); color: var(--fg); }
+.sd-search.has-value .sd-search__clear, .sd-search:focus-within .sd-search__clear { opacity: 1; pointer-events: auto; }
+.sd-search__clear .sd-icon { width: 12px; height: 12px; }
+
+/* @component progress */
+.sd-progress { width: 180px; height: 1px; overflow: hidden; background: var(--line); }
+.sd-progress > i { display: block; height: 100%; background: var(--fg); transform: scaleX(var(--value, 0)); transform-origin: 0 50%; transition: transform var(--dur-2) linear; }

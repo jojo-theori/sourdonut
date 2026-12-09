@@ -286,8 +286,7 @@ html { scroll-padding-top: 112px; scrollbar-gutter: stable; }
 @media (min-width: 1181px) { .c-main:has(.c-props, .c-toc) { justify-content: flex-end; } .c-main:has(.c-props, .c-toc) .c-page { margin: 0 auto; } }
 
 /* 후보 딱지: umjo-ui 에서 옮겨 와 합칠지 정하기 전인 컴포넌트 */
-.c-badge { display: inline-flex; align-items: center; gap: var(--sp-4); height: 18px; margin-left: var(--sp-8); padding: 0 var(--sp-6); border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: var(--text-1); line-height: var(--leading-flat); font-weight: var(--weight-regular); letter-spacing: 0; color: var(--fg-dim); vertical-align: middle; white-space: nowrap; }
-.c-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--warn); }
-.c-nav__list a .c-badge { margin-left: auto; }
-.c-head h1 .c-badge { height: 22px; margin-left: var(--sp-12); padding: 0 var(--sp-8); font-size: var(--text-2); transform: translateY(-0.15em); }
+.c-badge { display: inline-block; flex: none; width: 6px; height: 6px; margin-left: var(--sp-8); border-radius: 50%; background: var(--warn); vertical-align: middle; }
+.c-nav__list a .c-badge { margin-left: auto; margin-right: var(--sp-4); }
+.c-head h1 .c-badge { width: 8px; height: 8px; margin-left: var(--sp-12); vertical-align: 0.35em; }
 .c-decide { display: flex; flex-direction: column; gap: var(--sp-6); margin: 0; padding: var(--sp-16) var(--sp-16) var(--sp-16) var(--sp-32); border-radius: var(--r-m); background: var(--fill); font-size: var(--text-3); line-height: var(--leading-body); color: var(--fg-dim); }

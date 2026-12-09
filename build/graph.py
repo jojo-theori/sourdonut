@@ -2,7 +2,7 @@
 
 사용: python3 -I graph.py <system 폴더> <blockgame 클론> <ccw 클론> <출력 json>
 - 토큰: system/tokens.css 의 선언을 읽는다(어두운 테마 = :root, 밝은 테마 = [data-theme="light"])
-- 컴포넌트 → 토큰: system/components.css 를 "@component <key>" 주석으로 나눠 var(--x) 를 센다
+- 컴포넌트 → 토큰: system/components.css(공통)와 local/<이름>/components.css(로컬)를 "@component <key>" 주석으로 나눠 var(--x) 를 센다
 - 컴포넌트 → 원래 위치: system/origins.json 에 적은 원래 클래스·컴포넌트 이름이 두 레포에 나오는 횟수를 화면별로 센다
 - 기본 색 → 원래 값: origins.json 의 colors 에 적은 값이 두 레포에 나오는 횟수
 """
@@ -52,10 +52,18 @@ for name, token in tokens.items():
     token['group'] = group_of(name)
 
 # ── 컴포넌트 → 토큰 ──
-components_css = read(os.path.join(system, 'components.css'))
-parts = re.split(r'/\*\s*@component\s+(\w+)\s*\*/', components_css)
+# 층: system/components.css 는 공통, local/<이름>/components.css 는 그 이름의 로컬
+local_root = os.path.join(os.path.dirname(os.path.abspath(system)), 'local')
+css_files = [('core', os.path.join(system, 'components.css'))]
+if os.path.isdir(local_root):
+    css_files += [(name, os.path.join(local_root, name, 'components.css')) for name in sorted(os.listdir(local_root))
+                  if os.path.exists(os.path.join(local_root, name, 'components.css'))]
 component_tokens = {}
-for key, body in zip(parts[1::2], parts[2::2]):
+component_tier = {}
+for tier, path in css_files:
+  parts = re.split(r'/\*\s*@component\s+(\w+)\s*\*/', read(path))
+  for key, body in zip(parts[1::2], parts[2::2]):
+    component_tier[key] = tier
     body = body.split('@media (prefers-reduced-motion')[0]
     # 컴포넌트 안에서만 쓰는 변수(--pill-x, --cols 등)는 토큰이 아니므로 뺀다
     component_tokens[key] = dict(collections.Counter(n for n in re.findall(r'var\(--([\w-]+)', body) if n in tokens))
@@ -123,7 +131,7 @@ def ccw_count(selector):
 components = {}
 for key, used in component_tokens.items():
     spec = origins['components'].get(key, {})
-    entry = {'tokens': used, 'origins': {}}
+    entry = {'tokens': used, 'tier': component_tier[key], 'origins': {}}
     if 'blockgame' in spec:
         areas = collections.Counter()
         names = []
