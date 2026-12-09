@@ -643,7 +643,7 @@ export function App() {
             <svg className="c-wordmark" viewBox="0 -75 489 75" role="img" aria-label="SourDonut">
               <path d={WORDMARK} />
             </svg>
-            <span>Design System</span>
+            <span>by sour dough</span>
           </span>
         </a>
         <nav>
