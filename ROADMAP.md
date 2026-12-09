@@ -35,7 +35,7 @@
 
 - `react.jsx`를 `.tsx`로 바꾸고 props를 유니온 타입으로 적습니다(`variant: 'primary' | 'secondary' | 'ghost'`).
 - 토큰 이름도 타입으로 내보냅니다(`tokens.css`에서 생성).
-- 카탈로그의 속성 탭 조절값을 타입에서 읽어 오도록 바꿔, `catalog/src/components.jsx`에 손으로 적은 목록을 없앱니다.
+- 카탈로그의 속성 탭 조절값을 타입에서 읽어 오도록 바꿔, `catalog/components.jsx`에 손으로 적은 목록을 없앱니다.
 
 ### 3. blockgame 적용
 

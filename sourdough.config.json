@@ -1,0 +1,81 @@
+{
+  "name": "SourDonut",
+  "system": {
+    "tokens": "system/tokens.css",
+    "lightSelector": ":root[data-theme=\"light\"]",
+    "origins": "system/origins.json",
+    "tiers": [
+      { "id": "core", "label": "공통", "css": "system/components.css" },
+      { "id": "blockgame", "label": "로컬 · blockgame", "css": "local/blockgame/components.css" },
+      { "id": "ccw", "label": "로컬 · ccw", "css": "local/ccw/components.css" },
+      { "id": "proposed", "label": "제안", "css": "local/proposed/components.css" }
+    ]
+  },
+  "tokenGroups": [
+    { "id": "primitive", "match": "^(gray|paper|red|yellow|green|blue|purple|white|black)-" },
+    { "id": "type", "match": "^(text-|font|leading-|weight-|ls-)" },
+    { "id": "space", "match": "^sp-" },
+    { "id": "size", "match": "^h-" },
+    { "id": "radius", "match": "^r-" },
+    { "id": "motion", "match": "^(dur-|ease-)" },
+    { "id": "shadow", "match": "^shadow-(pop|tip)$" },
+    { "id": "semantic", "match": "" }
+  ],
+  "products": [
+    {
+      "id": "sourdonut",
+      "kind": "이 카탈로그, 실제 사용",
+      "path": "sourdough/app/src",
+      "scan": {
+        "type": "uses",
+        "root": "sourdough/app/src",
+        "files": ["App.jsx", "graph.jsx"],
+        "classPrefix": "sd-",
+        "jsx": { "Button": "button", "IconButton": "iconButton", "Segmented": "segmented", "Chip": "chip", "Switch": "switch", "Checkbox": "checkbox", "Slider": "slider", "Select": "menu", "Menu": "menu", "ActionMenu": "menu", "Search": "search", "Kbd": "kbd", "Tip": "tooltip", "Stat": "stat", "KeyValue": "keyValue", "Well": "well", "Toast": "toast", "Dialog": "dialog", "Progress": "progress", "Icon": "icon" },
+        "classes": { "btn": "button", "iconbtn": "iconButton", "seg": "segmented", "chip": "chip", "chips": "chip", "switch": "switch", "check": "checkbox", "slider": "slider", "select": "menu", "menu": "menu", "pop": "menu", "search": "search", "kbd": "kbd", "keys": "kbd", "tip": "tooltip", "has-tip": "tooltip", "stat": "stat", "kv": "keyValue", "link": "keyValue", "well": "well", "toast": "toast", "dialog": "dialog", "progress": "progress", "icon": "icon" },
+        "functionAreas": { "App": "머리줄 · 사이드바", "NavSection": "머리줄 · 사이드바", "Pager": "이전 · 다음", "Code": "코드 블록", "PlayStage": "속성 탭", "PlayControls": "속성 탭", "ComponentPage": "컴포넌트 페이지", "OverviewPage": "개요", "TokenGraph": "토큰 그래프" }
+      }
+    },
+    {
+      "id": "blockgame",
+      "kind": "바꿀 대상",
+      "path": "src/ui · src/styles",
+      "repo": "https://github.com/thumbjiho/blockgame.git",
+      "scan": {
+        "type": "jsx",
+        "root": "src",
+        "skip": ["bots", "holo", "engine"],
+        "areas": [
+          { "match": "^modes/([^/]+)/", "area": "\\1", "capitalize": true },
+          { "match": "^modes/([^/.]+)\\.\\w+$", "area": "\\1" },
+          { "match": "^ui(/|\\.jsx$)", "area": "공용 UI" },
+          { "match": "^App\\.jsx$", "area": "App" }
+        ]
+      }
+    },
+    {
+      "id": "ccw",
+      "kind": "바꿀 대상",
+      "path": "web/index.html",
+      "repo": "https://github.com/thumbjiho/ccw.git",
+      "scan": { "type": "html", "file": "web/index.html" }
+    }
+  ],
+  "colorSources": ["blockgame", "ccw"],
+  "data": "catalog/sourdough-data.json",
+  "catalog": {
+    "entry": "catalog/index.jsx",
+    "public": "catalog/public",
+    "out": "index.html",
+    "favicon": "system/favicon.svg",
+    "lang": "ko",
+    "title": "SourDonut",
+    "description": "SourDonut 디자인 시스템: 토큰, sd-* 컴포넌트, React 래퍼, 카탈로그",
+    "og": {
+      "url": "https://sd.umjo.me/",
+      "title": "SourDonut by sour dough",
+      "description": "토큰, sd-* 컴포넌트, React 래퍼를 한 곳에서 보는 카탈로그",
+      "image": "https://sd.umjo.me/og.png"
+    }
+  }
+}

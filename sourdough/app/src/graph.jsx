@@ -1,37 +1,15 @@
 // 토큰 → 컴포넌트 → 두 레포의 원래 위치를 이어 그린다. 무엇을 바꾸면 어디가 바뀌는지 본다.
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Chip, Icon, Segmented } from "../../system/react.jsx";
-import { COMPONENTS } from "./components.jsx";
-import data from "./graph-data.json";
+import project from "@sd-catalog";
+import { Chip, Icon, Segmented } from "./ui.js";
+import { data } from "./kit.jsx";
+import { closure, declOf, swatchOf } from "./tokens.js";
 
-const MODES = [
-  { value: "color", label: "색상", group: "semantic" },
-  { value: "type", label: "타이포그래피", group: "type" },
-  { value: "size", label: "높이", group: "size" },
-  { value: "radius", label: "모서리", group: "radius" },
-  { value: "space", label: "간격", group: "space" },
-  { value: "motion", label: "움직임", group: "motion" },
-];
+const COMPONENTS = project.components;
 
-const refsOf = (value) => [...value.matchAll(/var\(--([\w-]+)/g)].map((m) => m[1]);
-export const declOf = (name, theme) => (theme === "light" && data.tokens[name].light) || data.tokens[name].value;
-// var() 를 끝까지 따라가 실제 값을 얻는다
-export const resolve = (name, theme) => {
-  const value = declOf(name, theme);
-  const ref = /^var\(--([\w-]+)\)$/.exec(value);
-  return ref ? resolve(ref[1], theme) : value;
-};
-// 컴포넌트가 쓰는 토큰에, 그 토큰이 다시 가리키는 토큰까지 더한다(shadow-pop → shadow-color)
-export const closure = (names, theme) => {
-  const seen = new Set();
-  const visit = (name) => {
-    if (seen.has(name) || !data.tokens[name]) return;
-    seen.add(name);
-    refsOf(declOf(name, theme)).forEach(visit);
-  };
-  names.forEach(visit);
-  return seen;
-};
+// 그래프의 토큰 종류. 프로젝트 설정의 graphModes: [{ value, label, group }]. value 가 "color" 이면 기본 색 열이 붙는다
+const MODES = project.graphModes ?? [];
+
 
 function build(mode, theme) {
   const group = MODES.find((m) => m.value === mode).group;
@@ -55,7 +33,7 @@ function build(mode, theme) {
   }
 
   const tokenNames = Object.keys(data.tokens).filter((name) => data.tokens[name].group === group && usedTokens.has(name));
-  for (const name of tokenNames) add("token", "t:" + name, name, { swatch: group === "semantic" ? `var(--${name})` : undefined, value: group === "semantic" ? undefined : declOf(name, theme).replace(/clamp\(([^,]+),.*,\s*([^)]+)\)/, "$1 – $2") });
+  for (const name of tokenNames) add("token", "t:" + name, name, { swatch: group === "semantic" ? swatchOf(name) : undefined, value: group === "semantic" ? undefined : declOf(name, theme).replace(/clamp\(([^,]+),.*,\s*([^)]+)\)/, "$1 – $2") });
 
   if (mode === "color") {
     const primitives = new Set();
@@ -67,7 +45,7 @@ function build(mode, theme) {
         }
       }
     }
-    for (const name of Object.keys(data.tokens)) if (primitives.has(name)) add("primitive", "p:" + name, name, { swatch: `var(--${name})` });
+    for (const name of Object.keys(data.tokens)) if (primitives.has(name)) add("primitive", "p:" + name, name, { swatch: swatchOf(name) });
   }
 
   const areas = new Map();
@@ -80,7 +58,7 @@ function build(mode, theme) {
     }
   }
   const linked = new Set(edges.map(([, to]) => to));
-  for (const repo of ["sourdonut", "blockgame", "ccw"]) {
+  for (const repo of data.products.map((p) => p.id)) {
     [...areas.entries()]
       .filter(([id, a]) => a.repo === repo && linked.has(id))
       .sort((a, b) => b[1].count - a[1].count)

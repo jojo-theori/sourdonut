@@ -1,8 +1,44 @@
 {
+ "name": "SourDonut",
  "commits": {
   "blockgame": "8914035 2026-12-01",
   "ccw": "40e7236 2026-11-13"
  },
+ "tiers": [
+  [
+   "core",
+   "공통"
+  ],
+  [
+   "blockgame",
+   "로컬 · blockgame"
+  ],
+  [
+   "ccw",
+   "로컬 · ccw"
+  ],
+  [
+   "proposed",
+   "제안"
+  ]
+ ],
+ "products": [
+  {
+   "id": "sourdonut",
+   "kind": "이 카탈로그, 실제 사용",
+   "path": "sourdough/app/src"
+  },
+  {
+   "id": "blockgame",
+   "kind": "바꿀 대상",
+   "path": "src/ui · src/styles"
+  },
+  {
+   "id": "ccw",
+   "kind": "바꿀 대상",
+   "path": "web/index.html"
+  }
+ ],
  "tokens": {
   "gray-0": {
    "value": "#000000",
@@ -486,260 +522,342 @@
   "gray-0": [
    {
     "value": "#000000",
-    "blockgame": 4,
-    "ccw": 15
+    "counts": {
+     "blockgame": 4,
+     "ccw": 15
+    }
    }
   ],
   "gray-50": [
    {
     "value": "#0a0a0a",
-    "blockgame": 4,
-    "ccw": 1
+    "counts": {
+     "blockgame": 4,
+     "ccw": 1
+    }
    },
    {
     "value": "#0b0b0b",
-    "blockgame": 0,
-    "ccw": 2
+    "counts": {
+     "blockgame": 0,
+     "ccw": 2
+    }
    }
   ],
   "gray-100": [
    {
     "value": "#111111",
-    "blockgame": 0,
-    "ccw": 11
+    "counts": {
+     "blockgame": 0,
+     "ccw": 11
+    }
    },
    {
     "value": "#0e0e0e",
-    "blockgame": 0,
-    "ccw": 1
+    "counts": {
+     "blockgame": 0,
+     "ccw": 1
+    }
    }
   ],
   "gray-150": [
    {
     "value": "#141414",
-    "blockgame": 2,
-    "ccw": 0
+    "counts": {
+     "blockgame": 2,
+     "ccw": 0
+    }
    },
    {
     "value": "#161616",
-    "blockgame": 1,
-    "ccw": 0
+    "counts": {
+     "blockgame": 1,
+     "ccw": 0
+    }
    }
   ],
   "gray-200": [
    {
     "value": "#1a1a1a",
-    "blockgame": 0,
-    "ccw": 3
+    "counts": {
+     "blockgame": 0,
+     "ccw": 3
+    }
    },
    {
     "value": "#1c1c1c",
-    "blockgame": 1,
-    "ccw": 0
+    "counts": {
+     "blockgame": 1,
+     "ccw": 0
+    }
    },
    {
     "value": "#1d1d1d",
-    "blockgame": 0,
-    "ccw": 1
+    "counts": {
+     "blockgame": 0,
+     "ccw": 1
+    }
    },
    {
     "value": "#1e1e1e",
-    "blockgame": 0,
-    "ccw": 1
+    "counts": {
+     "blockgame": 0,
+     "ccw": 1
+    }
    },
    {
     "value": "#1f1f1f",
-    "blockgame": 0,
-    "ccw": 1
+    "counts": {
+     "blockgame": 0,
+     "ccw": 1
+    }
    }
   ],
   "gray-250": [
    {
     "value": "#222222",
-    "blockgame": 0,
-    "ccw": 4
+    "counts": {
+     "blockgame": 0,
+     "ccw": 4
+    }
    },
    {
     "value": "#262626",
-    "blockgame": 0,
-    "ccw": 2
+    "counts": {
+     "blockgame": 0,
+     "ccw": 2
+    }
    }
   ],
   "gray-300": [
    {
     "value": "#2a2a2a",
-    "blockgame": 1,
-    "ccw": 3
+    "counts": {
+     "blockgame": 1,
+     "ccw": 3
+    }
    },
    {
     "value": "#2c2c2c",
-    "blockgame": 0,
-    "ccw": 1
+    "counts": {
+     "blockgame": 0,
+     "ccw": 1
+    }
    }
   ],
   "gray-350": [
    {
     "value": "#333333",
-    "blockgame": 2,
-    "ccw": 6
+    "counts": {
+     "blockgame": 2,
+     "ccw": 6
+    }
    }
   ],
   "gray-400": [
    {
     "value": "#3a3a3a",
-    "blockgame": 0,
-    "ccw": 3
+    "counts": {
+     "blockgame": 0,
+     "ccw": 3
+    }
    }
   ],
   "gray-450": [
    {
     "value": "#4a4a4a",
-    "blockgame": 0,
-    "ccw": 2
+    "counts": {
+     "blockgame": 0,
+     "ccw": 2
+    }
    }
   ],
   "gray-500": [
    {
     "value": "#555555",
-    "blockgame": 0,
-    "ccw": 3
+    "counts": {
+     "blockgame": 0,
+     "ccw": 3
+    }
    }
   ],
   "gray-600": [
    {
     "value": "#6a6a6a",
-    "blockgame": 0,
-    "ccw": 1
+    "counts": {
+     "blockgame": 0,
+     "ccw": 1
+    }
    },
    {
     "value": "#666666",
-    "blockgame": 0,
-    "ccw": 3
+    "counts": {
+     "blockgame": 0,
+     "ccw": 3
+    }
    },
    {
     "value": "#6b6b6b",
-    "blockgame": 0,
-    "ccw": 0
+    "counts": {
+     "blockgame": 0,
+     "ccw": 0
+    }
    }
   ],
   "gray-700": [
    {
     "value": "#8a8a8a",
-    "blockgame": 1,
-    "ccw": 2
+    "counts": {
+     "blockgame": 1,
+     "ccw": 2
+    }
    }
   ],
   "gray-750": [
    {
     "value": "#9a9a9a",
-    "blockgame": 0,
-    "ccw": 0
+    "counts": {
+     "blockgame": 0,
+     "ccw": 0
+    }
    }
   ],
   "gray-800": [
    {
     "value": "#b5b5b5",
-    "blockgame": 0,
-    "ccw": 1
+    "counts": {
+     "blockgame": 0,
+     "ccw": 1
+    }
    }
   ],
   "gray-900": [
    {
     "value": "#ebebeb",
-    "blockgame": 2,
-    "ccw": 8
+    "counts": {
+     "blockgame": 2,
+     "ccw": 8
+    }
    },
    {
     "value": "#eeeeee",
-    "blockgame": 2,
-    "ccw": 0
+    "counts": {
+     "blockgame": 2,
+     "ccw": 0
+    }
    }
   ],
   "gray-1000": [
    {
     "value": "#ffffff",
-    "blockgame": 17,
-    "ccw": 0
+    "counts": {
+     "blockgame": 17,
+     "ccw": 0
+    }
    }
   ],
   "paper-50": [
    {
     "value": "rgba(251,251,250,0.9)",
-    "blockgame": 0,
-    "ccw": 0
+    "counts": {
+     "blockgame": 0,
+     "ccw": 0
+    }
    }
   ],
   "paper-100": [
    {
     "value": "#f3f3f1",
-    "blockgame": 1,
-    "ccw": 0
+    "counts": {
+     "blockgame": 1,
+     "ccw": 0
+    }
    }
   ],
   "paper-200": [
    {
     "value": "#e6e6e3",
-    "blockgame": 0,
-    "ccw": 0
+    "counts": {
+     "blockgame": 0,
+     "ccw": 0
+    }
    },
    {
     "value": "#e2e2df",
-    "blockgame": 2,
-    "ccw": 0
+    "counts": {
+     "blockgame": 2,
+     "ccw": 0
+    }
    }
   ],
   "paper-300": [
    {
     "value": "#d9d9d6",
-    "blockgame": 0,
-    "ccw": 0
+    "counts": {
+     "blockgame": 0,
+     "ccw": 0
+    }
    },
    {
     "value": "#d4d4d1",
-    "blockgame": 0,
-    "ccw": 0
+    "counts": {
+     "blockgame": 0,
+     "ccw": 0
+    }
    }
   ],
   "paper-400": [
    {
     "value": "#c2c2bf",
-    "blockgame": 0,
-    "ccw": 0
+    "counts": {
+     "blockgame": 0,
+     "ccw": 0
+    }
    }
   ],
   "red-500": [
    {
     "value": "#e8505b",
-    "blockgame": 11,
-    "ccw": 0
+    "counts": {
+     "blockgame": 11,
+     "ccw": 0
+    }
    }
   ],
   "yellow-500": [
    {
     "value": "#f2cb4c",
-    "blockgame": 10,
-    "ccw": 0
+    "counts": {
+     "blockgame": 10,
+     "ccw": 0
+    }
    }
   ],
   "green-500": [
    {
     "value": "#5cc45c",
-    "blockgame": 10,
-    "ccw": 0
+    "counts": {
+     "blockgame": 10,
+     "ccw": 0
+    }
    }
   ],
   "blue-500": [
    {
     "value": "#41b6e6",
-    "blockgame": 9,
-    "ccw": 0
+    "counts": {
+     "blockgame": 9,
+     "ccw": 0
+    }
    }
   ],
   "purple-500": [
    {
     "value": "#b14fd0",
-    "blockgame": 4,
-    "ccw": 0
+    "counts": {
+     "blockgame": 4,
+     "ccw": 0
+    }
    }
   ]
  },
@@ -773,6 +891,19 @@
    "tokens": {},
    "tier": "core",
    "origins": {
+    "sourdonut": {
+     "names": [
+      ".sd-icon",
+      "<Icon>"
+     ],
+     "total": 8,
+     "areas": {
+      "속성 탭": 5,
+      "이전 · 다음": 1,
+      "머리줄 · 사이드바": 1,
+      "토큰 그래프": 1
+     }
+    },
     "blockgame": {
      "names": [
       ".ds-icon",
@@ -787,20 +918,6 @@
       "App": 1,
       "Battle": 1,
       "Sprint": 1
-     }
-    },
-    "sourdonut": {
-     "names": [
-      ".sd-icon",
-      "<Icon>"
-     ],
-     "total": 9,
-     "areas": {
-      "속성 탭": 5,
-      "개요": 1,
-      "이전 · 다음": 1,
-      "머리줄 · 사이드바": 1,
-      "토큰 그래프": 1
      }
     }
    }
@@ -835,6 +952,15 @@
    },
    "tier": "core",
    "origins": {
+    "sourdonut": {
+     "names": [
+      "<Button>"
+     ],
+     "total": 2,
+     "areas": {
+      "속성 탭": 2
+     }
+    },
     "blockgame": {
      "names": [
       ".btn",
@@ -866,15 +992,6 @@
       "머리줄": 7,
       "세 폭 보기": 7
      }
-    },
-    "sourdonut": {
-     "names": [
-      "<Button>"
-     ],
-     "total": 2,
-     "areas": {
-      "속성 탭": 2
-     }
     }
    }
   },
@@ -897,6 +1014,16 @@
    },
    "tier": "core",
    "origins": {
+    "sourdonut": {
+     "names": [
+      "<IconButton>"
+     ],
+     "total": 2,
+     "areas": {
+      "속성 탭": 1,
+      "머리줄 · 사이드바": 1
+     }
+    },
     "blockgame": {
      "names": [
       ".icon-btn",
@@ -921,17 +1048,6 @@
      "areas": {
       "머리줄": 22,
       "격자": 6
-     }
-    },
-    "sourdonut": {
-     "names": [
-      "<IconButton>"
-     ],
-     "total": 3,
-     "areas": {
-      "코드 블록": 1,
-      "속성 탭": 1,
-      "머리줄 · 사이드바": 1
      }
     }
    }
@@ -959,6 +1075,15 @@
    },
    "tier": "core",
    "origins": {
+    "sourdonut": {
+     "names": [
+      "<Segmented>"
+     ],
+     "total": 1,
+     "areas": {
+      "토큰 그래프": 1
+     }
+    },
     "blockgame": {
      "names": [
       ".group",
@@ -984,15 +1109,6 @@
      "areas": {
       "머리줄": 33
      }
-    },
-    "sourdonut": {
-     "names": [
-      "<Segmented>"
-     ],
-     "total": 1,
-     "areas": {
-      "토큰 그래프": 1
-     }
     }
    }
   },
@@ -1016,6 +1132,18 @@
    },
    "tier": "core",
    "origins": {
+    "sourdonut": {
+     "names": [
+      ".sd-chip",
+      ".sd-chips",
+      "<Chip>"
+     ],
+     "total": 5,
+     "areas": {
+      "토큰 그래프": 3,
+      "컴포넌트 페이지": 2
+     }
+    },
     "blockgame": {
      "names": [
       ".chip-btn",
@@ -1028,18 +1156,6 @@
       "Sandbox": 10,
       "Catalog": 6,
       "공용 UI": 4
-     }
-    },
-    "sourdonut": {
-     "names": [
-      ".sd-chip",
-      ".sd-chips",
-      "<Chip>"
-     ],
-     "total": 5,
-     "areas": {
-      "토큰 그래프": 3,
-      "컴포넌트 페이지": 2
      }
     }
    }
@@ -1079,6 +1195,15 @@
    },
    "tier": "core",
    "origins": {
+    "sourdonut": {
+     "names": [
+      "<Select>"
+     ],
+     "total": 1,
+     "areas": {
+      "속성 탭": 1
+     }
+    },
     "blockgame": {
      "names": [
       ".dd",
@@ -1106,15 +1231,6 @@
      "total": 19,
      "areas": {
       "머리줄": 19
-     }
-    },
-    "sourdonut": {
-     "names": [
-      "<Select>"
-     ],
-     "total": 1,
-     "areas": {
-      "속성 탭": 1
      }
     }
    }
@@ -1188,6 +1304,16 @@
    },
    "tier": "core",
    "origins": {
+    "sourdonut": {
+     "names": [
+      ".sd-has-tip",
+      "<Tip>"
+     ],
+     "total": 2,
+     "areas": {
+      "속성 탭": 2
+     }
+    },
     "blockgame": {
      "names": [
       ".tip-body",
@@ -1213,16 +1339,6 @@
      "areas": {
       "격자": 20,
       "단축키 팝오버": 6
-     }
-    },
-    "sourdonut": {
-     "names": [
-      ".sd-has-tip",
-      "<Tip>"
-     ],
-     "total": 2,
-     "areas": {
-      "속성 탭": 2
      }
     }
    }
@@ -1343,6 +1459,15 @@
    },
    "tier": "blockgame",
    "origins": {
+    "sourdonut": {
+     "names": [
+      "<Switch>"
+     ],
+     "total": 1,
+     "areas": {
+      "속성 탭": 1
+     }
+    },
     "blockgame": {
      "names": [
       ".switch-row",
@@ -1355,15 +1480,6 @@
       "Finesse": 2,
       "Battle": 1,
       "Catalog": 1
-     }
-    },
-    "sourdonut": {
-     "names": [
-      "<Switch>"
-     ],
-     "total": 1,
-     "areas": {
-      "속성 탭": 1
      }
     }
    }
@@ -1798,6 +1914,15 @@
    },
    "tier": "ccw",
    "origins": {
+    "sourdonut": {
+     "names": [
+      "<Search>"
+     ],
+     "total": 1,
+     "areas": {
+      "머리줄 · 사이드바": 1
+     }
+    },
     "ccw": {
      "names": [
       ".search",
@@ -1806,15 +1931,6 @@
      "total": 39,
      "areas": {
       "머리줄": 39
-     }
-    },
-    "sourdonut": {
-     "names": [
-      "<Search>"
-     ],
-     "total": 1,
-     "areas": {
-      "머리줄 · 사이드바": 1
      }
     }
    }
