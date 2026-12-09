@@ -616,6 +616,8 @@ export function App() {
   const keyword = query.trim().toLowerCase();
   const matches = (title) => title.toLowerCase().includes(keyword);
   const tokenLinks = PAGE_ORDER.filter((entry) => entry.section === "토큰" && matches(entry.title));
+  // 후보는 원래 자리에 그대로 두고, 맨 위에 한 번 더 모아 보여 준다
+  const candidateLinks = CANDIDATES.filter((key) => matches(COMPONENTS[key].title));
   const groups = GROUPS.map((group) => ({ ...group, keys: group.keys.filter((key) => matches(COMPONENTS[key].title)) })).filter((group) => group.keys.length > 0);
 
   return (
@@ -656,6 +658,13 @@ export function App() {
         <aside className="c-side">
           <Search open value={query} onChange={setQuery} placeholder="컴포넌트 검색…" />
           <nav className="c-nav">
+            {candidateLinks.length > 0 && (
+              <NavSection title="후보" forceOpen={keyword !== ""}>
+                <div className="c-nav__list">
+                  {candidateLinks.map((key) => <NavLink key={key} to={"components/" + key} current={current}>{COMPONENTS[key].title}</NavLink>)}
+                </div>
+              </NavSection>
+            )}
             {tokenLinks.length > 0 && (
               <NavSection title="토큰" forceOpen={keyword !== ""}>
                 <div className="c-nav__list">
