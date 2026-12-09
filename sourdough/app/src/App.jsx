@@ -12,6 +12,8 @@ const TOKEN_PAGES = project.tokenPages ?? [];
 const TOKEN_PAGE_OF = project.tokenPageOf ?? {};
 // 컴포넌트 페이지의 API 표 이름(SourDonut 은 클래스, React 컴포넌트 시스템은 속성)과 React import 경로
 const API_LABEL = project.apiLabel ?? "클래스";
+// 미리보기 영역. 보여 주는 시스템이 카탈로그 화면(SourDonut)과 다르면 previewClass 를 주어 그 안에서 화면 쪽 기본 스타일을 끊는다
+const PREVIEW = "c-preview" + (project.previewClass ? " " + project.previewClass : "");
 const importOf = (spec) => spec.imports ?? `import { ${spec.react} } from "${project.importFrom ?? "system/react.jsx"}"`;
 
 // ── 틀 ──
@@ -176,7 +178,7 @@ function PlayStage({ spec, play }) {
     <section id="preview" className="c-section">
       <div
         ref={canvas.ref}
-        className="c-stage is-preview"
+        className={"c-stage is-preview " + PREVIEW}
         style={{ backgroundSize: `${dot}px ${dot}px`, backgroundPosition: `calc(50% + ${x}px) calc(50% + ${y}px)` }}
         {...canvas.handlers}
       >
@@ -312,7 +314,7 @@ function ComponentPage({ id }) {
           <PlayStage spec={spec} play={play} />
         ) : (
           <>
-            <div className="c-stage">{spec.showcase ?? spec.render?.(defaults)}</div>
+            <div className={"c-stage " + PREVIEW}>{spec.showcase ?? spec.render?.(defaults)}</div>
             {spec.candidate && (
               <Section id="candidate" title="합칠지 정할 점" note={`${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
                 <ul className="c-decide">
@@ -345,7 +347,7 @@ function ComponentPage({ id }) {
                     const [title, ...rest] = label.split(" — ");
                     return (
                       <div key={label} className="c-example">
-                        <div className="c-example__body">{node}</div>
+                        <div className={"c-example__body " + PREVIEW}>{node}</div>
                         <span className="c-example__label"><b>{title}</b>{rest.length > 0 && " — " + rest.join(" — ")}</span>
                       </div>
                     );
@@ -413,7 +415,7 @@ function OverviewPage() {
               const defaults = Object.fromEntries(spec.controls.map((c) => [c.name, c.initial]));
               return (
                 <div key={key} className="c-gallery__card">
-                  <div className="c-gallery__stage">{spec.showcase ?? spec.render?.(defaults)}</div>
+                  <div className={"c-gallery__stage " + PREVIEW}>{spec.showcase ?? spec.render?.(defaults)}</div>
                   <a className="c-gallery__name" href={"#/components/" + key}>
                     <span>{spec.title}{spec.candidate && <Badge />}</span>
                     <Icon name="chevron" />
@@ -512,7 +514,7 @@ export function App() {
   const tierSections = TIERS.map(([tier, label]) => ({ tier, label, groups: groupsIn(tier, (key) => matches(COMPONENTS[key].title)) })).filter((section) => section.groups.length > 0);
 
   return (
-    <div className="c-app sd-root">
+    <div className={"c-app sd-root" + (project.previewClass ? " is-isolated" : "")}>
       <header className="c-top">
         <a className="c-brand" href="#/overview">
           <project.Brand />

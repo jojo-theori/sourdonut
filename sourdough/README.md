@@ -80,6 +80,7 @@ zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
 | --- | --- |
 | `Brand` | 머리줄 왼쪽에 그릴 로고 컴포넌트 |
 | `Provider` | 화면 전체를 감쌀 컴포넌트(툴팁·토스트 Provider 등) |
+| `previewClass` | 보여 주는 시스템이 카탈로그 화면(SourDonut)과 다를 때 미리보기 영역에 붙일 클래스. 주면 미리보기 안에서 화면 쪽 요소 초기화(`.sd-root button` 등)를 되돌려 그 시스템의 규칙이 적용되게 합니다 |
 | `apiLabel` | 컴포넌트 페이지 API 표의 이름. 기본 "클래스" |
 | `importFrom` | React import 경로. 기본 `system/react.jsx`. 컴포넌트마다 `imports` 로 import 문 전체를 줄 수도 있습니다 |
 | `credit` | 사이드바 아래 한 줄 |

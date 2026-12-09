@@ -290,3 +290,7 @@ html { scroll-padding-top: 112px; scrollbar-gutter: stable; }
 .c-nav__list a .c-badge { margin-left: auto; margin-right: var(--sp-4); }
 .c-head h1 .c-badge { width: 8px; height: 8px; margin-left: var(--sp-12); vertical-align: 0.35em; }
 .c-decide { display: flex; flex-direction: column; gap: var(--sp-6); margin: 0; padding: var(--sp-16) var(--sp-16) var(--sp-16) var(--sp-32); border-radius: var(--r-m); background: var(--fill); font-size: var(--text-3); line-height: var(--leading-body); color: var(--fg-dim); }
+
+/* 다른 시스템을 보일 때(previewClass): 미리보기 안에서는 카탈로그 화면(SourDonut)의 요소 초기화를 되돌려
+   보여 주는 시스템의 @layer 규칙(Tailwind 등)이 다시 적용되게 한다 */
+.c-app.is-isolated .c-preview :is(button, input) { font: revert-layer; color: revert-layer; }
