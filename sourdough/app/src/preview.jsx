@@ -165,4 +165,7 @@ function Root() {
   return <Provider><View key={request.kind + ":" + request.key} request={request} /></Provider>;
 }
 
+// 문서 바탕은 캔버스·카드가 비쳐 보이도록 투명하게 둔다. 시스템이 body 에 칠한 바탕은 페이지용이라 미리보기에서는 쓰지 않는다
+// (컴포넌트에는 손대지 않고 html, body 두 요소의 바탕만)
+for (const el of [document.documentElement, document.body]) el.style.setProperty("background", "transparent", "important");
 createRoot(document.getElementById("root")).render(<Root />);
