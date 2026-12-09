@@ -291,6 +291,9 @@ html { scroll-padding-top: 112px; scrollbar-gutter: stable; }
 .c-head h1 .c-badge { width: 8px; height: 8px; margin-left: var(--sp-12); vertical-align: 0.35em; }
 .c-decide { display: flex; flex-direction: column; gap: var(--sp-6); margin: 0; padding: var(--sp-16) var(--sp-16) var(--sp-16) var(--sp-32); border-radius: var(--r-m); background: var(--fill); font-size: var(--text-3); line-height: var(--leading-body); color: var(--fg-dim); }
 
-/* 다른 시스템을 보일 때(previewClass): 미리보기 안에서는 카탈로그 화면(SourDonut)의 요소 초기화를 되돌려
-   보여 주는 시스템의 @layer 규칙(Tailwind 등)이 다시 적용되게 한다 */
-.c-app.is-isolated .c-preview :is(button, input) { font: revert-layer; color: revert-layer; }
+/* 미리보기 문서(iframe). 높이는 미리보기가 알려 준 내용 높이 */
+.c-frame { display: block; width: 100%; border: 0; background: transparent; }
+.c-canvas__in .c-frame { width: auto; }
+.c-canvas__in:has(> .c-frame) { padding: 0; }
+/* 프로젝트가 글자로 이름을 줄 때(Brand) */
+.c-brand__name { font-size: 1.37em; line-height: var(--leading-tight); font-weight: var(--weight-bold); color: var(--fg); }

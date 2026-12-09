@@ -26,7 +26,7 @@ const paint = (value) => (CHANNELS.test(value.trim()) ? `rgb(${value.trim()})` :
 // 값 안의 var() 를 모두 그 테마의 값으로 바꾼다
 export const deepResolve = (value, theme, seen = new Set()) =>
   value.replace(/var\(--([\w-]+)\)/g, (whole, name) => (data.tokens[name] && !seen.has(name) ? deepResolve(declOf(name, theme), theme, new Set([...seen, name])) : whole));
-// 지금 화면 테마에서 그 토큰의 색(CSS 변수를 그대로 쓴다)
-export const swatchOf = (name) => (CHANNELS.test(resolve(name, "dark").trim()) ? `rgb(var(--${name}))` : `var(--${name})`);
+// 지금 화면 테마에서 그 토큰의 색. 화면 문서에는 보여 주는 시스템의 CSS 변수가 없으므로 스캔한 값을 풀어 쓴다
+export const swatchOf = (name) => paintOf(name, document.documentElement.dataset.theme === "light" ? "light" : "dark");
 // 정한 테마에서 그 토큰의 색(두 테마를 나란히 보일 때)
 export const paintOf = (name, theme) => paint(deepResolve(declOf(name, theme), theme));

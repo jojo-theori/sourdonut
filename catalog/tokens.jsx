@@ -1,5 +1,9 @@
 // SourDonut 의 토큰 페이지. 토큰 이름 규칙(gray-·text-·h-·sp-·r-·dur-)에 맞춘 내용이라 엔진이 아니라 여기에 둔다.
-import { data, range, Ref, Section, startsWith, Table, tokensOf, usersOf } from "@sourdough/kit";
+import { data, deepResolve, declOf, range, Ref, Section, startsWith, Table, tokensOf, usersOf } from "@sourdough/kit";
+
+// 화면 문서의 CSS 변수가 아니라 스캔한 시스템 값으로 그린다
+const themeNow = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const valueOf = (name) => deepResolve(declOf(name, themeNow()), themeNow());
 
 const RAMPS = [
   ["회색", "gray-"],
@@ -78,7 +82,7 @@ function TypePage() {
             <tr key={name} data-token={name}>
               <td>{name}</td>
               <td className="c-num">{range(token.value)}</td>
-              <td><span className="c-type" style={{ fontSize: `var(--${name})` }}>Seven Samurai 40줄</span></td>
+              <td><span className="c-type" style={{ fontSize: valueOf(name) }}>Seven Samurai 40줄</span></td>
               <td>{data.scales[name]}</td>
             </tr>
           ))}
@@ -162,7 +166,7 @@ function EffectPage() {
             <tr key={name} data-token={name}>
               <td>{name}</td>
               <td className="c-num">{token.value}</td>
-              <td><div className="c-motion"><i style={{ transition: `transform var(--${name}) var(--ease-out)` }} /></div></td>
+              <td><div className="c-motion"><i style={{ transition: `transform ${valueOf(name)} ${valueOf("ease-out")}` }} /></div></td>
               <td className="c-num">{data.scales[name]}</td>
             </tr>
           ))}
@@ -178,7 +182,7 @@ function EffectPage() {
             <tr key={name} data-token={name}>
               <td>{name}</td>
               <td>{data.tokens[name].value.replace("var(--shadow-color)", "shadow-color")}</td>
-              <td style={{ padding: "24px 32px 32px 8px" }}><i className="c-shadow" style={{ boxShadow: `var(--${name})` }} /></td>
+              <td style={{ padding: "24px 32px 32px 8px" }}><i className="c-shadow" style={{ boxShadow: valueOf(name) }} /></td>
               <td>{use}</td>
             </tr>
           ))}

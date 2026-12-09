@@ -17,12 +17,26 @@
 4. **원래 위치**: 시스템으로 합치기 전의 원래 클래스·컴포넌트 이름과 색 값을 `origins.json` 에 적습니다. 스캐너가 제품 코드에서 그 이름이 화면별로 몇 번 나오는지 셉니다.
 5. **사용 현황**: 토큰 → 컴포넌트 → 제품 화면을 잇는 그래프로, 무엇을 바꾸면 어디가 바뀌는지 봅니다.
 
+## 두 문서
+
+카탈로그는 두 문서로 이루어집니다. Storybook 의 manager 와 preview 처럼 나뉩니다.
+
+- **화면 문서**: 사이드바, 설명, 표, 그래프 같은 Sourdough 의 화면입니다. Sourdough 는 SourDonut 으로 그리고, 보여 주는 시스템의 CSS 는 읽지 않습니다(엔진 밖에서 가져오는 CSS 는 빌드에서 뺍니다)
+- **미리보기 문서**(iframe): 보여 주는 시스템의 CSS 와 컴포넌트만 담습니다. 화면의 CSS·상속 값·CSS 변수는 문서가 달라 닿지 않습니다
+
+Sourdough 의 디자인 시스템이 보여 주는 시스템을 덮어쓰는 일은 없어야 합니다. 그래서 미리보기 문서에는 엔진 CSS 를 넣지 않습니다. 다음 둘만 예외로 둡니다.
+
+- 문서 틀(`margin: 0`, 투명 바탕): 가장 먼저 선언한 레이어에 두어서, 보여 주는 시스템이 정하면 그것이 이깁니다
+- 카드 테두리, 조합 표 이름표 같은 화면 쪽 요소: 그 요소에만 인라인으로 줍니다
+
+화면 문서의 색·글꼴·모서리는 `catalog.chrome` 으로 보여 주는 시스템의 토큰에서 가져올 수 있습니다. 스캔한 값을 테마별로 풀어 화면 문서에만 넣으므로 반대 방향으로는 닿지 않습니다.
+
 ## 구성
 
 - `scan/scan.py`: 스캐너. 설정을 읽어 토큰, 컴포넌트 → 토큰, 층, 제품별 사용 현황, 원래 색 값을 하나의 JSON(`data`)으로 씁니다
 - `app/`: 카탈로그 앱(Vite + React). 설정의 `catalog.entry` 파일과 스캔 결과를 읽어 단일 HTML 을 만듭니다
 - `build.sh`: 스캔과 빌드를 한 번에 합니다
-- `dev.sh`: 스캔 없이 지금 데이터로 개발 서버를 띄웁니다
+- `dev.sh`: 스캔 없이 지금 데이터로 개발 서버를 띄웁니다(화면 서버와 미리보기 서버 5174)
 
 ```bash
 zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
@@ -43,7 +57,9 @@ zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
 | `products` | 시스템을 쓰거나 쓸 제품 `{ id, kind, path, repo?, repoId?, scan }`. `repo` 가 있으면 클론 경로를 `--repo <repoId 또는 id>=<경로>` 로 받습니다 |
 | `colorSources` | 원래 색 값의 횟수를 셀 제품 id |
 | `data` | 스캔 결과를 쓸 경로 |
-| `catalog` | 카탈로그: `entry`(내용 파일), `vite`(빌드에 더할 설정), `public`(그대로 복사할 폴더), `out`(만든 HTML 을 둘 곳), `favicon`, `lang`, `title`, `description`, `og` |
+| `catalog` | 카탈로그: `entry`(내용 파일), `vite`(빌드에 더할 설정), `chrome`(화면 겉모습), `public`(그대로 복사할 폴더), `out`(만든 HTML 을 둘 곳), `favicon`, `lang`, `title`, `description`, `og` |
+| `catalog.chrome.tokens` | 화면 토큰 이름(`bg`, `fg`, `line`, `font`, `r-m` 등 SourDonut 의미 토큰) → 보여 주는 시스템의 토큰 이름 또는 CSS 값. 간격·높이·글자 크기 체계는 화면 구조라 바꾸지 않습니다 |
+| `catalog.chrome.css` | 화면 문서에 더할 CSS(글꼴 정의 등) |
 
 경로는 프로젝트 폴더 기준입니다. `@<id>/...` 로 시작하면 `--repo` 로 받은 그 클론 안의 경로입니다(예: `@aprism/frontend/packages/design-system/src/styles/global.css`).
 
@@ -79,8 +95,7 @@ zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
 | 키 | 뜻 |
 | --- | --- |
 | `Brand` | 머리줄 왼쪽에 그릴 로고 컴포넌트 |
-| `Provider` | 화면 전체를 감쌀 컴포넌트(툴팁·토스트 Provider 등) |
-| `previewClass` | 보여 주는 시스템이 카탈로그 화면(SourDonut)과 다를 때 미리보기 영역에 붙일 클래스. 주면 미리보기 안에서 화면 쪽 요소 초기화(`.sd-root button` 등)를 되돌려 그 시스템의 규칙이 적용되게 합니다 |
+| `Provider` | 미리보기 문서의 바탕. 시스템의 루트 클래스, 툴팁·토스트 Provider 등 |
 | `apiLabel` | 컴포넌트 페이지 API 표의 이름. 기본 "클래스" |
 | `importFrom` | React import 경로. 기본 `system/react.jsx`. 컴포넌트마다 `imports` 로 import 문 전체를 줄 수도 있습니다 |
 | `credit` | 사이드바 아래 한 줄 |
@@ -95,5 +110,5 @@ zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
 
 ## 아직 남은 것
 
-- 카탈로그 화면 자체는 SourDonut 으로 그립니다(`app/src/ui.js`). 보여 주는 시스템과 한 문서에 함께 있어서, 토큰 이름이나 전역 스타일이 겹치면 서로 영향을 줍니다. aprism 은 토큰이 `--color-*` 이고 전역 스타일이 `@layer` 안에 있어 겹치지 않았습니다. 겹치는 시스템이 생기면 미리보기를 iframe 으로 떼어야 합니다
+- 미리보기 안의 오버레이(다이얼로그, 팝오버)는 그 iframe 크기 안에서만 열립니다
 - 엔진은 아직 SourDonut 저장소 안에 있습니다. 따로 떼면 `ui.js` 의 상대 경로를 패키지 의존으로 바꿉니다

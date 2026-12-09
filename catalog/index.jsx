@@ -9,8 +9,12 @@ import { Brand, credit } from "./brand.jsx";
 import { COMPONENTS, CONTROL_DESC, GROUPS } from "./components.jsx";
 import { GRAPH_MODES, TOKEN_PAGE_OF, TOKEN_PAGES } from "./tokens.jsx";
 
+// 미리보기 문서의 바탕: SourDonut 은 .sd-root 안에서 글꼴·글자색·요소 초기화를 정한다
+const Provider = ({ children }) => <div className="sd-root" style={{ background: "transparent" }}>{children}</div>;
+
 export default {
   Brand,
+  Provider,
   credit,
   components: COMPONENTS,
   controlDesc: CONTROL_DESC,

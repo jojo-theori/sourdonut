@@ -3,6 +3,8 @@ import project from "@sd-catalog";
 import { Button, Icon, IconButton, Search, Select, Switch, Tip } from "./ui.js";
 import { Code, data, Section, swatchOf, Table } from "./kit.jsx";
 import { TokenGraph } from "./graph.jsx";
+import { PreviewFrame, setPreviewTheme } from "./frame.jsx";
+import { product, valuesOf } from "./matrix.js";
 
 // 디자인 시스템마다 다른 것은 모두 프로젝트의 카탈로그 설정(@sd-catalog)과 스캔 결과(data)에서 온다
 const COMPONENTS = project.components;
@@ -12,8 +14,6 @@ const TOKEN_PAGES = project.tokenPages ?? [];
 const TOKEN_PAGE_OF = project.tokenPageOf ?? {};
 // 컴포넌트 페이지의 API 표 이름(SourDonut 은 클래스, React 컴포넌트 시스템은 속성)과 React import 경로
 const API_LABEL = project.apiLabel ?? "클래스";
-// 미리보기 영역. 보여 주는 시스템이 카탈로그 화면(SourDonut)과 다르면 previewClass 를 주어 그 안에서 화면 쪽 기본 스타일을 끊는다
-const PREVIEW = "c-preview" + (project.previewClass ? " " + project.previewClass : "");
 const importOf = (spec) => spec.imports ?? `import { ${spec.react} } from "${project.importFrom ?? "system/react.jsx"}"`;
 
 // ── 틀 ──
@@ -41,8 +41,6 @@ const Crumbs = ({ items }) => <span className="c-crumbs">{items.join(" / ")}</sp
 const typeOf = (control) => (control.type === "select" ? control.options.map((o) => `'${o}'`).join(" | ") : control.type === "bool" ? "boolean" : control.type === "number" ? "number" : "string");
 
 // 모두 보기를 켤 수 있는 조절값의 값 목록
-const valuesOf = (control) => (control.type === "select" ? control.options : control.type === "bool" ? [false, true] : null);
-const product = (axes) => axes.reduce((rows, axis) => rows.flatMap((row) => valuesOf(axis).map((value) => ({ ...row, [axis.name]: value }))), [{}]);
 
 function usePlayground(spec) {
   const initial = () => Object.fromEntries(spec.controls.map((c) => [c.name, c.initial]));
@@ -82,17 +80,19 @@ function useCanvasView() {
     const k = z / v.z;
     return { z, x: px - (px - v.x) * k, y: py - (py - v.y) * k };
   });
+  // 휠 한 번: 포인터 자리를 기준으로 확대·축소. 미리보기 문서 위에서 굴린 휠도 여기로 온다
+  const wheelAt = (clientX, clientY, deltaY, pinch) => {
+    const r = ref.current.getBoundingClientRect();
+    // 트랙패드 핀치(ctrlKey)는 작은 값이 자주 오므로 더 민감하게
+    const factor = Math.exp(-deltaY * (pinch ? 0.01 : 0.0015));
+    zoomAt((z) => z * factor, clientX - r.left - r.width / 2, clientY - r.top - r.height / 2);
+  };
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const onWheel = (e) => {
       e.preventDefault();
-      const r = el.getBoundingClientRect();
-      const px = e.clientX - r.left - r.width / 2;
-      const py = e.clientY - r.top - r.height / 2;
-      // 트랙패드 핀치(ctrlKey)는 작은 값이 자주 오므로 더 민감하게
-      const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015));
-      zoomAt((z) => z * factor, px, py);
+      wheelAt(e.clientX, e.clientY, e.deltaY, e.ctrlKey);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
@@ -134,62 +134,39 @@ function useCanvasView() {
   const centered = near(view.x, 0) && near(view.y, 0);
   const isOrigin = centered && near(view.z, 1);
   const isFit = centered && near(view.z, fitZ);
-  return { ref, content, view, step, reset, fit, isOrigin, isFit, handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp } };
+  const panBy = (dx, dy) => setView((v) => ({ ...v, x: v.x + dx, y: v.y + dy }));
+  return { ref, content, view, step, reset, fit, isOrigin, isFit, wheelAt, panBy, handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp } };
 }
 
-function PlayStage({ spec, play }) {
+function PlayStage({ id, spec, play }) {
   const canvas = useCanvasView();
   const { x, y, z } = canvas.view;
   // 점 간격: 16px 격자를 배율에 맞추되, 화면에서 12px 보다 촘촘해지면 두 배로 벌리고 24px 이상 벌어지면 반으로 좁힌다
   let dot = 16 * z;
   while (dot < 12) dot *= 2;
   while (dot >= 24) dot /= 2;
-  const axes = spec.controls.filter((c) => play.expanded.includes(c.name)).sort((x, y) => valuesOf(y).length - valuesOf(x).length);
-  const [columns, rows, ...rest] = axes;
-  const cell = (extra) => {
-    const props = { ...play.props, ...extra };
-    return <div key={JSON.stringify(props)} className="c-matrix__cell">{spec.render(props)}</div>;
-  };
-  const table = (fixed) => {
-    if (!rows) {
-      return (
-        <div className="c-matrix is-row">
-          {valuesOf(columns).map((value) => (
-            <div key={String(value)} className="c-matrix__tile">
-              {cell({ ...fixed, [columns.name]: value })}
-              <span className="c-matrix__label">{String(value)}</span>
-            </div>
-          ))}
-        </div>
-      );
-    }
-    return (
-      <div className="c-matrix" style={{ gridTemplateColumns: `max-content repeat(${valuesOf(columns).length}, minmax(max-content, 1fr))` }}>
-        <span className="c-matrix__label is-corner">{rows.name} \ {columns.name}</span>
-        {valuesOf(columns).map((value) => <span key={String(value)} className="c-matrix__label">{String(value)}</span>)}
-        {valuesOf(rows).map((row) => [
-          <span key={"h" + row} className="c-matrix__label is-row">{String(row)}</span>,
-          ...valuesOf(columns).map((value) => cell({ ...fixed, [rows.name]: row, [columns.name]: value })),
-        ])}
-      </div>
-    );
-  };
+  // 미리보기 문서가 알려 준 내용 크기. 캔버스 안의 틀을 그 크기로 둔다
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const matrix = play.expanded.length > 0;
   return (
     <section id="preview" className="c-section">
       <div
         ref={canvas.ref}
-        className={"c-stage is-preview " + PREVIEW}
+        className="c-stage is-preview"
         style={{ backgroundSize: `${dot}px ${dot}px`, backgroundPosition: `calc(50% + ${x}px) calc(50% + ${y}px)` }}
         {...canvas.handlers}
       >
-        <div ref={canvas.content} className={"c-canvas__in" + (columns ? " is-matrix" : "")} style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${z})` }}>
-          {!columns && spec.render(play.props)}
-          {columns && product(rest).map((fixed) => (
-            <div key={JSON.stringify(fixed)} className="c-matrix__group">
-              {rest.length > 0 && <span className="c-matrix__title">{Object.entries(fixed).map(([name, value]) => `${name} = ${value}`).join(" · ")}</span>}
-              {table(fixed)}
-            </div>
-          ))}
+        <div ref={canvas.content} className={"c-canvas__in" + (matrix ? " is-matrix" : "")} style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${z})` }}>
+          <PreviewFrame
+            request={{ kind: "play", key: id, props: play.props, expanded: play.expanded }}
+            style={{ width: size.w, height: size.h }}
+            onSize={({ w, h }) => setSize({ w, h })}
+            onPan={(m) => canvas.panBy(m.dx, m.dy)}
+            onWheel={(m, frame) => {
+              const r = frame.getBoundingClientRect();
+              canvas.wheelAt(r.left + m.x * z, r.top + m.y * z, m.dy, m.zoom);
+            }}
+          />
         </div>
         <div className="c-canvas__tools">
           <button type="button" className="c-canvas__pill is-icon" aria-label="원점으로" title="원점으로" disabled={canvas.isOrigin} onClick={canvas.reset}>
@@ -311,10 +288,10 @@ function ComponentPage({ id }) {
           </div>
         </div>
         {tab === "props" ? (
-          <PlayStage spec={spec} play={play} />
+          <PlayStage id={id} spec={spec} play={play} />
         ) : (
           <>
-            <div className={"c-stage " + PREVIEW}>{spec.showcase ?? spec.render?.(defaults)}</div>
+            {(spec.showcase || spec.render) && <div className="c-stage"><PreviewFrame request={{ kind: "showcase", key: id }} /></div>}
             {spec.candidate && (
               <Section id="candidate" title="합칠지 정할 점" note={`${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
                 <ul className="c-decide">
@@ -342,17 +319,7 @@ function ComponentPage({ id }) {
             )}
             {examples.length > 0 && (
               <Section id="examples" title="예시">
-                <div className="c-examples">
-                  {examples.map(([label, node]) => {
-                    const [title, ...rest] = label.split(" — ");
-                    return (
-                      <div key={label} className="c-example">
-                        <div className={"c-example__body " + PREVIEW}>{node}</div>
-                        <span className="c-example__label"><b>{title}</b>{rest.length > 0 && " — " + rest.join(" — ")}</span>
-                      </div>
-                    );
-                  })}
-                </div>
+                <PreviewFrame request={{ kind: "examples", key: id }} />
               </Section>
             )}
             <Section id="tokens" title="쓰는 토큰">
@@ -409,21 +376,7 @@ function OverviewPage() {
       {TIERS.map(([tier, label]) => (
         <section key={tier} className="c-section">
           <h2>{label}</h2>
-          <div className="c-gallery">
-            {groupsIn(tier).flatMap((group) => group.keys).map((key) => {
-              const spec = COMPONENTS[key];
-              const defaults = Object.fromEntries(spec.controls.map((c) => [c.name, c.initial]));
-              return (
-                <div key={key} className="c-gallery__card">
-                  <div className={"c-gallery__stage " + PREVIEW}>{spec.showcase ?? spec.render?.(defaults)}</div>
-                  <a className="c-gallery__name" href={"#/components/" + key}>
-                    <span>{spec.title}{spec.candidate && <Badge />}</span>
-                    <Icon name="chevron" />
-                  </a>
-                </div>
-              );
-            })}
-          </div>
+          <PreviewFrame request={{ kind: "gallery", keys: groupsIn(tier).flatMap((group) => group.keys) }} />
         </section>
       ))}
     </article>
@@ -490,6 +443,7 @@ export function App() {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    setPreviewTheme(theme);
     try { window.localStorage.setItem("ds-catalog:theme", theme); } catch { /* 저장할 수 없으면 이번에만 */ }
   }, [theme]);
   const [section, id, target] = useRoute();
@@ -514,7 +468,7 @@ export function App() {
   const tierSections = TIERS.map(([tier, label]) => ({ tier, label, groups: groupsIn(tier, (key) => matches(COMPONENTS[key].title)) })).filter((section) => section.groups.length > 0);
 
   return (
-    <div className={"c-app sd-root" + (project.previewClass ? " is-isolated" : "")}>
+    <div className="c-app sd-root">
       <header className="c-top">
         <a className="c-brand" href="#/overview">
           <project.Brand />
