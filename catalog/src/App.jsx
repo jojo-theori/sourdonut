@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Icon, IconButton, Search, Select, Switch, Tip } from "../../system/react.jsx";
 import { COMPONENTS, CONTROL_DESC, GROUPS } from "./components.jsx";
 import { closure, declOf, resolve, TokenGraph } from "./graph.jsx";
@@ -286,8 +286,86 @@ function usePlayground(spec) {
 }
 
 // 모두 보기를 켠 항목들을 곱으로 늘어놓는다. 값이 가장 많은 것이 열, 그다음이 행, 나머지는 표를 위아래로 반복한다
+// 캔버스 보기: 끌어서 옮기고 휠로 확대한다. 확대는 포인터 자리를 기준으로
+const ZOOM_MIN = 0.25;
+const ZOOM_MAX = 4;
+const ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4];
+const clampZoom = (z) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
+// 컴포넌트 위에서는 그 컴포넌트의 조작이 먼저다
+const INTERACTIVE = "button, a, input, select, textarea, label, [role=slider], [role=switch], [role=checkbox], [contenteditable]";
+
+function useCanvasView() {
+  const ref = useRef(null);
+  const [view, setView] = useState({ x: 0, y: 0, z: 1 });
+  const drag = useRef(null);
+  // 화면의 한 점(px, py: 캔버스 가운데 기준)을 고정한 채 배율을 바꾼다
+  const zoomAt = (next, px = 0, py = 0) => setView((v) => {
+    const z = clampZoom(next(v.z));
+    const k = z / v.z;
+    return { z, x: px - (px - v.x) * k, y: py - (py - v.y) * k };
+  });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const px = e.clientX - r.left - r.width / 2;
+      const py = e.clientY - r.top - r.height / 2;
+      // 트랙패드 핀치(ctrlKey)는 작은 값이 자주 오므로 더 민감하게
+      const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015));
+      zoomAt((z) => z * factor, px, py);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+  const onPointerDown = (e) => {
+    if (e.button !== 0 || e.target.closest(INTERACTIVE) || e.target.closest(".c-canvas__tools")) return;
+    drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    e.currentTarget.classList.add("is-dragging");
+  };
+  const onPointerMove = (e) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    setView((v) => ({ ...v, x: d.vx + e.clientX - d.sx, y: d.vy + e.clientY - d.sy }));
+  };
+  const onPointerUp = (e) => {
+    if (!drag.current) return;
+    drag.current = null;
+    e.currentTarget.classList.remove("is-dragging");
+  };
+  const step = (dir) => zoomAt((z) => (dir > 0 ? ZOOM_STEPS.find((s) => s > z + 0.001) ?? ZOOM_MAX : [...ZOOM_STEPS].reverse().find((s) => s < z - 0.001) ?? ZOOM_MIN));
+  const reset = () => setView({ x: 0, y: 0, z: 1 });
+  // 전체 보기: 내용이 캔버스 안에 다 들어오게 줄이고 가운데로. 이미 들어오면 100% 보다 키우지 않는다
+  const content = useRef(null);
+  // 캔버스와 내용의 크기를 지켜보다가, 전체 보기 배율을 다시 계산한다
+  const [fitZ, setFitZ] = useState(1);
+  useEffect(() => {
+    const el = ref.current, inner = content.current;
+    if (!el || !inner) return;
+    const measure = () => setFitZ(clampZoom(Math.min(1, (el.clientWidth - 48) / inner.offsetWidth, (el.clientHeight - 96) / inner.offsetHeight)));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, []);
+  const fit = () => setView({ x: 0, y: 0, z: fitZ });
+  const near = (a, b) => Math.abs(a - b) < 0.001;
+  const centered = near(view.x, 0) && near(view.y, 0);
+  const isOrigin = centered && near(view.z, 1);
+  const isFit = centered && near(view.z, fitZ);
+  return { ref, content, view, step, reset, fit, isOrigin, isFit, handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp } };
+}
+
 function PlayStage({ spec, play }) {
-  const [showCode, setShowCode] = useState(false);
+  const canvas = useCanvasView();
+  const { x, y, z } = canvas.view;
+  // 점 간격: 16px 격자를 배율에 맞추되, 화면에서 12px 보다 촘촘해지면 두 배로 벌리고 24px 이상 벌어지면 반으로 좁힌다
+  let dot = 16 * z;
+  while (dot < 12) dot *= 2;
+  while (dot >= 24) dot /= 2;
   const axes = spec.controls.filter((c) => play.expanded.includes(c.name)).sort((x, y) => valuesOf(y).length - valuesOf(x).length);
   const [columns, rows, ...rest] = axes;
   const cell = (extra) => {
@@ -320,17 +398,35 @@ function PlayStage({ spec, play }) {
   };
   return (
     <section id="preview" className="c-section">
-      <div className={"c-stage is-preview" + (columns ? " is-matrix" : "")}>
-        {!columns && spec.render(play.props)}
-        {columns && product(rest).map((fixed) => (
-          <div key={JSON.stringify(fixed)} className="c-matrix__group">
-            {rest.length > 0 && <span className="c-matrix__title">{Object.entries(fixed).map(([name, value]) => `${name} = ${value}`).join(" · ")}</span>}
-            {table(fixed)}
+      <div
+        ref={canvas.ref}
+        className="c-stage is-preview"
+        style={{ backgroundSize: `${dot}px ${dot}px`, backgroundPosition: `calc(50% + ${x}px) calc(50% + ${y}px)` }}
+        {...canvas.handlers}
+      >
+        <div ref={canvas.content} className={"c-canvas__in" + (columns ? " is-matrix" : "")} style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${z})` }}>
+          {!columns && spec.render(play.props)}
+          {columns && product(rest).map((fixed) => (
+            <div key={JSON.stringify(fixed)} className="c-matrix__group">
+              {rest.length > 0 && <span className="c-matrix__title">{Object.entries(fixed).map(([name, value]) => `${name} = ${value}`).join(" · ")}</span>}
+              {table(fixed)}
+            </div>
+          ))}
+        </div>
+        <div className="c-canvas__tools">
+          <button type="button" className="c-canvas__pill is-icon" aria-label="원점으로" title="원점으로" disabled={canvas.isOrigin} onClick={canvas.reset}>
+            <svg className="sd-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" /><path d="M12 3v4M12 17v4M3 12h4M17 12h4" /></svg>
+          </button>
+          <button type="button" className="c-canvas__pill is-icon" aria-label="전체 보기" title="전체 보기" disabled={canvas.isFit} onClick={canvas.fit}>
+            <svg className="sd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          </button>
+          <div className="c-canvas__pill is-zoom" role="group" aria-label="확대">
+            <button type="button" aria-label="축소" disabled={z <= ZOOM_MIN + 0.001} onClick={() => canvas.step(-1)}><Icon name="minus" /></button>
+            <span className="c-canvas__pct" aria-live="polite">{Math.round(z * 100)}%</span>
+            <button type="button" aria-label="확대" disabled={z >= ZOOM_MAX - 0.001} onClick={() => canvas.step(1)}><Icon name="plus" /></button>
           </div>
-        ))}
-        <IconButton className="c-stage__code" icon="code" label="코드 보기" pressed={showCode} onClick={() => setShowCode(!showCode)} />
+        </div>
       </div>
-      {showCode && <Code code={spec.code(play.props)} />}
     </section>
   );
 }
@@ -398,24 +494,43 @@ function ComponentPage({ id }) {
   const play = usePlayground(spec);
   const origins = Object.entries(info.origins).sort(([a], [b]) => REPO_ORDER.indexOf(a) - REPO_ORDER.indexOf(b));
   const tokens = Object.keys(info.tokens).sort();
+  // 제목이 위로 지나가면 붙어 있는 탭 줄 오른쪽에 요약을 띄운다
+  const headRef = useRef(null);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const el = headRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setCompact(!entry.isIntersecting && entry.boundingClientRect.top < 0), { rootMargin: "-48px 0px 0px 0px" });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [id]);
+  const meta = (
+    <>
+      {origins.map(([repo, origin]) => (
+        <span key={repo}>{repo} <b>{origin.total}</b></span>
+      ))}
+      <span>토큰 <b>{tokens.length}</b></span>
+    </>
+  );
   const toc = [spec.candidate && ["candidate", "합칠지 정할 점"], ["usage", "사용법"], ["api", "클래스"], spec.examples.length > 0 && ["examples", "예시"], ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
   return (
     <>
-      <article className="c-page">
-        <header className="c-head">
+      <article className="c-page is-component">
+        <header className="c-head" ref={headRef}>
           <Crumbs items={["컴포넌트", group.title]} />
           <h1>{spec.title}{spec.candidate && <Badge />}</h1>
-          <p className="c-meta">
-            {origins.map(([repo, origin]) => (
-              <span key={repo}>{repo} <b>{origin.total}</b></span>
-            ))}
-            <span>토큰 <b>{tokens.length}</b></span>
-          </p>
+          <p className="c-meta">{meta}</p>
         </header>
-        <div className="c-tabs" role="tablist">
-          {[["overview", "개요"], ["props", "속성"]].map(([value, label]) => (
-            <button key={value} type="button" role="tab" aria-selected={tab === value} className={tab === value ? "is-on" : undefined} onClick={() => setTab(value)}>{label}</button>
-          ))}
+        <div className={"c-sticky" + (compact ? " is-compact" : "")}>
+          <div className="c-tabs" role="tablist">
+            {[["overview", "개요"], ["props", "속성"]].map(([value, label]) => (
+              <button key={value} type="button" role="tab" aria-selected={tab === value} className={tab === value ? "is-on" : undefined} onClick={() => setTab(value)}>{label}</button>
+            ))}
+            <div className="c-sticky__sum" aria-hidden={!compact}>
+              <b>{spec.title}</b>
+              <p className="c-meta">{meta}</p>
+            </div>
+          </div>
         </div>
         {tab === "props" ? (
           <PlayStage spec={spec} play={play} />
@@ -542,12 +657,9 @@ function Pager({ current }) {
   const index = PAGE_ORDER.findIndex((entry) => entry.to === current);
   const link = (entry, direction) =>
     entry ? (
-      <a href={"#/" + entry.to} className={"c-pager__link is-" + direction}>
+      <a href={"#/" + entry.to} className={"c-pager__link is-" + direction} aria-label={(direction === "prev" ? "이전: " : "다음: ") + entry.title}>
         <Icon name="chevron" />
-        <span>
-          <small>{direction === "prev" ? "이전" : "다음"} · {entry.section}</small>
-          <b>{entry.title}</b>
-        </span>
+        <b>{entry.title}</b>
       </a>
     ) : (
       <span />
