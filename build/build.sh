@@ -1,20 +1,13 @@
 #!/bin/zsh
-# 두 레포를 최신으로 받아 그래프 데이터를 다시 만들고 ../index.html 을 빌드한다.
-# 클론은 ~/Library/Caches/design-catalog-repos 에 둔다.
+# SourDonut 카탈로그를 다시 만든다: 제품 레포(blockgame, ccw)를 최신으로 받고 Sourdough 로 스캔·빌드한다.
+# 클론은 ~/Library/Caches/design-catalog-repos 에 둔다.  사용: zsh build/build.sh
 set -e
 HERE=${0:A:h}; PROJ=${HERE:h}
 REPOS="${REPOS:-$HOME/Library/Caches/design-catalog-repos}"
 mkdir -p "$REPOS"
-for name in blockgame ccw; do
-  if [[ -d "$REPOS/$name/.git" ]]; then
-    git -C "$REPOS/$name" pull -q
-  else
-    git clone -q "https://github.com/thumbjiho/$name.git" "$REPOS/$name"
-  fi
+args=()
+for name url in blockgame https://github.com/thumbjiho/blockgame.git ccw https://github.com/thumbjiho/ccw.git; do
+  if [[ -d "$REPOS/$name/.git" ]]; then git -C "$REPOS/$name" pull -q; else git clone -q "$url" "$REPOS/$name"; fi
+  args+=(--repo "$name=$REPOS/$name")
 done
-python3 -I "$HERE/graph.py" "$PROJ/system" "$REPOS/blockgame" "$REPOS/ccw" "$PROJ/catalog/src/graph-data.json"
-cd "$PROJ/catalog"
-[[ -d node_modules ]] || npm install --silent
-npx vite build --logLevel warn
-cp dist/index.html "$PROJ/index.html"
-echo "updated: $PROJ/index.html"
+zsh "$PROJ/sourdough/build.sh" "$PROJ" "${args[@]}"

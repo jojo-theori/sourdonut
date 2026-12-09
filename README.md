@@ -14,9 +14,10 @@
 - 로고의 이름은 소문자 "sourdonut"으로, 세리프 서체 Fraunces(굵기 600, SOFT 100)로 씁니다. 글에서는 SourDonut으로 적습니다. 시스템 서체(Helvetica Neue)의 유일한 예외이고, 로고 밖에서는 쓰지 않습니다(2026-12-01, 디자인 랩의 W4에서 소문자로 바꾼 W10으로 결정). 비율은 기준 글자 크기에 대해 마크 1.429배(0.095em 아래로), 이름 1.37배, Design System 1.3배, 마크와 이름 사이 0.15em, 이름과 Design System 사이 0.47em입니다(2026-12-01, 디자인 랩에서 결정)
 - `design-lab.html`: 시안을 나란히 비교하는 디자인 랩. 지금은 확정한 로고 마크와 워드마크만 있습니다
 - `system/origins.json`: 각 토큰·컴포넌트로 합친 원래 값, 원래 클래스·컴포넌트 이름
-- `catalog/`: 카탈로그 원본(Vite + React)
-- `build/graph.py`: 토큰 → 컴포넌트 → 두 레포의 원래 위치 데이터를 만듭니다
-- `build/build.sh`: 두 레포를 최신으로 받아 데이터와 `index.html`을 다시 만듭니다
+- `sourdough.config.json`: 카탈로그를 만드는 도구 Sourdough 의 설정. 토큰·층·제품·스캔 규칙과 카탈로그 머리 정보
+- `catalog/`: 카탈로그의 내용. 컴포넌트 설명(`components.jsx`), 토큰 페이지(`tokens.jsx`), 로고(`brand.jsx`), 스캔 결과(`sourdough-data.json`), 공유 이미지(`public/og.png`)
+- `sourdough/`: 카탈로그 엔진. 디자인 시스템과 상관없는 스캐너와 화면입니다. [sourdough/README.md](sourdough/README.md)
+- `build/build.sh`: 두 레포를 최신으로 받아 Sourdough 로 데이터와 `index.html`을 다시 만듭니다
 
 카탈로그는 https://sd.umjo.me 에 있습니다.
 
@@ -28,9 +29,9 @@ zsh build/build.sh
 
 카탈로그를 sd.umjo.me 에 올리려면 커밋한 뒤 `zsh build/deploy.sh` 를 실행합니다(Cloudflare Workers, Worker 이름 sourdonut). 공유 이미지는 `catalog/public/og.png` 입니다.
 
-토큰이나 컴포넌트를 바꾸면 `system/`을 고치고 다시 빌드합니다. 새 컴포넌트는 `components.css`에 `/* @component 이름 */` 주석으로 경계를 두고, `origins.json`과 `catalog/src/components.jsx`에 같은 이름으로 추가합니다.
+토큰이나 컴포넌트를 바꾸면 `system/`을 고치고 다시 빌드합니다. 새 컴포넌트는 `components.css`에 `/* @component 이름 */` 주석으로 경계를 두고, `origins.json`과 `catalog/components.jsx`에 같은 이름으로 추가합니다.
 
-이 시스템을 실제로 쓰는 첫 프로젝트는 이 카탈로그입니다. 사용 현황의 `sourdonut`은 카탈로그 화면 틀(`catalog/src/App.jsx`, `graph.jsx`)이 컴포넌트를 쓰는 횟수이고, `blockgame`과 `ccw`는 아직 적용 전이라 바꿀 대상이 코드에 나오는 횟수입니다.
+이 시스템을 실제로 쓰는 첫 프로젝트는 이 카탈로그입니다. 사용 현황의 `sourdonut`은 카탈로그 화면 틀(`sourdough/app/src/App.jsx`, `graph.jsx`)이 컴포넌트를 쓰는 횟수이고, `blockgame`과 `ccw`는 아직 적용 전이라 바꿀 대상이 코드에 나오는 횟수입니다.
 
 ## 공통과 로컬
 
@@ -42,7 +43,7 @@ zsh build/build.sh
   - `local/ccw/`: Search, Progress
   - `local/proposed/`: 아직 쓰는 제품이 없는 제안 5개(Spinner, Tabs, TextField, Calendar, Badge)
 - **올리기**: 로컬 컴포넌트가 두 번째 제품에서 쓰이게 되면 그 블록을 `system/` 로 옮깁니다. 클래스 이름이 같아서 제품 쪽 코드는 바뀌지 않습니다. **내리기**: 공통인데 한 제품에만 남으면 그 제품의 로컬로 내립니다.
-- 층은 파일 위치로만 정해집니다. `build/graph.py` 가 위치를 읽어 카탈로그의 사이드바·개요·경로를 층별로 나눕니다.
+- 층은 파일 위치로만 정해집니다. Sourdough 스캐너가 `sourdough.config.json` 의 층 목록대로 위치를 읽어 카탈로그의 사이드바·개요·경로를 층별로 나눕니다.
 - 제품은 공통 CSS 다음에 자기 로컬 CSS 를 읽습니다. React 래퍼도 `sourdonut/local/<이름>/react.jsx` 에서 가져옵니다.
 
 카탈로그에서 노란 점이 붙은 컴포넌트는 후보입니다. 아래 두 절의 컴포넌트가 해당하고, 각 페이지의 "합칠지 정할 점"에 판단할 거리가 있습니다.
@@ -51,7 +52,7 @@ zsh build/build.sh
 
 umjo-ui 는 sourdonut 보다 먼저 같은 두 제품(blockgame = `26-1/tetris-sprint`, ccw = 크라이테리온월드)에서 뽑았던 디자인 시스템입니다. 2026-12-01 에 sourdonut 으로 통일하면서, sourdonut 에 없던 부품과 규칙을 **후보**로 옮겼습니다. 카탈로그에서는 "후보" 딱지가 붙고, 각 페이지 맨 위에 "합칠지 정할 점"이 있습니다. 정하면 딱지를 떼거나(합치기) 지웁니다(빼기).
 
-- 코드 위치: `local/blockgame/`, `system/origins.json`, `catalog/src/components.jsx` 의 `candidate` 항목
+- 코드 위치: `local/blockgame/`, `system/origins.json`, `catalog/components.jsx` 의 `candidate` 항목
 - 컴포넌트 9개: Stepper, Advanced, ChoiceList, MultiSelect, SliderField, TopBar, Notice, KeyHints(화살표 키), KeyStrokes
 
 ### 컴포넌트로 옮기지 않은 차이
@@ -71,7 +72,7 @@ umjo-ui 는 sourdonut 보다 먼저 같은 두 제품(blockgame = `26-1/tetris-s
 
 두 제품에는 아직 없지만 다음 프로젝트에서 바로 필요해질 것으로 보고 넣은 컴포넌트입니다(2026-12-09). umjo-ui 후보와 같은 방식으로 카탈로그에 "후보" 딱지가 붙고, 각 페이지의 "합칠지 정할 점"에 판단할 거리를 적었습니다. ROADMAP 의 "제품에서 두 번 나온 것만 넣는다"에는 맞지 않으므로, 실제로 쓰게 될 때 합치고 그렇지 않으면 뺍니다.
 
-- 코드 위치: `local/proposed/`, `catalog/src/components.jsx` 의 `candidate.from` 이 "제안"인 항목
+- 코드 위치: `local/proposed/`, `catalog/components.jsx` 의 `candidate.from` 이 "제안"인 항목
 - Spinner 와 `Button` 의 `loading`: 버튼을 누른 뒤의 기다림. 폭을 바꾸지 않고 글자 자리에 스피너
 - Tabs: 한 화면 안에서 보기를 바꾸는 밑줄 탭
 - TextField: 이름표·도움말·오류 문구가 붙는 한 줄 또는 여러 줄 입력

@@ -1,0 +1,67 @@
+# Sourdough
+
+디자인 시스템을 관리하는 방법이자 그 방법을 돌리는 도구입니다. 시스템의 값과 부품을 한 곳에 두고, 그것을 쓰는 제품의 코드를 읽어 무엇이 어디에 쓰이는지 카탈로그로 보여 줍니다. SourDonut 은 이 방법으로 관리하는 첫 디자인 시스템입니다.
+
+이 폴더(엔진)에는 어떤 디자인 시스템에도 속하지 않는 것만 둡니다. 시스템마다 다른 것은 프로젝트 쪽의 `sourdough.config.json` 과 카탈로그 내용 파일에 둡니다.
+
+## 방법
+
+1. **토큰**: 값은 CSS 변수 하나의 파일에 둡니다. 어두운 테마가 기본이고 밝은 테마는 선택자 블록 하나로 덮습니다. 토큰은 이름 규칙으로 묶음(기본 색, 의미, 타이포그래피, 간격 등)에 들어갑니다.
+2. **컴포넌트**: 클래스 기반 CSS 에 `/* @component <key> */` 주석으로 경계를 둡니다. 경계 안에서 쓰는 `var(--토큰)` 이 그 컴포넌트가 기대는 토큰입니다.
+3. **층**: 컴포넌트가 어느 파일에 있는지가 층입니다. 여러 제품이 쓰는 공통, 한 제품만 쓰는 로컬, 아직 쓰는 곳이 없는 제안처럼 나눕니다. 층을 옮기는 것은 파일을 옮기는 것입니다.
+4. **원래 위치**: 시스템으로 합치기 전의 원래 클래스·컴포넌트 이름과 색 값을 `origins.json` 에 적습니다. 스캐너가 제품 코드에서 그 이름이 화면별로 몇 번 나오는지 셉니다.
+5. **사용 현황**: 토큰 → 컴포넌트 → 제품 화면을 잇는 그래프로, 무엇을 바꾸면 어디가 바뀌는지 봅니다.
+
+## 구성
+
+- `scan/scan.py`: 스캐너. 설정을 읽어 토큰, 컴포넌트 → 토큰, 층, 제품별 사용 현황, 원래 색 값을 하나의 JSON(`data`)으로 씁니다
+- `app/`: 카탈로그 앱(Vite + React). 설정의 `catalog.entry` 파일과 스캔 결과를 읽어 단일 HTML 을 만듭니다
+- `build.sh`: 스캔과 빌드를 한 번에 합니다
+- `dev.sh`: 스캔 없이 지금 데이터로 개발 서버를 띄웁니다
+
+```bash
+zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
+```
+
+## 설정: `sourdough.config.json`
+
+| 키 | 뜻 |
+| --- | --- |
+| `name` | 디자인 시스템 이름 |
+| `system.tokens` | 토큰 CSS 파일 |
+| `system.lightSelector` | 밝은 테마 블록의 선택자. 없으면 한 테마만 읽습니다 |
+| `system.origins` | 원래 위치 파일 |
+| `system.tiers` | 층 목록 `{ id, label, css }`. 위에서부터 사이드바·개요 순서입니다 |
+| `tokenGroups` | 토큰 묶음 `{ id, match }`. 정규식을 위에서부터 맞춰 처음 맞는 묶음에 넣습니다. 마지막은 빈 `match` 로 나머지를 받습니다 |
+| `products` | 시스템을 쓰거나 쓸 제품 `{ id, kind, path, repo?, scan }`. `repo` 가 있으면 클론 경로를 `--repo` 로 받습니다 |
+| `colorSources` | 원래 색 값의 횟수를 셀 제품 id |
+| `data` | 스캔 결과를 쓸 경로 |
+| `catalog` | 카탈로그: `entry`(내용 파일), `public`(그대로 복사할 폴더), `out`(만든 HTML 을 둘 곳), `favicon`, `lang`, `title`, `description`, `og` |
+
+### 제품 스캔 방식(`scan.type`)
+
+- `jsx`: React 코드. `root` 아래 파일에서 `className` 의 클래스와 `<Tag>` 를 셉니다. 화면은 `areas` 의 경로 규칙 `{ match, area, capitalize? }` 로 정합니다. origins 의 `classes`·`jsx` 와 잇습니다
+- `html`: 단일 HTML 파일(`file`). `<style>` 과 스크립트의 선택자를 셉니다. origins 의 `selectors`(선택자 → 화면)와 잇습니다
+- `uses`: 시스템을 이미 쓰는 코드. `files` 에서 `jsx`·`classes` 표에 있는 이름을 세고, 화면은 그 줄을 감싼 함수 이름(`functionAreas`)으로 정합니다
+
+## 카탈로그 내용: `catalog.entry`
+
+기본 내보내기 하나로 엔진에 넘깁니다. 보여 줄 시스템의 CSS 도 이 파일에서 읽습니다.
+
+| 키 | 뜻 |
+| --- | --- |
+| `Brand` | 머리줄 왼쪽에 그릴 로고 컴포넌트 |
+| `credit` | 사이드바 아래 한 줄 |
+| `components` | 컴포넌트 key → `{ title, react, desc, api, controls, render, code, examples, candidate }` |
+| `groups` | 사이드바 묶음 `[이름, [key...]]` |
+| `controlDesc` | 속성 이름 → 설명 |
+| `tokenPages` | 토큰 페이지 `{ id, title, meta, Page, toc }` |
+| `tokenPageOf` | 토큰 묶음 → 그 토큰을 설명하는 페이지 id |
+| `graphModes` | 그래프의 토큰 종류 `{ value, label, group }` |
+
+내용 파일은 `@sourdough/kit` 에서 `data`, `Section`, `Table`, `Code`, `Ref`, `tokensOf`, `startsWith`, `usersOf`, `resolve`, `closure` 를 가져다 씁니다.
+
+## 아직 남은 것
+
+- 카탈로그 화면 자체는 SourDonut 으로 그립니다(`app/src/ui.js`). 보여 주는 시스템도 `:root` 에 토큰을 두므로, SourDonut 이 아닌 시스템(예: aprism)을 보이면 두 토큰이 겹칩니다. 미리보기를 iframe 으로 떼거나 화면 쪽 토큰에 범위를 두어야 합니다
+- 엔진은 아직 SourDonut 저장소 안에 있습니다. 따로 떼면 `ui.js` 의 상대 경로를 패키지 의존으로 바꿉니다

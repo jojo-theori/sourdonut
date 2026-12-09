@@ -1,9 +1,9 @@
 // 컴포넌트 페이지의 내용: 설명, 클래스 표, 속성 탭의 조절값, 예시.
 import { useState } from "react";
-import { ActionMenu, Button, Chip, Icon, ICON_NAMES, IconButton, Kbd, KeyValue, Menu, Segmented, Select, Stat, Tip } from "../../system/react.jsx";
-import { Advanced, Checkbox, ChoiceList, Dialog, KeyHints, KeyStrokes, MultiSelect, Notice, Slider, SliderField, Stepper, Switch, Toast, TopBar, Well } from "../../local/blockgame/react.jsx";
-import { Progress, Search } from "../../local/ccw/react.jsx";
-import { Badge, Calendar, Spinner, Tabs, TextField } from "../../local/proposed/react.jsx";
+import { ActionMenu, Button, Chip, Icon, ICON_NAMES, IconButton, Kbd, KeyValue, Menu, Segmented, Select, Stat, Tip } from "../system/react.jsx";
+import { Advanced, Checkbox, ChoiceList, Dialog, KeyHints, KeyStrokes, MultiSelect, Notice, Slider, SliderField, Stepper, Switch, Toast, TopBar, Well } from "../local/blockgame/react.jsx";
+import { Progress, Search } from "../local/ccw/react.jsx";
+import { Badge, Calendar, Spinner, Tabs, TextField } from "../local/proposed/react.jsx";
 
 const cls = (...parts) => parts.filter(Boolean).join(" ");
 const pick = (name, options, initial) => ({ name, type: "select", options, initial: initial ?? options[0] });
