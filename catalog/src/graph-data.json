@@ -1,6 +1,6 @@
 {
  "commits": {
-  "blockgame": "6e1bdca 2026-11-23",
+  "blockgame": "8914035 2026-12-01",
   "ccw": "40e7236 2026-11-13"
  },
  "tokens": {
@@ -486,14 +486,14 @@
   "gray-0": [
    {
     "value": "#000000",
-    "blockgame": 6,
+    "blockgame": 4,
     "ccw": 15
    }
   ],
   "gray-50": [
    {
     "value": "#0a0a0a",
-    "blockgame": 5,
+    "blockgame": 4,
     "ccw": 1
    },
    {
@@ -505,7 +505,7 @@
   "gray-100": [
    {
     "value": "#111111",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 11
    },
    {
@@ -517,19 +517,19 @@
   "gray-150": [
    {
     "value": "#141414",
-    "blockgame": 3,
+    "blockgame": 2,
     "ccw": 0
    },
    {
     "value": "#161616",
-    "blockgame": 2,
+    "blockgame": 1,
     "ccw": 0
    }
   ],
   "gray-200": [
    {
     "value": "#1a1a1a",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 3
    },
    {
@@ -561,14 +561,14 @@
    },
    {
     "value": "#262626",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 2
    }
   ],
   "gray-300": [
    {
     "value": "#2a2a2a",
-    "blockgame": 2,
+    "blockgame": 1,
     "ccw": 3
    },
    {
@@ -587,7 +587,7 @@
   "gray-400": [
    {
     "value": "#3a3a3a",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 3
    }
   ],
@@ -601,7 +601,7 @@
   "gray-500": [
    {
     "value": "#555555",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 3
    }
   ],
@@ -618,21 +618,21 @@
    },
    {
     "value": "#6b6b6b",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 0
    }
   ],
   "gray-700": [
    {
     "value": "#8a8a8a",
-    "blockgame": 2,
+    "blockgame": 1,
     "ccw": 2
    }
   ],
   "gray-750": [
    {
     "value": "#9a9a9a",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 0
    }
   ],
@@ -646,7 +646,7 @@
   "gray-900": [
    {
     "value": "#ebebeb",
-    "blockgame": 3,
+    "blockgame": 2,
     "ccw": 8
    },
    {
@@ -658,28 +658,28 @@
   "gray-1000": [
    {
     "value": "#ffffff",
-    "blockgame": 21,
+    "blockgame": 17,
     "ccw": 0
    }
   ],
   "paper-50": [
    {
     "value": "rgba(251,251,250,0.9)",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 0
    }
   ],
   "paper-100": [
    {
     "value": "#f3f3f1",
-    "blockgame": 2,
+    "blockgame": 1,
     "ccw": 0
    }
   ],
   "paper-200": [
    {
     "value": "#e6e6e3",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 0
    },
    {
@@ -691,26 +691,26 @@
   "paper-300": [
    {
     "value": "#d9d9d6",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 0
    },
    {
     "value": "#d4d4d1",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 0
    }
   ],
   "paper-400": [
    {
     "value": "#c2c2bf",
-    "blockgame": 1,
+    "blockgame": 0,
     "ccw": 0
    }
   ],
   "red-500": [
    {
     "value": "#e8505b",
-    "blockgame": 12,
+    "blockgame": 11,
     "ccw": 0
    }
   ],
