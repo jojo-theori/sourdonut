@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import previewHtml from "virtual:sourdough-preview";
 
-// 개발 중에는 미리보기 서버의 주소, 빌드 결과에서는 함께 묶은 미리보기 HTML 의 blob 주소
-const PREVIEW_URL = import.meta.env.DEV ? import.meta.env.VITE_SOURDOUGH_PREVIEW_URL : URL.createObjectURL(new Blob([previewHtml], { type: "text/html" }));
+// 개발 중에는 미리보기 서버의 주소, 빌드 결과에서는 함께 묶은 미리보기 HTML 의 blob 주소.
+// blob 문서를 열 수 없는 곳(claude.ai 아티팩트 등)에 올릴 때는 페이지가 window.SOURDOUGH_PREVIEW_URL 로 미리보기 파일 주소를 준다
+const PREVIEW_URL = window.SOURDOUGH_PREVIEW_URL ?? (import.meta.env.DEV ? import.meta.env.VITE_SOURDOUGH_PREVIEW_URL : URL.createObjectURL(new Blob([previewHtml], { type: "text/html" })));
 
 // 지금 화면 테마. 바뀌면 열린 미리보기에 모두 알린다
 let theme = document.documentElement.dataset.theme || "dark";

@@ -15,4 +15,6 @@ SOURDOUGH_TARGET=preview SOURDOUGH_PROJECT="$PROJECT" SOURDOUGH_REPOS="$REPOS_JS
 SOURDOUGH_PROJECT="$PROJECT" SOURDOUGH_REPOS="$REPOS_JSON" npx vite build --logLevel warn
 OUT=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['catalog']['out'])" "$PROJECT/sourdough.config.json")
 cp dist/index.html "$PROJECT/$OUT"
+# 미리보기 문서도 따로 둔다(파일 여러 개로 올리는 곳에서 window.SOURDOUGH_PREVIEW_URL 로 가리킨다)
+cp dist-preview/preview.html "$PROJECT/${OUT%.html}.preview.html"
 echo "sourdough: $PROJECT/$OUT"
