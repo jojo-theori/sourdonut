@@ -5,13 +5,25 @@
   "type": "module",
   "license": "UNLICENSED",
   "repository": "github:thumbjiho/sourdonut",
-  "files": ["system"],
+  "files": [
+    "all.css",
+    "all.jsx",
+    "system",
+    "local"
+  ],
   "exports": {
     "./tokens.css": "./system/tokens.css",
-    "./components.css": "./system/components.css",
-    "./react": "./system/react.jsx",
-    "./system/*": "./system/*"
+    "./components.css": "./all.css",
+    "./react": "./all.jsx",
+    "./system/*": "./system/*",
+    "./local/*": "./local/*"
   },
-  "peerDependencies": { "react": ">=18" },
-  "peerDependenciesMeta": { "react": { "optional": true } }
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
 }

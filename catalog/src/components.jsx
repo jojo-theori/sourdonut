@@ -1,10 +1,9 @@
 // 컴포넌트 페이지의 내용: 설명, 클래스 표, 속성 탭의 조절값, 예시.
 import { useState } from "react";
-import {
-  ActionMenu, Button, Checkbox, Chip, Dialog, Icon, ICON_NAMES, IconButton, Kbd, KeyValue, Menu, Progress,
-  Search, Segmented, Select, Slider, Stat, Switch, Tip, Toast, Well,
-  Advanced, ChoiceList, KeyHints, KeyStrokes, MultiSelect, Notice, SliderField, Stepper, TopBar,
-} from "../../system/react.jsx";
+import { ActionMenu, Button, Chip, Icon, ICON_NAMES, IconButton, Kbd, KeyValue, Menu, Segmented, Select, Stat, Tip } from "../../system/react.jsx";
+import { Advanced, Checkbox, ChoiceList, Dialog, KeyHints, KeyStrokes, MultiSelect, Notice, Slider, SliderField, Stepper, Switch, Toast, TopBar, Well } from "../../local/blockgame/react.jsx";
+import { Progress, Search } from "../../local/ccw/react.jsx";
+import { Badge, Calendar, Spinner, Tabs, TextField } from "../../local/proposed/react.jsx";
 
 const cls = (...parts) => parts.filter(Boolean).join(" ");
 const pick = (name, options, initial) => ({ name, type: "select", options, initial: initial ?? options[0] });
@@ -146,13 +145,32 @@ export const CONTROL_DESC = {
   confirm: "확인 버튼의 세기. text 는 글자만, tonal 은 옅은 바탕, primary 는 채움.",
 };
 
+// ── 새로 제안한 후보의 데모 ──
+const PROPOSED = "제안";
+function LoadingButtonDemo({ variant = "primary", tone, children = "Save" }) {
+  const [loading, setLoading] = useState(false);
+  return <Button variant={variant} tone={tone} loading={loading} onClick={() => { setLoading(true); setTimeout(() => setLoading(false), 1600); }}>{children}</Button>;
+}
+function TabsDemo({ options = ["Overview", "Props", "Usage"].map((label) => ({ value: label, label })) }) {
+  const [value, setValue] = useState(options[0].value);
+  return <Tabs options={options} value={value} onChange={setValue} label="보기" />;
+}
+function TextFieldDemo({ initial = "", ...rest }) {
+  const [value, setValue] = useState(initial);
+  return <div style={{ width: 240 }}><TextField value={value} onChange={(e) => setValue(e.target.value)} {...rest} /></div>;
+}
+function CalendarDemo({ initial = "2026-12-09", ...rest }) {
+  const [value, setValue] = useState(initial);
+  return <Calendar value={value} onChange={setValue} today="2026-12-09" {...rest} />;
+}
+
 // 후보(spec.candidate)는 비교하기 쉽게 가까운 컴포넌트 바로 뒤에 둡니다
 export const GROUPS = [
   { title: "액션", keys: ["button", "iconButton", "topBar"] },
-  { title: "선택", keys: ["segmented", "choiceList", "chip", "multiSelect", "switch", "checkbox", "stepper", "slider", "sliderField", "advanced"] },
+  { title: "선택", keys: ["segmented", "tabs", "choiceList", "chip", "multiSelect", "switch", "checkbox", "stepper", "slider", "sliderField", "advanced", "textField", "calendar"] },
   { title: "메뉴·검색", keys: ["menu", "search"] },
-  { title: "오버레이·피드백", keys: ["tooltip", "dialog", "toast", "progress", "notice"] },
-  { title: "표시", keys: ["stat", "keyValue", "kbd", "keyHints", "keyStrokes", "well", "icon"] },
+  { title: "오버레이·피드백", keys: ["tooltip", "dialog", "toast", "progress", "spinner", "notice"] },
+  { title: "표시", keys: ["stat", "keyValue", "kbd", "keyHints", "keyStrokes", "well", "badge", "icon"] },
 ];
 
 export const COMPONENTS = {
@@ -480,6 +498,101 @@ export const COMPONENTS = {
     showcase: <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 32px)", gap: 8, placeItems: "center", color: "var(--fg)" }}>{ICON_NAMES.map((name) => <Icon key={name} name={name} size={20} />)}</div>,
     code: () => `<svg class="sd-icon" viewBox="0 0 24 24" aria-hidden="true">\n  <path d="M7 10l5 5 5-5" />\n</svg>`,
     examples: [],
+  },
+
+  // ════════ 후보: 새로 제안한 것. 두 제품에는 아직 없지만 다음 프로젝트에서 필요해질 것으로 본 컴포넌트 ════════
+  spinner: {
+    title: "Spinner",
+    react: "Spinner, Button",
+    candidate: { from: PROPOSED, decide: ["두 제품에는 기다리는 표시가 Progress(첫 로딩의 1px 선)뿐입니다. 저장·전송처럼 버튼을 누른 뒤 기다리는 경우를 다루는 것이 없어 넣었습니다.", "Button 에 loading 을 더했습니다. 기존 Button 의 동작은 그대로이고, .is-loading 일 때만 글자 자리에 스피너가 보입니다.", "움직임 줄이기 설정에서는 돌지 않고 멈춘 고리로 보입니다. 그때 '…' 같은 글자로 바꿀지 정합니다."] },
+    desc: "얼마나 걸릴지 모르는 기다림을 알립니다. 버튼 안에서는 폭을 바꾸지 않고 글자 자리에 들어갑니다.",
+    api: [
+      [".sd-spinner", "16px 고리. 색은 글자색을 따릅니다"],
+      [".is-l", "24px"],
+      [".sd-btn.is-loading", "일하는 중인 버튼. 글자를 숨기고 안의 .sd-spinner 를 가운데에 둡니다. disabled 를 함께 주어 누를 수 없게 하되 흐리게 하지 않습니다"],
+    ],
+    controls: [pick("in", ["button", "alone"]), pick("variant", ["primary", "secondary", "ghost"], "primary"), pick("tone", ["neutral", "danger"]), bool("loading", true), text("label", "Save")],
+    render: (p) => (p.in === "alone" ? <span style={{ color: "var(--fg)" }}><Spinner size="l" /></span> : <Button variant={p.variant} tone={p.tone} loading={p.loading}>{p.label}</Button>),
+    code: (p) => (p.in === "alone" ? `<span class="sd-spinner is-l" role="status" aria-label="불러오는 중"></span>` : `<button class="${cls("sd-btn", p.variant !== "secondary" && "is-" + p.variant, p.tone === "danger" && "is-danger", p.loading && "is-loading")}"${p.loading ? ' disabled aria-busy="true"' : ""}>\n  ${p.label}${p.loading ? '\n  <span class="sd-spinner" aria-hidden="true"></span>' : ""}\n</button>`),
+    examples: [
+      ["누르면 잠깐 일하는 버튼 — 눌러 보세요", <><LoadingButtonDemo /><LoadingButtonDemo variant="secondary">Send</LoadingButtonDemo></>],
+      ["버튼 종류마다 — 스피너가 글자색을 따릅니다", <><Button variant="primary" loading>Save</Button><Button loading>Save</Button><Button variant="primary" tone="danger" loading>Delete</Button></>],
+      ["혼자 쓸 때", <span style={{ display: "inline-flex", alignItems: "center", gap: 12, color: "var(--fg-dim)" }}><Spinner /><Spinner size="l" /></span>],
+    ],
+  },
+  tabs: {
+    title: "Tabs",
+    react: "Tabs",
+    candidate: { from: PROPOSED, decide: ["Segmented 는 값을 고르는 것이고 Tabs 는 화면의 보기를 바꾸는 것입니다. 둘을 나눠 둘지, Segmented 하나로 갈지 정합니다.", "이 카탈로그의 '개요 · 속성' 탭이 같은 모양(c-tabs)을 따로 갖고 있습니다. 합치면 카탈로그가 이것을 쓰도록 바꿉니다.", "'평평하게, 테두리선을 쓰지 않는다'는 후보 규칙과 아래 선이 어긋납니다."] },
+    desc: "한 화면 안에서 보기를 바꿉니다. 고른 탭 아래에 선이 생깁니다.",
+    api: [
+      [".sd-tabs", "묶음. 아래에 1px 선"],
+      ["button.is-on", "고른 탭. 아래 2px 선과 진한 글자"],
+      ["button:disabled", "고를 수 없는 탭"],
+    ],
+    controls: [pick("count", ["2", "3", "5"], "3"), bool("disabled")],
+    render: (p) => <div style={{ width: 320 }}><TabsDemo key={JSON.stringify(p)} options={["Overview", "Props", "Usage", "Tokens", "History"].slice(0, Number(p.count)).map((label, i, all) => ({ value: label, label, disabled: p.disabled && i === all.length - 1 }))} /></div>,
+    code: () => `<div class="sd-tabs" role="tablist">\n  <button class="is-on" role="tab" aria-selected="true">Overview</button>\n  <button role="tab" aria-selected="false">Props</button>\n</div>`,
+    examples: [["두 개", <div style={{ width: 220 }}><TabsDemo options={[{ value: "a", label: "개요" }, { value: "b", label: "속성" }]} /></div>]],
+  },
+  textField: {
+    title: "TextField",
+    react: "TextField",
+    candidate: { from: PROPOSED, decide: ["두 제품에서 글을 입력하는 곳은 ccw 의 Search 와 blockgame 의 숫자 입력뿐이라, 일반 입력란이 시스템에 없습니다. 폼이 있는 프로젝트라면 가장 먼저 필요해집니다.", "이 카탈로그의 속성 탭 입력란(c-input)이 같은 모양을 따로 갖고 있습니다. 합치면 카탈로그가 이것을 쓰도록 바꿉니다.", "바탕은 --fill 입니다. Select 의 --surface 와 달라서, 둘이 나란히 놓일 때 어느 쪽으로 맞출지 정합니다."] },
+    desc: "한 줄 또는 여러 줄의 글을 입력합니다. 이름표, 도움말, 오류 문구를 함께 둘 수 있습니다.",
+    api: [
+      [".sd-input", "입력란. 높이 36px, 옅은 바탕"],
+      [".sd-input.is-area", "여러 줄(textarea)"],
+      [".sd-field", "이름표·입력란·도움말을 묶는 틀"],
+      [".sd-field__label · __hint", "위의 이름표 · 아래의 도움말"],
+      [".sd-field.is-invalid", "오류. 입력란에 빨간 선, 도움말이 빨갛게"],
+      [":disabled", "흐리게, 입력할 수 없음"],
+    ],
+    controls: [bool("label", true), pick("state", ["default", "hint", "error"]), bool("area"), bool("disabled"), text("placeholder", "name@example.com")],
+    render: (p) => <TextFieldDemo key={JSON.stringify(p)} label={p.label ? "Email" : undefined} hint={p.state === "hint" ? "로그인에 쓰는 주소입니다" : undefined} error={p.state === "error" ? "주소 형식이 맞지 않습니다" : undefined} area={p.area} disabled={p.disabled} placeholder={p.placeholder} aria-label="Email" />,
+    code: (p) => `<div class="${cls("sd-field", p.state === "error" && "is-invalid")}">${p.label ? '\n  <label class="sd-field__label" for="email">Email</label>' : ""}\n  <${p.area ? "textarea" : "input"} id="email" class="${cls("sd-input", p.area && "is-area")}" placeholder="${p.placeholder}"${p.disabled ? " disabled" : ""}${p.area ? "></textarea>" : " />"}${p.state === "hint" ? '\n  <span class="sd-field__hint">로그인에 쓰는 주소입니다</span>' : p.state === "error" ? '\n  <span class="sd-field__hint">주소 형식이 맞지 않습니다</span>' : ""}\n</div>`,
+    examples: [
+      ["오류", <TextFieldDemo label="Email" initial="name@" error="주소 형식이 맞지 않습니다" />],
+      ["여러 줄", <TextFieldDemo label="Memo" area placeholder="남길 말을 적어 주세요" />],
+      ["이름표 없이", <TextFieldDemo placeholder="Map name" aria-label="Map name" />],
+    ],
+  },
+  calendar: {
+    title: "Calendar",
+    react: "Calendar",
+    candidate: { from: PROPOSED, decide: ["두 제품에는 날짜를 고르는 곳이 없습니다. 일정·기록을 다루는 프로젝트를 위해 미리 넣었습니다.", "하루만 고릅니다. 기간 고르기와, 입력란에 붙는 DatePicker 는 넣지 않았습니다. 필요해지면 이 위에 얹습니다.", "달 이름과 요일은 브라우저의 Intl 로 씁니다(locale). 한 주의 시작은 weekStart 로 바꿉니다."] },
+    desc: "한 달을 보여 주고 하루를 고릅니다. 오늘은 옅은 고리로, 고른 날은 채워서 표시합니다.",
+    api: [
+      [".sd-cal", "달력 한 장. 날 한 칸이 36px"],
+      [".sd-cal__head · __title · __nav", "달 이름과 이전·다음 달 버튼"],
+      [".sd-cal__dow", "요일 이름"],
+      [".sd-cal__day", "날. .is-on 고른 날, .is-today 오늘, .is-out 다른 달의 날, :disabled 고를 수 없는 날"],
+    ],
+    controls: [pick("weekStart", ["0", "1"]), pick("locale", ["ko", "en"]), bool("limit")],
+    render: (p) => <CalendarDemo key={JSON.stringify(p)} weekStart={Number(p.weekStart)} locale={p.locale} min={p.limit ? "2026-12-05" : undefined} max={p.limit ? "2026-12-24" : undefined} />,
+    code: () => `<div class="sd-cal" role="group" aria-label="2026년 12월">\n  <div class="sd-cal__head">\n    <span class="sd-cal__title">2026년 12월</span>\n    <div class="sd-cal__nav">\n      <button class="sd-iconbtn is-prev" aria-label="이전 달">…</button>\n      <button class="sd-iconbtn is-next" aria-label="다음 달">…</button>\n    </div>\n  </div>\n  <div class="sd-cal__grid">\n    <span class="sd-cal__dow">일</span> …\n    <button class="sd-cal__day is-out">29</button> …\n    <button class="sd-cal__day is-today is-on" aria-pressed="true">9</button> …\n  </div>\n</div>`,
+    examples: [["고를 수 있는 범위를 정했을 때 — 월요일 시작", <CalendarDemo weekStart={1} min="2026-12-05" max="2026-12-24" initial="2026-12-12" />]],
+  },
+  badge: {
+    title: "Badge",
+    react: "Badge",
+    candidate: { from: PROPOSED, decide: ["blockgame 의 메뉴 줄 꼬리표(.tag)와 이 카탈로그의 '후보' 딱지(c-badge)가 같은 역할입니다. 합치면 둘을 이것으로 바꿉니다.", "노랑·초록은 글자색으로 쓰지 않고 앞의 점으로만 알립니다. 밝은 테마에서 글자가 읽히지 않기 때문입니다(Notice 와 같은 문제).", "Chip 과 닮았지만 누를 수 없는 표시입니다."] },
+    desc: "상태나 종류를 알리는 작은 이름표. 누를 수 없습니다.",
+    api: [
+      [".sd-badge", "기본. 높이 20px, 옅은 바탕"],
+      [".is-solid", "글자색으로 채움"],
+      [".is-danger", "빨간 바탕과 글자"],
+      [".is-ok · .is-warn", "앞의 점만 초록 · 노랑"],
+      [".sd-badge__dot", "앞에 붙는 점"],
+    ],
+    controls: [pick("tone", ["neutral", "danger", "ok", "warn"]), bool("solid"), bool("dot"), text("label", "Beta")],
+    render: (p) => <Badge tone={p.tone} solid={p.solid} dot={p.dot}>{p.label}</Badge>,
+    code: (p) => `<span class="${cls("sd-badge", p.solid && "is-solid", p.tone !== "neutral" && "is-" + p.tone)}">${p.dot || p.tone === "ok" || p.tone === "warn" ? '<i class="sd-badge__dot"></i>' : ""}${p.label}</span>`,
+    examples: [
+      ["상태", <><Badge tone="ok">Online</Badge><Badge tone="warn">Syncing</Badge><Badge tone="danger">Failed</Badge></>],
+      ["제목 옆에", <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: "var(--text-4)", color: "var(--fg)" }}>Battle<Badge>Soon</Badge></span>],
+      ["개수", <><Badge solid>3</Badge><Badge>12</Badge></>],
+    ],
   },
 
   // ════════ 후보: umjo-ui 에서 옮겨 온 것. candidate 에 합칠지 정할 때 볼 점을 적습니다 ════════
