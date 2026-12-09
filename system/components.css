@@ -279,6 +279,66 @@
 .sd-notice { display: inline-flex; align-items: center; gap: var(--sp-8); font-size: var(--text-3); line-height: var(--leading-body); color: var(--warn); }
 .sd-notice.is-danger { color: var(--danger); }
 
+/* ════════ 후보: 새로 제안한 것 ════════
+   두 제품에는 아직 없지만 다음 프로젝트에서 바로 필요해질 것으로 보고 넣은 것. 카탈로그에 "후보" 딱지가 붙는다.
+   합치기로 하면 위로 옮기고, 빼기로 하면 react.jsx·catalog 의 같은 이름과 함께 지운다. */
+
+/* @component spinner */
+.sd-spinner { display: inline-block; flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 1.7px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: sd-spin 0.7s linear infinite; }
+.sd-spinner.is-l { width: 24px; height: 24px; }
+@keyframes sd-spin { to { transform: rotate(360deg); } }
+/* 일하는 중인 버튼: 폭은 그대로 두고 글자 자리에 스피너. 스피너는 버튼의 글자색을 따른다 */
+.sd-btn.is-loading { position: relative; -webkit-text-fill-color: transparent; pointer-events: none; }
+.sd-btn.is-loading > .sd-icon { visibility: hidden; }
+.sd-btn.is-loading > .sd-spinner { position: absolute; inset: 0; margin: auto; }
+
+/* @component tabs */
+.sd-tabs { display: flex; gap: var(--sp-4); border-bottom: 1px solid var(--line); }
+.sd-tabs > button { height: var(--h-l); margin-bottom: -1px; padding: 0 var(--sp-8); border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--fg-dim); font-size: var(--text-3); line-height: var(--leading-flat); white-space: nowrap; cursor: pointer; transition: color var(--dur-1) var(--ease-out), border-color var(--dur-2) var(--ease-out); }
+.sd-tabs > button:hover:not(:disabled) { color: var(--fg); }
+.sd-tabs > button.is-on { border-color: var(--fg); color: var(--fg); font-weight: var(--weight-medium); }
+.sd-tabs > button:disabled { color: var(--fg-muted); cursor: default; }
+.sd-tabs > button:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+
+/* @component textField */
+.sd-field { display: flex; flex-direction: column; gap: var(--sp-6); width: 100%; text-align: left; }
+.sd-field__label { font-size: var(--text-2); line-height: var(--leading-body); color: var(--fg-dim); }
+.sd-input { width: 100%; height: var(--h-m); font-family: inherit; padding: 0 var(--sp-12); border: 0; border-radius: var(--r-m); outline: none; background: var(--fill); color: var(--fg); font-size: var(--text-3); line-height: var(--leading-flat); transition: background var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
+.sd-input::placeholder { color: var(--fg-faint); }
+.sd-input:hover:not(:disabled) { background: var(--hover-layer); }
+.sd-input:focus-visible { box-shadow: inset 0 0 0 1px var(--fg-dim); }
+.sd-input:disabled { opacity: 0.4; cursor: default; }
+.sd-input.is-area { height: auto; min-height: 88px; padding: var(--sp-8) var(--sp-12); line-height: var(--leading-body); resize: vertical; }
+.sd-field__hint { font-size: var(--text-1); line-height: var(--leading-body); color: var(--fg-faint); }
+.sd-field.is-invalid .sd-input { box-shadow: inset 0 0 0 1px var(--danger); }
+.sd-field.is-invalid .sd-field__hint { color: var(--danger); }
+
+/* @component calendar */
+.sd-cal { display: inline-flex; flex-direction: column; gap: var(--sp-8); padding: var(--sp-12); border-radius: var(--r-l); background: var(--surface); }
+.sd-cal__head { display: flex; align-items: center; justify-content: space-between; padding-left: var(--sp-8); }
+.sd-cal__title { font-size: var(--text-4); line-height: var(--leading-tight); font-weight: var(--weight-medium); color: var(--fg); font-variant-numeric: tabular-nums; }
+.sd-cal__nav { display: flex; gap: var(--sp-2); }
+.sd-cal__nav .is-prev .sd-icon { transform: rotate(90deg); }
+.sd-cal__nav .is-next .sd-icon { transform: rotate(-90deg); }
+.sd-cal__grid { display: grid; grid-template-columns: repeat(7, var(--h-m)); }
+.sd-cal__dow { display: grid; place-items: center; height: var(--h-xs); font-size: var(--text-1); line-height: var(--leading-flat); color: var(--fg-faint); }
+.sd-cal__day { display: grid; place-items: center; width: var(--h-m); height: var(--h-m); padding: 0; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--fg); font-size: var(--text-3); line-height: var(--leading-flat); font-variant-numeric: tabular-nums; cursor: pointer; transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+.sd-cal__day:hover:not(:disabled):not(.is-on) { background: var(--hover-layer); }
+.sd-cal__day.is-out { color: var(--fg-muted); }
+.sd-cal__day.is-today { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sd-cal__day.is-on { background: var(--fg); color: var(--on-fg); }
+.sd-cal__day:disabled { color: var(--fg-muted); cursor: default; }
+.sd-cal__day:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+
+/* @component badge */
+.sd-badge { display: inline-flex; align-items: center; gap: var(--sp-6); height: 20px; padding: 0 var(--sp-8); border-radius: var(--r-pill); background: var(--fill); color: var(--fg-dim); font-size: var(--text-1); line-height: var(--leading-flat); font-weight: var(--weight-medium); white-space: nowrap; vertical-align: middle; }
+.sd-badge.is-solid { background: var(--fg); color: var(--on-fg); }
+.sd-badge.is-danger { background: var(--danger-fill); color: var(--danger); }
+/* 상태는 글자색이 아니라 앞의 점으로 알린다(노랑·초록 글자는 밝은 테마에서 읽기 어렵다) */
+.sd-badge__dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.sd-badge.is-ok .sd-badge__dot { background: var(--ok); }
+.sd-badge.is-warn .sd-badge__dot { background: var(--warn); }
+
 @media (prefers-reduced-motion: reduce) {
   .sd-root *, .sd-root *::before, .sd-root *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; }
 }

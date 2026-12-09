@@ -1809,6 +1809,97 @@
      }
     }
    }
+  },
+  "spinner": {
+   "tokens": {},
+   "origins": {}
+  },
+  "tabs": {
+   "tokens": {
+    "sp-4": 1,
+    "line": 1,
+    "h-l": 1,
+    "sp-8": 1,
+    "fg-dim": 1,
+    "text-3": 1,
+    "leading-flat": 1,
+    "dur-1": 1,
+    "ease-out": 2,
+    "dur-2": 1,
+    "fg": 4,
+    "weight-medium": 1,
+    "fg-muted": 1
+   },
+   "origins": {}
+  },
+  "textField": {
+   "tokens": {
+    "sp-6": 1,
+    "text-2": 1,
+    "leading-body": 3,
+    "fg-dim": 2,
+    "h-m": 1,
+    "sp-12": 2,
+    "r-m": 1,
+    "fill": 1,
+    "fg": 1,
+    "text-3": 1,
+    "leading-flat": 1,
+    "dur-2": 2,
+    "ease-out": 2,
+    "fg-faint": 2,
+    "hover-layer": 1,
+    "sp-8": 1,
+    "text-1": 1,
+    "danger": 2
+   },
+   "origins": {}
+  },
+  "calendar": {
+   "tokens": {
+    "sp-8": 2,
+    "sp-12": 1,
+    "r-l": 1,
+    "surface": 1,
+    "text-4": 1,
+    "leading-tight": 1,
+    "weight-medium": 1,
+    "fg": 4,
+    "sp-2": 1,
+    "h-m": 3,
+    "h-xs": 1,
+    "text-1": 1,
+    "leading-flat": 2,
+    "fg-faint": 1,
+    "r-pill": 1,
+    "text-3": 1,
+    "dur-1": 2,
+    "ease-out": 2,
+    "hover-layer": 1,
+    "fg-muted": 2,
+    "line-strong": 1,
+    "on-fg": 1
+   },
+   "origins": {}
+  },
+  "badge": {
+   "tokens": {
+    "sp-6": 1,
+    "sp-8": 1,
+    "r-pill": 1,
+    "fill": 1,
+    "fg-dim": 1,
+    "text-1": 1,
+    "leading-flat": 1,
+    "weight-medium": 1,
+    "fg": 1,
+    "on-fg": 1,
+    "danger-fill": 1,
+    "danger": 1,
+    "ok": 1,
+    "warn": 1
+   },
+   "origins": {}
   }
  }
 }

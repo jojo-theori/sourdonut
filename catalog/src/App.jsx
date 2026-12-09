@@ -253,8 +253,8 @@ const Toc = ({ items }) => (
   </nav>
 );
 
-// 후보 딱지: umjo-ui 에서 옮겨 와 시스템에 합칠지 정하기 전인 컴포넌트
-const Badge = () => <span className="c-badge" title="umjo-ui 에서 옮겨 온 후보. 합칠지 정하기 전입니다">후보</span>;
+// 후보 딱지: 시스템에 합칠지 정하기 전인 컴포넌트(umjo-ui 에서 옮겨 온 것, 새로 제안한 것)
+const Badge = () => <span className="c-badge" title="후보. 시스템에 합칠지 정하기 전입니다">후보</span>;
 const CANDIDATES = Object.keys(COMPONENTS).filter((key) => COMPONENTS[key].candidate);
 
 const Crumbs = ({ items }) => <span className="c-crumbs">{items.join(" / ")}</span>;
@@ -423,7 +423,7 @@ function ComponentPage({ id }) {
           <>
             <div className="c-stage">{spec.showcase ?? spec.render(defaults)}</div>
             {spec.candidate && (
-              <Section id="candidate" title="합칠지 정할 점" note={`${spec.candidate.from} 에서 옮겨 온 후보입니다. 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
+              <Section id="candidate" title="합칠지 정할 점" note={`${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
                 <ul className="c-decide">
                   {spec.candidate.decide.map((line) => <li key={line}>{line}</li>)}
                 </ul>
@@ -511,7 +511,7 @@ function OverviewPage() {
     <article className="c-page is-wide">
       <header className="c-head">
         <h1>개요</h1>
-        {CANDIDATES.length > 0 && <p>후보 딱지가 붙은 {CANDIDATES.length}개는 umjo-ui 에서 옮겨 와 시스템에 합칠지 정하기 전입니다.</p>}
+        {CANDIDATES.length > 0 && <p>후보 딱지가 붙은 {CANDIDATES.length}개는 시스템에 합칠지 정하기 전입니다. umjo-ui 에서 옮겨 온 것이 {CANDIDATES.filter((key) => COMPONENTS[key].candidate.from !== "제안").length}개, 새로 제안한 것이 {CANDIDATES.filter((key) => COMPONENTS[key].candidate.from === "제안").length}개입니다.</p>}
       </header>
       <div className="c-gallery">
         {GROUPS.flatMap((group) => group.keys).map((key) => {

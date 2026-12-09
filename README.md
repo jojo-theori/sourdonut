@@ -52,6 +52,19 @@ umjo-ui 는 sourdonut 보다 먼저 같은 두 제품(blockgame = `26-1/tetris-s
 | `.card` | `Well` | umjo-ui 는 안쪽 여백 20px, 모서리 18px |
 | `onFeedback` | 없음 | umjo-ui 는 모든 컴포넌트가 사용자가 바꿀 때 부르는 콜백을 받아, 제품이 클릭 소리나 진동을 붙일 수 있었습니다 |
 
+## 후보: 새로 제안한 것
+
+두 제품에는 아직 없지만 다음 프로젝트에서 바로 필요해질 것으로 보고 넣은 컴포넌트입니다(2026-12-09). umjo-ui 후보와 같은 방식으로 카탈로그에 "후보" 딱지가 붙고, 각 페이지의 "합칠지 정할 점"에 판단할 거리를 적었습니다. ROADMAP 의 "제품에서 두 번 나온 것만 넣는다"에는 맞지 않으므로, 실제로 쓰게 될 때 합치고 그렇지 않으면 뺍니다.
+
+- 코드 위치: `system/components.css` 와 `system/react.jsx` 의 "후보: 새로 제안한 것" 구역, `catalog/src/components.jsx` 의 `candidate.from` 이 "제안"인 항목
+- Spinner 와 `Button` 의 `loading`: 버튼을 누른 뒤의 기다림. 폭을 바꾸지 않고 글자 자리에 스피너
+- Tabs: 한 화면 안에서 보기를 바꾸는 밑줄 탭
+- TextField: 이름표·도움말·오류 문구가 붙는 한 줄 또는 여러 줄 입력
+- Calendar: 한 달을 보여 주고 하루를 고름. 기간 고르기와 DatePicker 는 넣지 않음
+- Badge: 상태나 종류를 알리는 작은 이름표
+
+기존 컴포넌트 가운데 바뀐 것은 `Button` 하나이고, `loading` 을 주지 않으면 전과 같습니다.
+
 ### 디자인 규칙 (후보)
 
 umjo-ui README 에 있던 규칙입니다. sourdonut 의 규칙으로 삼을지 정하기 전입니다.
