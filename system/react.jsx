@@ -36,10 +36,10 @@ export function Icon({ name, size }) {
   );
 }
 
-// loading(후보): 일하는 중. 폭은 그대로 두고 글자 자리에 스피너를 보이며 누를 수 없습니다
-export function Button({ variant = "secondary", tone = "neutral", size = "m", block = false, loading = false, icon, className, children, ...rest }) {
+// loading(후보): 일하는 중. 폭은 그대로 두고 글자 자리에 스피너를 보이며, disabled 가 되어 마우스로도 키보드로도 누를 수 없습니다
+export function Button({ variant = "secondary", tone = "neutral", size = "m", block = false, loading = false, disabled, icon, className, children, ...rest }) {
   return (
-    <button type="button" className={cx("sd-btn", variant !== "secondary" && "is-" + variant, tone !== "neutral" && "is-" + tone, size !== "m" && "is-" + size, block && "is-block", loading && "is-loading", className)} aria-busy={loading || undefined} {...rest}>
+    <button type="button" className={cx("sd-btn", variant !== "secondary" && "is-" + variant, tone !== "neutral" && "is-" + tone, size !== "m" && "is-" + size, block && "is-block", loading && "is-loading", className)} disabled={loading || disabled} aria-busy={loading || undefined} {...rest}>
       {icon && <Icon name={icon} />}
       {children}
       {loading && <span className="sd-spinner" aria-hidden="true" />}

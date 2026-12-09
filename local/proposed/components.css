@@ -9,6 +9,8 @@
 /* 일하는 중인 버튼: 폭은 그대로 두고 글자 자리에 스피너. 스피너는 버튼의 글자색을 따른다 */
 .sd-btn.is-loading { position: relative; -webkit-text-fill-color: transparent; pointer-events: none; }
 .sd-btn.is-loading > .sd-icon { visibility: hidden; }
+/* 일하는 중에는 disabled 지만 흐리게 하지 않는다 */
+.sd-btn.is-loading:disabled { opacity: 1; }
 .sd-btn.is-loading > .sd-spinner { position: absolute; inset: 0; margin: auto; }
 
 /* @component tabs */

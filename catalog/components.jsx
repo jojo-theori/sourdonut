@@ -509,11 +509,11 @@ export const COMPONENTS = {
     api: [
       [".sd-spinner", "16px 고리. 색은 글자색을 따릅니다"],
       [".is-l", "24px"],
-      [".sd-btn.is-loading", "일하는 중인 버튼. 글자를 숨기고 안의 .sd-spinner 를 가운데에 둡니다. 누를 수 없습니다"],
+      [".sd-btn.is-loading", "일하는 중인 버튼. 글자를 숨기고 안의 .sd-spinner 를 가운데에 둡니다. disabled 를 함께 주어 누를 수 없게 하되 흐리게 하지 않습니다"],
     ],
     controls: [pick("in", ["button", "alone"]), pick("variant", ["primary", "secondary", "ghost"], "primary"), pick("tone", ["neutral", "danger"]), bool("loading", true), text("label", "Save")],
     render: (p) => (p.in === "alone" ? <span style={{ color: "var(--fg)" }}><Spinner size="l" /></span> : <Button variant={p.variant} tone={p.tone} loading={p.loading}>{p.label}</Button>),
-    code: (p) => (p.in === "alone" ? `<span class="sd-spinner is-l" role="status" aria-label="불러오는 중"></span>` : `<button class="${cls("sd-btn", p.variant !== "secondary" && "is-" + p.variant, p.tone === "danger" && "is-danger", p.loading && "is-loading")}"${p.loading ? ' aria-busy="true"' : ""}>\n  ${p.label}${p.loading ? '\n  <span class="sd-spinner" aria-hidden="true"></span>' : ""}\n</button>`),
+    code: (p) => (p.in === "alone" ? `<span class="sd-spinner is-l" role="status" aria-label="불러오는 중"></span>` : `<button class="${cls("sd-btn", p.variant !== "secondary" && "is-" + p.variant, p.tone === "danger" && "is-danger", p.loading && "is-loading")}"${p.loading ? ' disabled aria-busy="true"' : ""}>\n  ${p.label}${p.loading ? '\n  <span class="sd-spinner" aria-hidden="true"></span>' : ""}\n</button>`),
     examples: [
       ["누르면 잠깐 일하는 버튼 — 눌러 보세요", <><LoadingButtonDemo /><LoadingButtonDemo variant="secondary">Send</LoadingButtonDemo></>],
       ["버튼 종류마다 — 스피너가 글자색을 따릅니다", <><Button variant="primary" loading>Save</Button><Button loading>Save</Button><Button variant="primary" tone="danger" loading>Delete</Button></>],

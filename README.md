@@ -45,6 +45,7 @@ zsh build/build.sh
 - **올리기**: 로컬 컴포넌트가 두 번째 제품에서 쓰이게 되면 그 블록을 `system/` 로 옮깁니다. 클래스 이름이 같아서 제품 쪽 코드는 바뀌지 않습니다. **내리기**: 공통인데 한 제품에만 남으면 그 제품의 로컬로 내립니다.
 - 층은 파일 위치로만 정해집니다. Sourdough 스캐너가 `sourdough.config.json` 의 층 목록대로 위치를 읽어 카탈로그의 사이드바·개요·경로를 층별로 나눕니다.
 - 제품은 공통 CSS 다음에 자기 로컬 CSS 를 읽습니다. React 래퍼도 `sourdonut/local/<이름>/react.jsx` 에서 가져옵니다.
+- **호환**: 패키지 이름 경로 `sourdonut/components.css` 와 `sourdonut/react` 는 나누기 전처럼 공통과 로컬을 모두 담습니다(`all.css`, `all.jsx`). 0.1.0 에서 이 두 경로를 쓰던 제품은 고치지 않아도 됩니다.
 
 카탈로그에서 노란 점이 붙은 컴포넌트는 후보입니다. 아래 두 절의 컴포넌트가 해당하고, 각 페이지의 "합칠지 정할 점"에 판단할 거리가 있습니다.
 
@@ -97,21 +98,28 @@ umjo-ui README 에 있던 규칙입니다. sourdonut 의 규칙으로 삼을지 
 
 저장소: https://github.com/thumbjiho/sourdonut (공개). 제품은 태그로 버전을 고정해서 씁니다.
 
-- 빌드가 있는 프로젝트(React + Vite): `npm i github:thumbjiho/sourdonut#v0.1.0` 다음에
+- 빌드가 있는 프로젝트(React + Vite): `npm i github:thumbjiho/sourdonut#<태그>` 다음에
   ```js
   import "sourdonut/tokens.css";
-  import "sourdonut/components.css";
-  import "sourdonut/local/blockgame/components.css"; // 그 제품의 로컬
-  import { Button, Segmented } from "sourdonut/react";
+  import "sourdonut/components.css"; // 공통과 로컬 모두
+  import { Button, Dialog, Segmented } from "sourdonut/react"; // 공통과 로컬 모두
+  ```
+  필요한 층만 읽으려면 공통 다음에 그 제품의 로컬을 읽습니다.
+  ```js
+  import "sourdonut/system/components.css";
+  import "sourdonut/local/blockgame/components.css";
+  import { Button } from "sourdonut/system/react.jsx";
   import { Dialog } from "sourdonut/local/blockgame/react.jsx";
   ```
-- 빌드가 없는 한 파일 페이지: jsDelivr 로 같은 태그의 CSS 를 읽습니다.
+- 빌드가 없는 한 파일 페이지: jsDelivr 로 같은 태그의 CSS 를 읽습니다. `all.css` 는 공통과 로컬을 모두 읽습니다.
   ```html
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thumbjiho/sourdonut@v0.1.0/system/tokens.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thumbjiho/sourdonut@v0.1.0/system/components.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thumbjiho/sourdonut@v0.1.0/local/ccw/components.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thumbjiho/sourdonut@<태그>/system/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thumbjiho/sourdonut@<태그>/all.css">
+  <!-- 또는 공통과 그 제품의 로컬만 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thumbjiho/sourdonut@<태그>/system/components.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thumbjiho/sourdonut@<태그>/local/ccw/components.css">
   ```
-- 공통과 로컬로 나눈 것은 0.1.0 다음의 변경입니다. 0.1.0 은 `system/components.css` 한 파일에 모두 들어 있으므로, 새 버전으로 올릴 때 로컬 CSS 를 함께 읽도록 바꿔야 합니다.
+- 공통과 로컬로 나눈 것은 0.1.0 다음의 변경입니다. 0.1.0 에는 `local/` 과 `all.css` 가 없고 `system/components.css` 한 파일에 모두 들어 있습니다. 패키지 이름 경로(`sourdonut/components.css`, `sourdonut/react`)는 그대로 모두를 가리키므로 바꿀 것이 없습니다. jsDelivr 로 `system/components.css` 를 읽던 페이지는 새 버전으로 올릴 때 `all.css` 로 바꾸거나 로컬 CSS 를 더합니다.
 
 ## 버전
 

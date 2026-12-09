@@ -1,0 +1,6 @@
+/* 공통과 로컬을 한 번에 읽는다. 나누기 전의 system/components.css 와 같은 범위다.
+   package.json 의 "sourdonut/components.css" 가 이 파일을 가리킨다. 나눠 읽으려면 system/components.css 와 local/<이름>/components.css */
+@import "./system/components.css";
+@import "./local/blockgame/components.css";
+@import "./local/ccw/components.css";
+@import "./local/proposed/components.css";
