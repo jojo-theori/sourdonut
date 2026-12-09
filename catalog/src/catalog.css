@@ -99,7 +99,7 @@ html { scroll-padding-top: 80px; scrollbar-gutter: stable; }
 .c-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--sp-12); }
 .c-gallery__card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line-faint); border-radius: var(--r-l); background: var(--fill-faint); transition: border-color var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out); }
 .c-gallery__card:hover { border-color: var(--line); background: var(--fill); }
-.c-gallery__stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-12); height: 220px; padding: var(--sp-16); overflow: hidden; }
+.c-gallery__stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-12); flex: 1; min-height: 220px; padding: var(--sp-24) var(--sp-16); overflow: hidden; }
 .c-gallery__name { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-12) var(--sp-16) var(--sp-16); font-size: var(--text-4); line-height: var(--leading-tight); font-weight: var(--weight-medium); color: var(--fg); text-decoration: none; }
 .c-gallery__name .sd-icon { color: var(--fg-faint); transform: rotate(-90deg); transition: color var(--dur-1) var(--ease-out), transform var(--dur-2) var(--ease-out); }
 .c-gallery__name:hover .sd-icon { color: var(--fg); transform: rotate(-90deg) translateY(2px); }

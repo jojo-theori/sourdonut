@@ -4,7 +4,7 @@
 
 ## 지금 상태
 
-- 토큰 113개(`system/tokens.css`), 컴포넌트 18개(`system/components.css`), React 래퍼(`system/react.jsx`), 카탈로그(`index.html`)가 있습니다.
+- 토큰 114개(`system/tokens.css`), 컴포넌트 18개(`system/components.css`), React 래퍼(`system/react.jsx`), 카탈로그(`index.html`)가 있습니다.
 - 두 제품에는 적용하지 않았습니다. 컴포넌트는 카탈로그 안에서만 그려 봤습니다.
 - 언어는 JavaScript, 스타일은 일반 CSS입니다. 버전 관리(git)와 패키지 구성이 없습니다.
 

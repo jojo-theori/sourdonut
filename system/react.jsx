@@ -251,14 +251,18 @@ export function Toast({ icon = "check", children }) {
   );
 }
 
-export function Dialog({ title, body, confirmLabel = "확인", cancelLabel = "취소", danger = false, onConfirm, onCancel, inline = false }) {
+// align: "start"(기본, 버튼은 오른쪽에 모음) | "center"(가운데 정렬, 버튼은 같은 폭으로 나란히)
+// confirm: 확인 버튼의 세기. "text"(글자만) | "tonal"(옅은 바탕, 기본) | "primary"(채움)
+const CONFIRM_VARIANT = { text: "ghost", tonal: "secondary", primary: "primary" };
+export function Dialog({ title, body, icon, align = "start", confirm = "tonal", confirmLabel = "확인", cancelLabel = "취소", danger = false, onConfirm, onCancel, inline = false }) {
   const card = (
-    <div className="sd-dialog" role="alertdialog" aria-modal={!inline} aria-label={title}>
+    <div className={cx("sd-dialog", align === "center" && "is-center")} role="alertdialog" aria-modal={!inline} aria-label={title}>
+      {icon && <div className="sd-dialog__icon"><Icon name={icon} /></div>}
       <p className="sd-dialog__title">{title}</p>
       {body && <p className="sd-dialog__body">{body}</p>}
       <div className="sd-dialog__actions">
-        <Button size="l" onClick={onCancel}>{cancelLabel}</Button>
-        <Button size="l" variant="primary" tone={danger ? "danger" : "neutral"} onClick={onConfirm}>{confirmLabel}</Button>
+        <Button size="l" variant="ghost" onClick={onCancel}>{cancelLabel}</Button>
+        <Button size="l" variant={CONFIRM_VARIANT[confirm]} tone={danger ? "danger" : "neutral"} onClick={onConfirm}>{confirmLabel}</Button>
       </div>
     </div>
   );

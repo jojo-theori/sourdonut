@@ -63,7 +63,7 @@ function DialogDemo() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>열기</Button>
-      {open && <Dialog title="이 맵을 지울까요?" body="지운 맵은 되돌릴 수 없습니다." confirmLabel="지우기" danger onConfirm={() => setOpen(false)} onCancel={() => setOpen(false)} />}
+      {open && <Dialog icon="trash" align="center" title="이 맵을 지울까요?" body="지운 맵은 되돌릴 수 없습니다." confirmLabel="지우기" danger onConfirm={() => setOpen(false)} onCancel={() => setOpen(false)} />}
     </>
   );
 }
@@ -142,6 +142,8 @@ export const CONTROL_DESC = {
   bare: "이름 줄 없이 손잡이만 그립니다.",
   open: "포커스가 없어도 펼쳐 둡니다.",
   note: "여러 줄 설명을 담는 넓은 툴팁.",
+  align: "start 는 왼쪽 정렬에 버튼을 오른쪽으로 모으고, center 는 가운데 정렬에 버튼을 같은 폭으로 나란히 둡니다.",
+  confirm: "확인 버튼의 세기. text 는 글자만, tonal 은 옅은 바탕, primary 는 채움.",
 };
 
 // 후보(spec.candidate)는 비교하기 쉽게 가까운 컴포넌트 바로 뒤에 둡니다
@@ -353,19 +355,27 @@ export const COMPONENTS = {
   dialog: {
     title: "Dialog",
     react: "Dialog",
-    desc: "되돌릴 수 없는 동작을 한 번 더 묻습니다. 버튼은 취소와 확인 둘.",
+    desc: "하던 일을 멈추고 결정을 묻습니다. 제목과 설명, 아래의 버튼 둘로 이루어집니다.",
     api: [
       [".sd-dialog-back", "화면을 덮는 막. --veil"],
-      [".sd-dialog", "가운데 카드. 폭 340px"],
-      [".sd-dialog__title · __body · __actions", "제목 · 설명 · 같은 폭의 버튼 둘"],
+      [".sd-dialog", "가운데 카드. 폭 320px, 모서리 28px"],
+      [".sd-dialog__icon", "제목 위의 아이콘. 40px 동그라미 안에 20px"],
+      [".sd-dialog__title · __body", "큰 제목과 설명"],
+      [".sd-dialog__actions", "버튼 둘. 기본은 오른쪽에 모읍니다. 취소는 글자만(.is-ghost), 확인은 세기에 따라 고릅니다"],
+      [".sd-dialog.is-center", "아이콘, 제목, 설명을 가운데로 두고 버튼은 같은 폭으로 나란히"],
     ],
-    controls: [text("title", "이 맵을 지울까요?"), bool("body", true), bool("danger", true), text("confirmLabel", "지우기")],
-    render: (p) => <Dialog inline title={p.title} body={p.body ? "지운 맵은 되돌릴 수 없습니다." : undefined} danger={p.danger} confirmLabel={p.confirmLabel} />,
-    showcase: <Dialog inline title="이 맵을 지울까요?" body="지운 맵은 되돌릴 수 없습니다." confirmLabel="지우기" danger />,
-    code: () => `<div class="sd-dialog-back">\n  <div class="sd-dialog" role="alertdialog" aria-modal="true">\n    <p class="sd-dialog__title">이 맵을 지울까요?</p>\n    <p class="sd-dialog__body">지운 맵은 되돌릴 수 없습니다.</p>\n    <div class="sd-dialog__actions">\n      <button class="sd-btn is-l">취소</button>\n      <button class="sd-btn is-primary is-danger is-l">지우기</button>\n    </div>\n  </div>\n</div>`,
+    controls: [pick("align", ["start", "center"]), bool("icon"), pick("confirm", ["text", "tonal", "primary"], "tonal"), bool("danger"), bool("body", true), text("title", "설정을 되돌릴까요?"), text("confirmLabel", "되돌리기")],
+    render: (p) => <Dialog inline title={p.title} body={p.body ? "바꾼 값이 모두 처음 상태로 돌아갑니다." : undefined} icon={p.icon ? (p.danger ? "trash" : "info") : undefined} align={p.align} confirm={p.confirm} danger={p.danger} confirmLabel={p.confirmLabel} />,
+    showcase: <Dialog inline icon="trash" align="center" title="이 맵을 지울까요?" body="지운 맵은 되돌릴 수 없습니다." confirmLabel="지우기" danger />,
+    code: (p) => {
+      const confirm = cls("sd-btn", { text: "is-ghost", tonal: "", primary: "is-primary" }[p.confirm ?? "tonal"], p.danger && "is-danger", "is-l");
+      return `<div class="sd-dialog-back">\n  <div class="${cls("sd-dialog", p.align === "center" && "is-center")}" role="alertdialog" aria-modal="true">${p.icon ? '\n    <div class="sd-dialog__icon"><svg class="sd-icon" viewBox="0 0 24 24">…</svg></div>' : ""}\n    <p class="sd-dialog__title">${p.title ?? "설정을 되돌릴까요?"}</p>${p.body === false ? "" : '\n    <p class="sd-dialog__body">바꾼 값이 모두 처음 상태로 돌아갑니다.</p>'}\n    <div class="sd-dialog__actions">\n      <button class="sd-btn is-ghost is-l">취소</button>\n      <button class="${confirm}">${p.confirmLabel ?? "되돌리기"}</button>\n    </div>\n  </div>\n</div>`;
+    },
     examples: [
+      ["기본 — 제목, 설명, 글자 버튼 둘", <Dialog inline title="설정을 되돌릴까요?" body="바꾼 값이 모두 처음 상태로 돌아갑니다." confirm="text" confirmLabel="되돌리기" />],
+      ["아이콘과 가운데 정렬 — 지우는 확인", <Dialog inline icon="trash" align="center" title="이 맵을 지울까요?" body="지운 맵은 되돌릴 수 없습니다." confirmLabel="지우기" danger />],
+      ["가운데 정렬, 채운 확인", <Dialog inline align="center" title="게임을 끝낼까요?" confirm="primary" confirmLabel="끝내기" />],
       ["화면 위에 띄우기", <DialogDemo />],
-      ["지우지 않는 확인", <Dialog inline title="설정을 처음으로 되돌릴까요?" confirmLabel="되돌리기" />],
     ],
   },
   toast: {
