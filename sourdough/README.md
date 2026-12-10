@@ -30,7 +30,7 @@ Sourdough 의 디자인 시스템이 보여 주는 시스템을 덮어쓰는 일
 - 문서 바탕(`html`, `body`): 캔버스와 카드가 비쳐 보이도록 늘 투명하게 둡니다. 시스템이 페이지에 칠한 바탕은 미리보기에서 쓰지 않습니다
 - 카드 테두리, 조합 표 이름표 같은 화면 쪽 요소: 그 요소에만 인라인으로 줍니다
 
-빌드 결과는 미리보기 문서를 안에 묶은 HTML 한 파일입니다. 미리보기 문서는 `<out 이름>.preview.html` 로도 함께 둡니다. blob 문서를 열 수 없는 곳(claude.ai 아티팩트 등)에는 두 파일을 함께 올리고, 화면 페이지에 `<script>window.SOURDOUGH_PREVIEW_URL = "preview.html"</script>` 를 넣습니다.
+빌드 결과는 미리보기 문서를 안에 묶은 HTML 한 파일입니다. 미리보기 문서는 `<out 이름>.preview.html` 로도 함께 둡니다. blob 문서를 열 수 없는 곳(claude.ai 아티팩트 등)에는 두 파일을 함께 올리고, 화면 페이지에 `<script>window.SOURDOUGH_PREVIEW_URL = "preview.html"</script>` 를 넣습니다. 아티팩트 주소는 해시를 `#이름` 꼴만 넘기므로, 컴포넌트 페이지 링크는 `…#confirmDialog` 처럼 컴포넌트 이름만 붙입니다.
 
 화면 문서의 색·글꼴·모서리는 `catalog.chrome` 으로 보여 주는 시스템의 토큰에서 가져올 수 있습니다. 스캔한 값을 테마별로 풀어 화면 문서에만 넣으므로 반대 방향으로는 닿지 않습니다.
 

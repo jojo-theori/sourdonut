@@ -422,7 +422,15 @@ function Pager({ current }) {
 }
 
 const useRoute = () => {
-  const read = () => window.location.hash.replace(/^#\/?/, "") || "overview";
+  // 아티팩트는 주소의 해시를 "#이름" 꼴만 넘겨 준다. 그래서 "#confirmDialog" 처럼 슬래시 없는 컴포넌트 이름도 그 페이지로 연다(대소문자 무시)
+  const read = () => {
+    const raw = window.location.hash.replace(/^#\/?/, "");
+    if (raw && !raw.includes("/")) {
+      const key = Object.keys(COMPONENTS).find((k) => k.toLowerCase() === raw.toLowerCase());
+      if (key) return "components/" + key;
+    }
+    return raw || "overview";
+  };
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const on = () => { setRoute(read()); window.scrollTo(0, 0); };
