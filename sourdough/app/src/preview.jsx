@@ -156,11 +156,13 @@ function Root() {
     };
     window.addEventListener("message", onMessage);
     post({ type: "ready" });
-    // 속성 탭 캔버스의 확대·이동은 화면 쪽에서 한다. 그때만 휠을 막고 넘긴다.
-    // 나머지(개요, 예시, 쇼케이스)는 막지 않는다. 이 문서는 내용 높이만큼이라 스크롤할 것이 없어 휠이 화면 문서로 이어진다
+    // 휠은 모두 화면 문서로 넘긴다. 속성 탭 캔버스는 확대·이동, 나머지(개요, 예시, 쇼케이스)는 화면 문서 스크롤.
+    // iframe 이 다른 iframe(아티팩트 등) 안에 있으면 브라우저가 스크롤을 바깥으로 잇지 않을 때가 있어 직접 넘긴다
     const onWheel = (e) => {
-      if (kind.current !== "play") return;
+      if (e.ctrlKey && kind.current !== "play") return;
       e.preventDefault();
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+      if (kind.current !== "play") return post({ type: "scroll", dx: e.deltaX * unit, dy: e.deltaY * unit });
       post({ type: "wheel", dx: e.deltaX, dy: e.deltaY, zoom: e.ctrlKey || e.metaKey, x: e.clientX, y: e.clientY });
     };
     window.addEventListener("wheel", onWheel, { passive: false });

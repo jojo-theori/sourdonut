@@ -273,7 +273,7 @@ function ComponentPage({ id }) {
   const toc = tab === "proposal" ? [["candidate", "합칠지 정할 점"], ...sections.map((x) => [x.id, x.title])] : [spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ...(spec.candidate ? [] : sections.map((x) => [x.id, x.title])), ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
   return (
     <>
-      <article className="c-page is-component">
+      <article className={"c-page is-component" + (spec.wide && tab === "proposal" ? " is-wide" : "")}>
         <header className="c-head" ref={headRef}>
           <Crumbs items={[TIER_LABEL[tierOf(id)], group.title]} />
           <h1>{spec.title}{spec.candidate && <Badge />}</h1>

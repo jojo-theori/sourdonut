@@ -14,6 +14,15 @@ export const setPreviewTheme = (next) => {
   for (const f of frames) f.send();
 };
 
+// 미리보기에서 넘어온 휠로 스크롤할 곳: 가장 가까운, 실제로 스크롤되는 조상. 없으면 문서
+const scrollParentOf = (el) => {
+  for (let node = el?.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if ((overflowY === "auto" || overflowY === "scroll") && node.scrollHeight > node.clientHeight) return node;
+  }
+  return document.scrollingElement;
+};
+
 // 미리보기 안에 그리는 화면 쪽 이름표·카드의 값. 화면 토큰의 지금 값을 읽어 넘긴다
 const chromeValues = () => {
   const style = getComputedStyle(document.querySelector(".c-app") ?? document.documentElement);
@@ -48,6 +57,7 @@ export function PreviewFrame({ request, className, style, onSize, onWheel, onPan
       if (m.type === "size") { setHeight(m.h); latest.current.onSize?.(m); }
       if (m.type === "wheel") latest.current.onWheel?.(m, ref.current);
       if (m.type === "pan") latest.current.onPan?.(m);
+      if (m.type === "scroll") scrollParentOf(ref.current).scrollBy(m.dx, m.dy);
       if (m.type === "go") window.location.hash = m.href;
     };
     window.addEventListener("message", onMessage);
