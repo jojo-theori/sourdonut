@@ -102,7 +102,9 @@ zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
 | `apiLabel` | 컴포넌트 페이지 API 표의 이름. 기본 "클래스" |
 | `importFrom` | React import 경로. 기본 `system/react.jsx`. 컴포넌트마다 `imports` 로 import 문 전체를 줄 수도 있습니다 |
 | `credit` | 사이드바 아래 한 줄 |
-| `components` | 컴포넌트 key → `{ title, react, imports?, desc, api, controls, render?, code?, showcase?, examples, candidate? }`. 조절값 `type` 은 `select`·`bool`·`text`·`number` |
+| `components` | 컴포넌트 key → `{ title, react, imports?, desc, api, controls, render?, code?, showcase?, examples, candidate?, sections? }`. 조절값 `type` 은 `select`·`bool`·`text`·`number` |
+| `candidate` | 후보 표시(사이드바·제목에 NEW). `{ from, decide: [...], note? }` |
+| `sections` | 컴포넌트 페이지에 더할 섹션 `[{ id, title, note?, body }]`. 화면 문서에 그립니다. 화면에만 쓰는 무거운 내용은 `import.meta.env.SOURDOUGH_DOCUMENT === "chrome"` 일 때만 넣으면 미리보기 문서에서 빠집니다 |
 | `groups` | 사이드바 묶음 `[이름, [key...]]` |
 | `controlDesc` | 속성 이름 → 설명 |
 | `tokenPages` | 토큰 페이지 `{ id, title, meta, Page, toc }` |
