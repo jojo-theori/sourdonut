@@ -20,8 +20,8 @@ const chromeValues = () => {
   const v = (name) => style.getPropertyValue("--" + name).trim();
   return {
     font: v("font"), fg: v("fg"), fgDim: v("fg-dim"), fgFaint: v("fg-faint"), line: v("line"), lineFaint: v("line-faint"),
-    fill: v("fill"), fillFaint: v("fill-faint"), warn: v("warn"), rL: v("r-l"), rM: v("r-m"),
-    text2: v("text-2"), text4: v("text-4"), leading: v("leading-body"), leadingTight: v("leading-tight"), medium: v("weight-medium"),
+    fill: v("fill"), fillFaint: v("fill-faint"), warn: v("warn"), accent: v("accent"), rL: v("r-l"), rM: v("r-m"),
+    text1: v("text-1"), text2: v("text-2"), text4: v("text-4"), leading: v("leading-body"), leadingTight: v("leading-tight"), leadingFlat: v("leading-flat"), medium: v("weight-medium"),
   };
 };
 

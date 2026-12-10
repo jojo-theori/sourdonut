@@ -26,10 +26,10 @@ function Gallery({ keys, c }) {
           // 카드 어디를 눌러도 그 컴포넌트 페이지로 간다. 이름 줄의 링크는 키보드로 옮겨 다니는 자리
           <div key={key} onMouseEnter={() => setHover(key)} onMouseLeave={() => setHover(null)} onClick={(e) => { e.preventDefault(); post({ type: "go", href: "#/components/" + key }); }}
             style={{ display: "flex", flexDirection: "column", minWidth: 0, cursor: "pointer", border: `1px solid ${on ? c.line : c.lineFaint}`, borderRadius: c.rL, background: on ? c.fill : c.fillFaint, transition: "border-color .15s, background .15s" }}>
-            <div inert style={{ ...row, flex: 1, minHeight: 220, padding: "24px 16px", overflow: "hidden", pointerEvents: "none" }}>{spec.showcase ?? spec.render?.(defaultsOf(spec))}</div>
+            <div inert style={{ ...row, flex: 1, minHeight: 220, padding: "24px 16px", overflow: "hidden", pointerEvents: "none" }}>{spec.thumb ?? spec.showcase ?? spec.render?.(defaultsOf(spec))}</div>
             <a href={"#/components/" + key}
               style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px 16px", textDecoration: "none", fontFamily: c.font, fontSize: c.text4, lineHeight: c.leadingTight, fontWeight: c.medium, color: c.fg }}>
-              <span>{spec.title}{spec.candidate && <span title="후보" style={{ display: "inline-block", width: 6, height: 6, marginLeft: 6, verticalAlign: "middle", borderRadius: 3, background: c.warn }} />}</span>
+              <span>{spec.title}{spec.candidate && <span title="후보. 합칠지 정하기 전입니다" style={{ marginLeft: 8, fontSize: c.text1, lineHeight: c.leadingFlat, fontWeight: c.medium, color: c.accent }}>NEW</span>}</span>
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style={{ fill: "none", stroke: on ? c.fg : c.fgFaint, strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", transform: "rotate(-90deg)" }}><path d="m6 9 6 6 6-6" /></svg>
             </a>
           </div>

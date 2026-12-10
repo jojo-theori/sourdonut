@@ -238,10 +238,11 @@ function ComponentPage({ id }) {
   const spec = COMPONENTS[id];
   const info = data.components[id];
   const group = GROUPS.find((g) => g.keys.includes(id));
-  const [tab, setTabState] = useState(readTab);
+  // 후보는 제안 탭(합칠지 정할 점과 프로젝트 섹션)을 맨 앞에 두고 그 탭으로 연다
+  const [tab, setTabState] = useState(() => (spec.candidate ? "proposal" : readTab()));
   const setTab = (next) => {
     setTabState(next);
-    try { window.localStorage.setItem(TAB_KEY, next); } catch { /* 이번에만 */ }
+    if (next !== "proposal") try { window.localStorage.setItem(TAB_KEY, next); } catch { /* 이번에만 */ }
   };
   const defaults = Object.fromEntries(spec.controls.map((c) => [c.name, c.initial]));
   const play = usePlayground(spec);
@@ -269,7 +270,7 @@ function ComponentPage({ id }) {
   const api = spec.api ?? [];
   // 프로젝트가 더하는 섹션(점검 보고서, 옮긴 값 표 등). 화면 문서에 그린다
   const sections = spec.sections ?? [];
-  const toc = [spec.candidate && ["candidate", "합칠지 정할 점"], spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ...sections.map((x) => [x.id, x.title]), ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
+  const toc = tab === "proposal" ? [["candidate", "합칠지 정할 점"], ...sections.map((x) => [x.id, x.title])] : [spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ...(spec.candidate ? [] : sections.map((x) => [x.id, x.title])), ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
   return (
     <>
       <article className="c-page is-component">
@@ -280,7 +281,7 @@ function ComponentPage({ id }) {
         </header>
         <div className={"c-sticky" + (compact ? " is-compact" : "")}>
           <div className="c-tabs" role="tablist">
-            {[["overview", "개요"], spec.render && ["props", "속성"]].filter(Boolean).map(([value, label]) => (
+            {[spec.candidate && ["proposal", "제안"], ["overview", "개요"], spec.render && ["props", "속성"]].filter(Boolean).map(([value, label]) => (
               <button key={value} type="button" role="tab" aria-selected={tab === value} className={tab === value ? "is-on" : undefined} onClick={() => setTab(value)}>{label}</button>
             ))}
             <div className="c-sticky__sum" aria-hidden={!compact}>
@@ -291,16 +292,20 @@ function ComponentPage({ id }) {
         </div>
         {tab === "props" ? (
           <PlayStage id={id} spec={spec} play={play} />
+        ) : tab === "proposal" ? (
+          <>
+            <Section id="candidate" title="합칠지 정할 점" note={spec.candidate.note ?? `${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
+              <ul className="c-decide">
+                {spec.candidate.decide.map((line) => <li key={line}>{line}</li>)}
+              </ul>
+            </Section>
+            {sections.map((x) => (
+              <Section key={x.id} id={x.id} title={x.title} note={x.note}>{x.body}</Section>
+            ))}
+          </>
         ) : (
           <>
-            {(spec.showcase || spec.render) && <div className="c-stage"><PreviewFrame request={{ kind: "showcase", key: id }} /></div>}
-            {spec.candidate && (
-              <Section id="candidate" title="합칠지 정할 점" note={spec.candidate.note ?? `${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
-                <ul className="c-decide">
-                  {spec.candidate.decide.map((line) => <li key={line}>{line}</li>)}
-                </ul>
-              </Section>
-            )}
+            {(spec.showcase || spec.render) && <div className={"c-stage" + (spec.wide ? " is-wide" : "")}><PreviewFrame request={{ kind: "showcase", key: id }} /></div>}
             {spec.code && (
               <Section id="usage" title="사용법" note={spec.desc}>
                 <Code code={spec.code(defaults)} />
@@ -324,7 +329,7 @@ function ComponentPage({ id }) {
                 <PreviewFrame request={{ kind: "examples", key: id }} />
               </Section>
             )}
-            {sections.map((x) => (
+            {!spec.candidate && sections.map((x) => (
               <Section key={x.id} id={x.id} title={x.title} note={x.note}>{x.body}</Section>
             ))}
             <Section id="tokens" title="쓰는 토큰">

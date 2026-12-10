@@ -102,7 +102,7 @@ zsh sourdough/build.sh <프로젝트 폴더> --repo <제품 id>=<클론 경로>
 | `apiLabel` | 컴포넌트 페이지 API 표의 이름. 기본 "클래스" |
 | `importFrom` | React import 경로. 기본 `system/react.jsx`. 컴포넌트마다 `imports` 로 import 문 전체를 줄 수도 있습니다 |
 | `credit` | 사이드바 아래 한 줄 |
-| `components` | 컴포넌트 key → `{ title, react, imports?, desc, api, controls, render?, code?, showcase?, examples, candidate?, sections? }`. 조절값 `type` 은 `select`·`bool`·`text`·`number` |
+| `components` | 컴포넌트 key → `{ title, react, imports?, desc, api, controls, render?, code?, showcase?, thumb?, wide?, examples, candidate?, sections? }`. 조절값 `type` 은 `select`·`bool`·`text`·`number`. 개요 타일은 `thumb`, 없으면 `showcase`, 그것도 없으면 `render` 기본값으로 그립니다. `wide: true` 면 개요 탭의 미리보기가 글 폭 대신 페이지 폭을 다 씁니다. `candidate` 가 있으면 맨 앞 "제안" 탭에 합칠지 정할 점과 `sections` 를 두고 그 탭으로 엽니다 |
 | `candidate` | 후보 표시(사이드바·제목에 NEW). `{ from, decide: [...], note? }` |
 | `sections` | 컴포넌트 페이지에 더할 섹션 `[{ id, title, note?, body }]`. 화면 문서에 그립니다. 화면에만 쓰는 무거운 내용은 `import.meta.env.SOURDOUGH_DOCUMENT === "chrome"` 일 때만 넣으면 미리보기 문서에서 빠집니다 |
 | `groups` | 사이드바 묶음 `[이름, [key...]]` |
