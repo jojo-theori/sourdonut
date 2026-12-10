@@ -271,7 +271,7 @@ function ComponentPage({ id }) {
   const api = spec.api ?? [];
   // 프로젝트가 더하는 섹션(점검 보고서, 옮긴 값 표 등). 화면 문서에 그린다
   const sections = spec.sections ?? [];
-  const toc = tab === "proposal" ? [["candidate", spec.candidate.title ?? "합칠지 정할 점"], ...sections.map((x) => [x.id, x.title])] : [spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ...(spec.candidate ? [] : sections.map((x) => [x.id, x.title])), ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
+  const toc = tab === "proposal" ? [spec.candidate.decide?.length > 0 && ["candidate", spec.candidate.title ?? "합칠지 정할 점"], ...sections.map((x) => [x.id, x.title])].filter(Boolean) : [spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ...(spec.candidate ? [] : sections.map((x) => [x.id, x.title])), ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
   return (
     <>
       <article className={"c-page is-component" + (spec.wide && tab === "proposal" ? " is-wide" : "")}>
@@ -295,11 +295,13 @@ function ComponentPage({ id }) {
           <PlayStage id={id} spec={spec} play={play} />
         ) : tab === "proposal" ? (
           <>
+            {spec.candidate.decide?.length > 0 && (
             <Section id="candidate" title={spec.candidate.title ?? "합칠지 정할 점"} note={spec.candidate.note ?? `${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
               <ul className="c-decide">
                 {spec.candidate.decide.map((line) => <li key={line}>{line}</li>)}
               </ul>
             </Section>
+            )}
             {sections.map((x) => (
               <Section key={x.id} id={x.id} title={x.title} note={x.note}>{x.body}</Section>
             ))}
