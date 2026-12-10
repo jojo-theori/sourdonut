@@ -27,6 +27,34 @@ const Toc = ({ items }) => (
 );
 
 // 후보 표시: 점 하나. 시스템에 합칠지 정하기 전인 컴포넌트(umjo-ui 에서 옮겨 온 것, 새로 제안한 것)
+// 이 컴포넌트 페이지의 공유 링크를 복사한다. 아티팩트 안에서는 바깥 주소를 알 수 없어 SOURDOUGH_SHARE_URL 로 받는다.
+// 링크는 "#컴포넌트이름" 꼴(아티팩트가 넘겨 주는 해시)
+const shareUrlOf = (id) => (window.SOURDOUGH_SHARE_URL ?? window.location.href.split("#")[0]) + "#" + id;
+const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // 권한이 막힌 iframe 에서는 예전 방식으로
+    const area = Object.assign(document.createElement("textarea"), { value: text });
+    area.style.cssText = "position:fixed;opacity:0";
+    document.body.append(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+};
+function CopyLink({ id }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button type="button" className={"c-copylink" + (copied ? " is-done" : "")} aria-label={copied ? "복사했습니다" : "링크 복사"} title={copied ? "복사했습니다" : "링크 복사"}
+      onClick={() => copyText(shareUrlOf(id)).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); })}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        {copied ? <path d="M5.5 12.5l4.2 4.2L18.5 8" /> : <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" />}
+      </svg>
+    </button>
+  );
+}
+
 // 후보 표시. 지우자는 제안처럼 새것이 아닌 후보는 candidate.badge 로 글자를 바꾼다
 const Badge = ({ candidate }) => <span className="c-badge" title="후보. 정하기 전입니다">{candidate.badge ?? "NEW"}</span>;
 // 층: 공통(system/)과 로컬(local/<이름>/). 파일 위치로 정해지고 graph-data.json 의 tier 에 담긴다
@@ -277,7 +305,7 @@ function ComponentPage({ id }) {
       <article className={"c-page is-component" + (spec.wide && tab === "proposal" ? " is-wide" : "")}>
         <header className="c-head" ref={headRef}>
           <Crumbs items={[TIER_LABEL[tierOf(id)], group.title]} />
-          <h1>{spec.title}{spec.candidate && <Badge candidate={spec.candidate} />}</h1>
+          <h1>{spec.title}{spec.candidate && <Badge candidate={spec.candidate} />}<CopyLink id={id} /></h1>
           <p className="c-meta">{meta}</p>
         </header>
         <div className={"c-sticky" + (compact ? " is-compact" : "")}>

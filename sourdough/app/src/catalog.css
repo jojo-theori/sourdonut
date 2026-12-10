@@ -289,6 +289,12 @@ html { scroll-padding-top: 112px; scrollbar-gutter: stable; }
 .c-badge { flex: none; margin-left: var(--sp-8); font-size: var(--text-1); line-height: var(--leading-flat); font-weight: var(--weight-medium); color: var(--accent); }
 .c-nav__list a .c-badge { margin-left: auto; margin-right: var(--sp-4); }
 .c-head h1 .c-badge { margin-left: var(--sp-12); font-size: var(--text-3); vertical-align: 0.5em; }
+/* 제목 옆 링크 복사: 제목에 올리거나 키보드로 닿을 때만 보인다 */
+.c-copylink { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-left: var(--sp-8); padding: 0; border: 0; border-radius: var(--r-m); background: none; color: var(--fg-faint); vertical-align: middle; cursor: pointer; opacity: 0; transition: opacity var(--dur-3) var(--ease-out), color var(--dur-3) var(--ease-out); }
+.c-copylink svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.c-head h1:hover .c-copylink, .c-copylink:focus-visible, .c-copylink.is-done { opacity: 1; }
+.c-copylink:hover { color: var(--fg); background: var(--fill-faint); }
+.c-copylink.is-done { color: var(--accent); }
 .c-decide { display: flex; flex-direction: column; gap: var(--sp-6); margin: 0; padding: var(--sp-16) var(--sp-16) var(--sp-16) var(--sp-32); border-radius: var(--r-m); background: var(--fill); font-size: var(--text-3); line-height: var(--leading-body); color: var(--fg-dim); }
 
 /* 미리보기 문서(iframe). 높이는 미리보기가 알려 준 내용 높이 */
