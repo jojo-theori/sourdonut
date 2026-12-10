@@ -27,7 +27,7 @@ const Toc = ({ items }) => (
 );
 
 // 후보 표시: 점 하나. 시스템에 합칠지 정하기 전인 컴포넌트(umjo-ui 에서 옮겨 온 것, 새로 제안한 것)
-const Badge = () => <span className="c-badge" role="img" aria-label="후보" title="후보. 합칠지 정하기 전입니다" />;
+const Badge = () => <span className="c-badge" title="후보. 합칠지 정하기 전입니다">NEW</span>;
 // 층: 공통(system/)과 로컬(local/<이름>/). 파일 위치로 정해지고 graph-data.json 의 tier 에 담긴다
 const TIERS = data.tiers;
 const tierOf = (key) => data.components[key]?.tier ?? "core";
@@ -267,7 +267,9 @@ function ComponentPage({ id }) {
   );
   const examples = spec.examples ?? [];
   const api = spec.api ?? [];
-  const toc = [spec.candidate && ["candidate", "합칠지 정할 점"], spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
+  // 프로젝트가 더하는 섹션(점검 보고서, 옮긴 값 표 등). 화면 문서에 그린다
+  const sections = spec.sections ?? [];
+  const toc = [spec.candidate && ["candidate", "합칠지 정할 점"], spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ...sections.map((x) => [x.id, x.title]), ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
   return (
     <>
       <article className="c-page is-component">
@@ -293,7 +295,7 @@ function ComponentPage({ id }) {
           <>
             {(spec.showcase || spec.render) && <div className="c-stage"><PreviewFrame request={{ kind: "showcase", key: id }} /></div>}
             {spec.candidate && (
-              <Section id="candidate" title="합칠지 정할 점" note={`${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
+              <Section id="candidate" title="합칠지 정할 점" note={spec.candidate.note ?? `${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
                 <ul className="c-decide">
                   {spec.candidate.decide.map((line) => <li key={line}>{line}</li>)}
                 </ul>
@@ -322,6 +324,9 @@ function ComponentPage({ id }) {
                 <PreviewFrame request={{ kind: "examples", key: id }} />
               </Section>
             )}
+            {sections.map((x) => (
+              <Section key={x.id} id={x.id} title={x.title} note={x.note}>{x.body}</Section>
+            ))}
             <Section id="tokens" title="쓰는 토큰">
               <div className="sd-chips c-tokens">
                 {tokens.map((name) => (
