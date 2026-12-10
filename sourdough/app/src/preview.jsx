@@ -29,7 +29,7 @@ function Gallery({ keys, c }) {
             <div inert style={{ ...row, flex: 1, minHeight: 220, padding: "24px 16px", overflow: "hidden", pointerEvents: "none" }}>{spec.thumb ?? spec.showcase ?? spec.render?.(defaultsOf(spec))}</div>
             <a href={"#/components/" + key}
               style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px 16px", textDecoration: "none", fontFamily: c.font, fontSize: c.text4, lineHeight: c.leadingTight, fontWeight: c.medium, color: c.fg }}>
-              <span>{spec.title}{spec.candidate && <span title="후보. 합칠지 정하기 전입니다" style={{ marginLeft: 8, fontSize: c.text1, lineHeight: c.leadingFlat, fontWeight: c.medium, color: c.accent }}>NEW</span>}</span>
+              <span>{spec.title}{spec.candidate && <span title="후보. 정하기 전입니다" style={{ marginLeft: 8, fontSize: c.text1, lineHeight: c.leadingFlat, fontWeight: c.medium, color: c.accent }}>{spec.candidate.badge ?? "NEW"}</span>}</span>
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style={{ fill: "none", stroke: on ? c.fg : c.fgFaint, strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", transform: "rotate(-90deg)" }}><path d="m6 9 6 6 6-6" /></svg>
             </a>
           </div>

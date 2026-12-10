@@ -27,7 +27,8 @@ const Toc = ({ items }) => (
 );
 
 // 후보 표시: 점 하나. 시스템에 합칠지 정하기 전인 컴포넌트(umjo-ui 에서 옮겨 온 것, 새로 제안한 것)
-const Badge = () => <span className="c-badge" title="후보. 합칠지 정하기 전입니다">NEW</span>;
+// 후보 표시. 지우자는 제안처럼 새것이 아닌 후보는 candidate.badge 로 글자를 바꾼다
+const Badge = ({ candidate }) => <span className="c-badge" title="후보. 정하기 전입니다">{candidate.badge ?? "NEW"}</span>;
 // 층: 공통(system/)과 로컬(local/<이름>/). 파일 위치로 정해지고 graph-data.json 의 tier 에 담긴다
 const TIERS = data.tiers;
 const tierOf = (key) => data.components[key]?.tier ?? "core";
@@ -270,13 +271,13 @@ function ComponentPage({ id }) {
   const api = spec.api ?? [];
   // 프로젝트가 더하는 섹션(점검 보고서, 옮긴 값 표 등). 화면 문서에 그린다
   const sections = spec.sections ?? [];
-  const toc = tab === "proposal" ? [["candidate", "합칠지 정할 점"], ...sections.map((x) => [x.id, x.title])] : [spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ...(spec.candidate ? [] : sections.map((x) => [x.id, x.title])), ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
+  const toc = tab === "proposal" ? [["candidate", spec.candidate.title ?? "합칠지 정할 점"], ...sections.map((x) => [x.id, x.title])] : [spec.code && ["usage", "사용법"], api.length > 0 && ["api", API_LABEL], examples.length > 0 && ["examples", "예시"], ...(spec.candidate ? [] : sections.map((x) => [x.id, x.title])), ["tokens", "쓰는 토큰"], origins.length > 0 && ["origin", "사용 현황"]].filter(Boolean);
   return (
     <>
       <article className={"c-page is-component" + (spec.wide && tab === "proposal" ? " is-wide" : "")}>
         <header className="c-head" ref={headRef}>
           <Crumbs items={[TIER_LABEL[tierOf(id)], group.title]} />
-          <h1>{spec.title}{spec.candidate && <Badge />}</h1>
+          <h1>{spec.title}{spec.candidate && <Badge candidate={spec.candidate} />}</h1>
           <p className="c-meta">{meta}</p>
         </header>
         <div className={"c-sticky" + (compact ? " is-compact" : "")}>
@@ -294,7 +295,7 @@ function ComponentPage({ id }) {
           <PlayStage id={id} spec={spec} play={play} />
         ) : tab === "proposal" ? (
           <>
-            <Section id="candidate" title="합칠지 정할 점" note={spec.candidate.note ?? `${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
+            <Section id="candidate" title={spec.candidate.title ?? "합칠지 정할 점"} note={spec.candidate.note ?? `${spec.candidate.from === "제안" ? "두 제품에는 아직 없지만 필요해질 것으로 보고 제안한 후보입니다." : spec.candidate.from + " 에서 옮겨 온 후보입니다."} 정하면 딱지를 떼거나(합치기) 시스템에서 지웁니다(빼기).`}>
               <ul className="c-decide">
                 {spec.candidate.decide.map((line) => <li key={line}>{line}</li>)}
               </ul>
@@ -506,7 +507,7 @@ export function App() {
                   <div key={group.title}>
                     <span className="c-nav__sub">{group.title}</span>
                     <div className="c-nav__list">
-                      {group.keys.map((key) => <NavLink key={key} to={"components/" + key} current={current}>{COMPONENTS[key].title}{COMPONENTS[key].candidate && <Badge />}</NavLink>)}
+                      {group.keys.map((key) => <NavLink key={key} to={"components/" + key} current={current}>{COMPONENTS[key].title}{COMPONENTS[key].candidate && <Badge candidate={COMPONENTS[key].candidate} />}</NavLink>)}
                     </div>
                   </div>
                 ))}
